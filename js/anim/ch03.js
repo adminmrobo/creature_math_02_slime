@@ -4,11 +4,11 @@ import { keepVolume } from '../slime-core.js';
 import { blob } from './ch02.js';
 export function mount(root) {
   const p = panel(root, { w: 880, h: 420, sliders: [
-    { key: 'sy', label: '키 배율 (멈춘 뒤 움직여 보세요)', min: 0.35, max: 1.8, step: 0.01, value: 0.64, dp: 2 },
+    { key: 'sy', label: '가장 눌린 키 배율', min: 0.35, max: 1.8, step: 0.01, value: 0.64, dp: 2 },
   ], toggles: [{ key: 'on', label: '부피 지키기 켜기', value: true }] });
   const g = p.g;
   loop(p, () => {}, () => {
-    const sy = p.st.running ? 1 - 0.36 * (0.5 - 0.5 * Math.cos(p.st.t * 1.6)) : p.val.sy;
+    const sy = p.st.running ? p.val.sy + (1 - p.val.sy) * (0.5 + 0.5 * Math.cos(p.st.t * 1.6)) : p.val.sy;   // 움직이는 중: 1과 고른 키 사이를 오감
     const [a, b] = keepVolume(sy, 1, p.val.on ? 1 : 0), vol = a * b * sy;
     g.fillStyle = C.bg; g.fillRect(0, 0, 880, 420);
     const by = 330; g.strokeStyle = C.grid; g.beginPath(); g.moveTo(30, by); g.lineTo(560, by); g.stroke();

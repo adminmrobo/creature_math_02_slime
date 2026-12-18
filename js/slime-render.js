@@ -154,7 +154,7 @@ export function createView(container, swarm, opt = {}) {
   }
 
   return {
-    renderer, scene, camera, controls, bloom, composer, resize, render, attach, uniforms,
+    renderer, scene, geo, camera, controls, bloom, composer, resize, render, attach, uniforms,
     setFollow(v) { follow = v; },
     zoomTo(dist, height = 0.35) {
       const m = swarm.main.pos;

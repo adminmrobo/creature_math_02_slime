@@ -310,8 +310,8 @@ def index():
   <p style="font-size:13px;color:var(--sub);text-align:center">화면 아래 코드는 장별 요약 코드입니다. 실제 계산은 <a href="js/slime-core.js">slime-core.js</a>와 장마다 실린 파이썬 코드에 있습니다. 영상은 <a href="video/render.html">video/render.html</a>로 한 장면씩 그려 만들었습니다.</p>
   <h2>영상 모음</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
-    <figure style="margin:0"><video src="video/ng_fruitfly.mp4" controls playsinline preload="none" style="width:100%;border-radius:12px;border:1px solid var(--line)" aria-label="초파리의 NG 모음 30초"></video><figcaption style="font-size:13px;color:var(--sub)">초파리의 NG 모음 (30초) — 깎기 0, 부피 안 지키기, 높이에 e 곱하기, 이분법 거꾸로</figcaption></figure>
-    <figure style="margin:0;grid-column:span 2"><video src="video/cinematic_16x9.mp4" controls playsinline preload="none" style="width:100%;border-radius:12px;border:1px solid var(--line)" aria-label="가로 30초 시네마틱: 숫자와 자모로 만든 슬라임 40마리가 놀이판 위에서 튀고 기어가고 합쳐지는 장면"></video><figcaption style="font-size:13px;color:var(--sub)">가로 시네마틱 (30초) — 놀이판 위 40마리</figcaption></figure>
+    <figure style="margin:0"><video src="video/ng_fruitfly.mp4" poster="video/poster_ng.webp" controls playsinline preload="none" style="width:100%;border-radius:12px;border:1px solid var(--line)" aria-label="초파리의 NG 모음 30초"></video><figcaption style="font-size:13px;color:var(--sub)">초파리의 NG 모음 (30초) — 깎는 힘 0, 부피 안 지키기, 반발 0.95, 이분법 한 번만</figcaption></figure>
+    <figure style="margin:0;grid-column:span 2"><video src="video/cinematic_16x9.mp4" poster="video/poster_cinematic.webp" controls playsinline preload="none" style="width:100%;border-radius:12px;border:1px solid var(--line)" aria-label="가로 30초 시네마틱: 숫자와 자모로 만든 슬라임 40마리가 놀이판 위에서 튀고 기어가고 합쳐지는 장면"></video><figcaption style="font-size:13px;color:var(--sub)">가로 시네마틱 (30초) — 놀이판 위 40마리</figcaption></figure>
   </div>
   <p style="font-size:14px;margin-top:12px">장별 15초 쇼츠: {shorts}</p>
 """ if vid else '\n  <h2>영상</h2><p class="relax">영상(40초 빌드, 장별 쇼츠 7편, NG 모음, 시네마틱)은 준비 중입니다.</p>\n'

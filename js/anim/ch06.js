@@ -2,12 +2,12 @@
 import { panel, loop, C, label } from '../chapter.js';
 export function mount(root) {
   const p = panel(root, { w: 880, h: 420, sliders: [
-    { key: 'd', label: '두 슬라임 사이 거리 d (멈춘 뒤 움직여 보세요)', min: 1.6, max: 4.5, step: 0.01, value: 3.0, dp: 2 },
+    { key: 'd', label: '두 슬라임 사이 거리 d', min: 1.6, max: 4.5, step: 0.01, value: 3.0, dp: 2 },
     { key: 'iso', label: '겉면 기준값', min: 0.5, max: 1.5, step: 0.05, value: 1, dp: 2 },
   ], toggles: [{ key: 'sum', label: '기운 더하기 (끄면 큰 쪽만)', value: true }] });
   const g = p.g, N = 4, img = g.createImageData(880 / N | 0, 420 / N | 0);
   loop(p, () => {}, () => {
-    const d = p.st.running ? 2.9 + 1.2 * Math.cos(p.st.t * 0.5) : p.val.d, iso = p.val.iso, S = 70, cx = 440, cy = 200;
+    const d = p.val.d, iso = p.val.iso, S = 70, cx = 440, cy = 200;
     const W = img.width, H = img.height;
     for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) {
       const x = (xx * N - cx) / S, y = (yy * N - cy) / S;

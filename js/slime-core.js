@@ -318,7 +318,10 @@ export class Swarm {
     for (const s of S) s.step(dt, this.arena);
     // 너무 겹치지 않게 살짝 밀어냄 (합쳐지는 모습은 보이되, 한 몸으로 겹쳐 버리지는 않게)
     for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
-      const a = S[i], b = S[j], dx = b.pos[0] - a.pos[0], dz = b.pos[2] - a.pos[2], d = Math.hypot(dx, dz) || 1e-3;
+      const a = S[i], b = S[j];
+      if (a.off || b.off) continue;
+      const dx = b.pos[0] - a.pos[0];
+      const dz = b.pos[2] - a.pos[2], d = Math.hypot(dx, dz) || 1e-3;
       const min = 1.15 * (a.R + b.R);
       if (d < min) {
         const push = (min - d) * 0.06 / d;
@@ -332,7 +335,7 @@ export class Swarm {
     let o = 0;
     for (const s of S) {
       const others = [];
-      for (const q of S) if (q !== s) {
+      for (const q of S) if (q !== s && !q.off && !s.off) {          // off = 영상에서 아직 숨긴 슬라임
         const d = Math.hypot(q.pos[0] - s.pos[0], q.pos[1] - s.pos[1], q.pos[2] - s.pos[2]);
         if (d < 2.4 * q.R + 1.6 * s.R) others.push([q.pos[0], q.pos[1] + 0.25 * q.R, q.pos[2], q.R]);
       }
