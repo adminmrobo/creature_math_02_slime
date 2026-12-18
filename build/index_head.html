@@ -37,6 +37,11 @@
   .cast img { width:100%; display:block; border-radius:12px; border:1px solid var(--line); }
   .cast figcaption { font-size:13px; color:var(--sub); margin-top:6px; line-height:1.5; }
   .cast figcaption b { color:var(--ink); }
+  .people { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  @media (max-width:640px){ .people { grid-template-columns:1fr; } }
+  .pp { display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .pp img { width:72px; height:72px; border-radius:50%; flex:none; background:#f4f7f9; }
+  .pp b { font-size:16px; } .pp p { margin:2px 0 0; font-size:14px; line-height:1.5; color:var(--sub); }
   .shot { margin-top:14px; }
   .shot img { width:100%; border-radius:12px; display:block; }
   footer { margin-top:36px; font-size:12px; color:var(--sub); }

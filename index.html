@@ -37,6 +37,11 @@
   .cast img { width:100%; display:block; border-radius:12px; border:1px solid var(--line); }
   .cast figcaption { font-size:13px; color:var(--sub); margin-top:6px; line-height:1.5; }
   .cast figcaption b { color:var(--ink); }
+  .people { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  @media (max-width:640px){ .people { grid-template-columns:1fr; } }
+  .pp { display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .pp img { width:72px; height:72px; border-radius:50%; flex:none; background:#f4f7f9; }
+  .pp b { font-size:16px; } .pp p { margin:2px 0 0; font-size:14px; line-height:1.5; color:var(--sub); }
   .shot { margin-top:14px; }
   .shot img { width:100%; border-radius:12px; display:block; }
   footer { margin-top:36px; font-size:12px; color:var(--sub); }
@@ -89,15 +94,17 @@
   </div>
   <p style="font-size:14px;margin-top:12px">장별 15초 쇼츠: <a href="video/shorts/short_ch1.mp4">1장</a> · <a href="video/shorts/short_ch2.mp4">2장</a> · <a href="video/shorts/short_ch3.mp4">3장</a> · <a href="video/shorts/short_ch4.mp4">4장</a> · <a href="video/shorts/short_ch5.mp4">5장</a> · <a href="video/shorts/short_ch6.mp4">6장</a> · <a href="video/shorts/short_ch7.mp4">7장</a></p>
 
-  <h2>슬라임 봇과 노는 연구실 식구</h2><p class="relax">연구실 식구 그림은 준비 중입니다(GPT 그림 작업 꾸러미 1차 6장).</p>
+  <h2>슬라임 봇과 노는 연구실 식구</h2><p class="relax">장면 그림은 준비 중입니다. 그동안 식구들은 아래 등장인물과 각 장의 대화창에서 만날 수 있습니다.</p>
 
   <h2>등장인물</h2>
-  <table>
-    <tr><td><b>박사</b></td><td>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</td></tr>
-    <tr><td><b>주판봇</b></td><td>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</td></tr>
-    <tr><td><b>초파리</b></td><td>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</td></tr>
-    <tr><td><b>하루 · 시아 · 모아</b></td><td>조수들. 수식이 낯선 분 대신 질문하고, 실험 결과를 보고합니다.</td></tr>
-  </table>
+  <div class="people">
+    <div class="pp"><img src="img/cast/doctor.webp" alt="박사: 흰 가운에 안경을 쓴 연구실 책임자" width="72" height="72" loading="lazy"><div><b>박사</b><p>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</p></div></div>
+    <div class="pp"><img src="img/cast/jupanbot.webp" alt="주판봇: 주판을 든 계산 로봇" width="72" height="72" loading="lazy"><div><b>주판봇</b><p>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</p></div></div>
+    <div class="pp"><img src="img/cast/fruitfly.webp" alt="초파리: 고글을 쓴 장난꾸러기 초파리" width="72" height="72" loading="lazy"><div><b>초파리</b><p>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</p></div></div>
+    <div class="pp"><img src="img/cast/haru.webp" alt="하루: 번 머리 둘에 앞머리 가운데 남색 줄이 있는 조수" width="72" height="72" loading="lazy"><div><b>하루</b><p>조수. 직접 눌러 보고 찔러 보며 묻습니다.</p></div></div>
+    <div class="pp"><img src="img/cast/sia.webp" alt="시아: 긴 머리의 차분한 조수" width="72" height="72" loading="lazy"><div><b>시아</b><p>조수. 돋보기로 자세히 보고 숫자를 확인합니다.</p></div></div>
+    <div class="pp"><img src="img/cast/moa.webp" alt="모아: 흰 프릴 머리띠와 왼쪽 귀 위 흰 리본을 한 조수" width="72" height="72" loading="lazy"><div><b>모아</b><p>조수. 실험 결과를 보고하고 일상 예로 바꿔 말합니다.</p></div></div>
+  </div>
 
   <h2>실제 놀이터 화면</h2>
   <a class="shot" href="playground.html?n=40"><img src="img/preview_swarm.webp" alt="3D 놀이터에서 숫자와 자모로 만든 슬라임 40마리가 놀이판 위에 있는 화면" loading="lazy"></a>
