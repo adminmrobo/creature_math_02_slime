@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 점을 어디에 찍을까 — 구면좌표 · 슬라임 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="슬라임 몸 위 2,304개 점의 자리를 정합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1장 점을 어디에 찍을까 — 구면좌표">
+<meta property="og:description" content="슬라임 몸 위 2,304개 점의 자리를 정합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "점을 어디에 찍을까 — 구면좌표", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["구면좌표", "삼각함수", "축별 늘이기"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch01.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html" class=on>1 점 자리</a><a href="ch02.html">2 탱탱함</a><a href="ch03.html">3 부피</a><a href="ch04.html">4 튀기</a><a href="ch05.html">5 진행파</a><a href="ch06.html">6 합쳐지기</a><a href="ch07.html">7 이분법</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">슬라임 수학 연구실 · 1장</div>
+<h1>점을 어디에 찍을까 — 구면좌표</h1>
+<figure class="hero pending"><div class="ph">그림 준비 중 — 시아가 돋보기로 슬라임 봇을 들여다보니, 빛나는 점들이 둘레를 도는 고리와 위아래 줄로 가지런히 늘어서 있다.</div></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 슬라임 몸 위 2,304개 점의 자리를 정합니다.</li><li><b>왜 중요한가:</b> 자리를 정하는 규칙이 없으면 점이 한쪽에 몰리거나 비어서 둥근 몸이 나오지 않습니다.</li><li><b>현장에서는:</b> 지도의 위도·경도, 3D 게임 속 공 모양, 드론 카메라 방향이 모두 같은 방법을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="on">1 점 자리</span><i>→</i><span class="">2 탱탱함</span><i>→</i><span class="">3 부피</span><i>→</i><span class="">4 튀기</span><i>→</i><span class="">5 진행파</span><i>→</i><span class="">6 합쳐지기</span><i>→</i><span class="">7 이분법</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 둥근 슬라임 위에 점을 고르게 2,304개 찍으려면 점마다 무엇을 알아야 할까요?</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>x, y, z 세 숫자요. 그런데 그걸 2,304번이나 정할 자신은 없어요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>처음엔 다들 여기서 막혀요. 오늘은 숫자 두 개로 끝내는 방법을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 화면은 x, y, z 세 숫자로 점을 놓습니다. 둥근 면 위에서 세 숫자를 직접 고르면 점이 한쪽에 몰리기 쉽습니다.</p>
+      <p><b>앞 방법의 한계</b> — 평평한 바둑판 격자는 둥근 몸을 감싸면 꼭대기가 찌그러지고 틈이 생깁니다.</p>
+      <p><b>해법</b> — &#x27;꼭대기에서 얼마나 내려왔나(θ)&#x27;와 &#x27;둘레를 얼마나 돌았나(φ)&#x27;, 두 각도로 방향을 정합니다. 그다음 슬라임 모양에 맞게 옆은 1.15배, 위는 0.9배, 아래는 0.35배로 늘이고 줄입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 지구본에서 서울을 &#x27;북위 37도, 동경 127도&#x27;로 부르는 것과 같습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> θ, φ는 처음 보는 글자예요. 뭐라고 읽고, 무슨 뜻이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 삼각함수(sin, cos)와 원 위의 점 (cos φ, sin φ)</p>
+      <div class="formula">θ = π × i ÷ 25,  φ = 2π × j ÷ 96<br>x = sin θ × cos φ,  y = cos θ,  z = sin θ × sin φ</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>θ (세타)</b></td><td>꼭대기에서 내려온 각도. i번째 줄이면 180° × i ÷ 25</td></tr><tr><td><b>φ (파이)</b></td><td>둘레를 돈 각도. j번째 자리면 360° × j ÷ 96</td></tr><tr><td><b>sin θ</b></td><td>가운데 축에서 떨어진 거리(반지름)</td></tr><tr><td><b>1.15, 0.9, 0.35</b></td><td>슬라임 모양: 옆으로 넓게, 위는 조금 낮게, 아래는 바닥에 납작하게</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>6번째 줄이면 θ = 180° × 6 ÷ 25 = 43.2° (0.754 라디안)</li><li>sin 43.2° = 0.685,  cos 43.2° = 0.729</li><li>둘레 24번째면 φ = 360° × 24 ÷ 96 = 90° → x = 0.685 × cos 90° = 0,  y = <b>0.729</b>,  z = 0.685 × sin 90° = <b>0.685</b></li><li>슬라임 모양을 입히면 (0 × 1.15, 0.729 × 0.9, 0.685 × 1.15) = <b>(0, 0.656, 0.787)</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> 아, 줄 번호와 자리 번호 두 개만 알면 x, y, z가 저절로 나오는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 옆에서 본 슬라임과 꼭대기에서 내려온 각도 θ, 오른쪽은 위에서 본 원과 둘레 각도 φ"><rect width="860" height="300" fill="#fff"/>
+<line x1="40" y1="230" x2="360" y2="230" stroke="#c9d3dd"/>
+<path d="M60 230 C60 120 120 70 200 70 C280 70 340 120 340 230" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<line x1="200" y1="60" x2="200" y2="230" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="200" y1="190" x2="300" y2="104" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M200 150 A40 40 0 0 1 228 160" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="214" y="146" font-size="16" fill="#e0952f">θ</text>
+<circle cx="300" cy="104" r="7" fill="#e2577f"/><text x="312" y="98" font-size="14" fill="#1b2430">점 하나</text>
+<text x="50" y="270" font-size="14" fill="#5b6878">옆에서 본 슬라임: θ = 꼭대기에서 얼마나 내려왔나</text>
+<circle cx="640" cy="150" r="100" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<line x1="640" y1="150" x2="755" y2="150" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="640" y1="150" x2="711" y2="79" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M680 150 A40 40 0 0 0 668 122" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="688" y="132" font-size="16" fill="#e0952f">φ</text>
+<circle cx="711" cy="79" r="7" fill="#e2577f"/>
+<text x="520" y="280" font-size="14" fill="#5b6878">위에서 본 슬라임: φ = 둘레를 얼마나 돌았나</text></svg><figcaption>각도 두 개(θ, φ)만 정하면 점 하나의 방향이 정해집니다. 24줄 × 96자리 = 2,304개.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>줄 수를 3으로 줄이면 어떻게 될까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>줄이 적으면 계산이 빨라지니 무조건 좋습니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>빠르긴 한데… 그게 아직 슬라임으로 보여? 첫 슬라이더를 끝까지 내려 봐.</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>3줄이면 고리 세 개만 떠 있어요. 20줄은 넘어야 말랑한 몸으로 보여요.</div></div></div>
+  <div id="anim" data-hint="아래 두 슬라이더로 점 하나를 골라 θ와 φ, 그리고 (x, y, z)를 확인해 보세요." data-alt="점을 어디에 찍을까 — 구면좌표 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?rings=6">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>스터디카페 좌석을 &#x27;3층 12번&#x27;으로 부르면 바로 찾습니다. 층과 번호, 두 숫자면 충분합니다.</p></div><div><h3>현장에서는</h3><p>3D 게임은 공이나 행성 모양을 만들 때 이 두 각도로 점을 찍고, 모양에 맞게 축마다 늘이거나 줄입니다. 드론 카메라도 &#x27;아래로 몇 도, 옆으로 몇 도&#x27;로 방향을 저장합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>꼭대기와 바닥 한가운데(θ = 0°, 180°)는 일부러 뺐습니다. 넣으면 96개 점이 한 자리에 겹칩니다. 또 이 방법은 꼭대기 쪽 줄일수록 점 사이가 촘촘해집니다. 여기서는 그 차이를 그대로 두었습니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch01_sphere.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.arange(1, RINGS + 1)</code></td><td>1, 2, … 24 — 꼭대기(0)와 바닥(25)은 뺀 24줄</td></tr><tr><td><code>np.meshgrid(...)</code></td><td>24줄 × 96자리의 모든 조합 만들기</td></tr><tr><td><code>d * np.array([WIDE, TOP, BASE…])</code></td><td>방향에 슬라임 모양(옆 1.15, 위 0.9)을 곱하기</td></tr></table>
+    <pre class="code"><code># 1장 점 자리 — 각도 두 개(θ, φ)로 슬라임 몸 위 2,304개 점의 자리 정하기
+# 실행: python ch01_sphere.py  →  ch01_sphere.png
+import numpy as np
+import matplotlib.pyplot as plt
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+RINGS, AROUND = 24, 96                       # 위에서 아래 24줄 × 둘레 96개
+WIDE, TOP, BASE = 1.15, 0.9, 0.35            # 몸 모양: 옆으로 1.15배, 위는 0.9배, 아래는 0.35배(바닥에 퍼짐)
+
+i = np.arange(1, RINGS + 1)                  # 1~24번째 줄 (꼭대기·바닥 한가운데는 뺌)
+j = np.arange(AROUND)
+TH, PH = np.meshgrid(np.pi * i / (RINGS + 1), 2 * np.pi * j / AROUND)
+x, y, z = np.sin(TH) * np.cos(PH), np.cos(TH), np.sin(TH) * np.sin(PH)
+print(&quot;점 개수:&quot;, x.size)
+
+th6, ph = np.pi * 6 / (RINGS + 1), np.pi / 2          # 6번째 줄, 둘레 24번째(90°)
+d = np.array([np.sin(th6) * np.cos(ph), np.cos(th6), np.sin(th6) * np.sin(ph)])
+print(&quot;6번째 줄 θ =&quot;, round(th6, 3), &quot;라디안 =&quot;, round(np.degrees(th6), 1), &quot;도&quot;)
+print(&quot;방향 (x, y, z) =&quot;, np.round(d, 3))
+shape = d * np.array([WIDE, TOP, WIDE])
+print(&quot;슬라임 모양을 입힌 자리 =&quot;, np.round(shape, 3))
+
+sy = np.where(y &gt; 0, TOP, BASE)
+fig = plt.figure(figsize=(9, 4), dpi=110)
+a = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
+a.scatter(x * WIDE, z * WIDE, y * sy, s=1, c=y, cmap=&quot;winter&quot;)
+a.set_title(&quot;2,304 dots: 24 rings x 96 around&quot;); a.set_box_aspect((1, 1, 0.55)); a.set_axis_off()
+b = fig.add_subplot(1, 2, 2)
+t = np.linspace(0, np.pi, 200)
+b.plot(np.sin(t) * WIDE, np.cos(t) * np.where(np.cos(t) &gt; 0, TOP, BASE), color=&quot;#2f7fb8&quot;)
+b.plot(np.sin(np.pi * i / (RINGS + 1)) * WIDE, np.cos(np.pi * i / (RINGS + 1)) * np.where(np.cos(np.pi * i / (RINGS + 1)) &gt; 0, TOP, BASE), &quot;o&quot;, ms=3, color=&quot;#e0952f&quot;)
+b.set_title(&quot;Side view: one dot per ring&quot;); b.set_aspect(&quot;equal&quot;); b.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch01_sphere.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">점 개수: 2304
+6번째 줄 θ = 0.754 라디안 = 43.2 도
+방향 (x, y, z) = [0.    0.729 0.685]
+슬라임 모양을 입힌 자리 = [0.    0.656 0.787]</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch01_sphere.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch01_sphere.webp" width="990" height="418" alt="점을 어디에 찍을까 — 구면좌표 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_sphere.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 슬라임 모양 점 구름을 그리는 코드를 써 줘.
+- 위에서 아래로 24줄, 둘레로 96개, 모두 2,304개 점.
+- 줄 번호 i는 1부터 24까지 쓰고 θ = π × i / 25 로 한다(꼭대기 0과 바닥 25는 넣지 않는다).
+- 둘레 각도 φ = 2π × j / 96 (j = 0~95).
+- 방향: x = sin θ cos φ, y = cos θ, z = sin θ sin φ.
+- 슬라임 모양: x와 z에 1.15를 곱하고, y가 양수면 0.9, 음수면 0.35를 곱한다.
+- 왼쪽에는 3D 산점도, 오른쪽에는 옆에서 본 윤곽과 24줄의 자리를 그린다.
+- 점 개수와, i=6, φ=90°인 점의 방향 (x, y, z)와 모양을 입힌 자리를 소수 셋째 자리까지 출력한다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>θ를 0부터 넣어서(linspace(0, π, …)) 꼭대기에 96개 점이 겹치는지 — 점 개수가 2,304가 맞는지 확인하세요.</li><li>y가 음수일 때 0.35를 곱하지 않아 공처럼 둥근 바닥이 되는지 — 슬라임은 바닥에 퍼져 있어야 합니다.</li><li>각도를 도(°)로 넣고 np.sin에 그대로 쓰는지 — numpy는 라디안을 씁니다. 출력 y가 0.729인지 보세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. y = cos 43.2° = 0.729입니다. 0.656은 모양(0.9배)을 입힌 뒤의 값이에요." data-wrong="방향의 높이는 cos θ예요. cos 43.2°를 계산해 보세요."><b>질문 1. 24줄 × 96자리 슬라임에서 6번째 줄, 둘레 24번째(90°) 점의 방향 y는? (θ = 43.2°)</b><div class="opts"><button class="opt" data-ok="0">0.685</button><button class="opt" data-ok="1">0.729</button><button class="opt" data-ok="0">0.656</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 12 × 96 = 1,152개입니다." data-wrong="줄 수 × 둘레 개수를 계산해 보세요."><b>질문 2. 줄 수를 24에서 12로 줄이면 점은 몇 개가 될까요? (둘레는 96개 그대로)</b><div class="opts"><button class="opt" data-ok="1">1,152개</button><button class="opt" data-ok="0">2,304개</button><button class="opt" data-ok="0">576개</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. sin 0 = 0이라 둘레 96개가 모두 꼭대기 한 점에 모입니다." data-wrong="θ = 0일 때 반지름 sin θ가 얼마인지 생각해 보세요."><b>질문 3. θ = 0(꼭대기)인 줄을 넣으면 어떤 일이 생길까요?</b><div class="opts"><button class="opt" data-ok="1">96개 점이 한 자리에 겹친다</button><button class="opt" data-ok="0">슬라임이 납작해진다</button><button class="opt" data-ok="0">점이 모두 사라진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>두 숫자로 자리를 정하는 이 방법은 지도, 카메라, 게임에서 똑같이 쓰입니다. 다음 장에서는 이 몸을 꾹 눌렀을 때 어떻게 되돌아오는지 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>슬라임 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 탱탱함</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>구면좌표</dt><dd>각도 두 개(θ, φ)로 둥근 면 위의 자리를 정하는 방법</dd><dt>삼각함수</dt><dd>각도를 길이로 바꾸는 sin, cos</dd><dt>축별 늘이기</dt><dd>x, y, z에 서로 다른 수를 곱해 공을 원하는 모양으로 바꾸기</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

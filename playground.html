@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>슬라임 놀이터 · creature_math_02_slime</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#030909; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>슬라임 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 슬라임</span></h1>
+  <p>끌면 돌아가고, 휠이나 두 손가락으로 가까이 가면 겉면은 숫자, 안쪽 심은 한글 자음, 눈은 모음으로 되어 있는 것이 보입니다. 값을 바꾸며(넓은 화면은 오른쪽, 폰은 아래) 수학이 움직임을 어떻게 바꾸는지 확인해 보세요.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/slime-core.js</code>) 속 이름입니다.</p>
+
+    <div class="group">
+      <h3>슬라임 수 · <a href="ch06.html">6장 합쳐지기</a></h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1" class="on">1마리</button><button data-n="2">2마리</button><button data-n="12">12마리</button><button data-n="40">40마리 놀이판</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>몸 · 1장 구면좌표</h3>
+      <div class="row"><label>위에서 아래 줄 수<code>rings</code><span class="v" id="v-rings"></span></label><input type="range" id="rings" min="3" max="32" step="1"><small class="hint">줄이 적으면 고리 몇 개만, 24줄이면 둥근 몸 · <a href="ch01.html">1장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>출렁임 · 2장 감쇠 용수철 / 3장 부피</h3>
+      <canvas id="graph"></canvas>
+      <div class="row"><label>용수철 세기<code>stiff</code><span class="v" id="v-stiff"></span></label><input type="range" id="stiff" min="10" max="400" step="5"><small class="hint">올리면 탱탱하고 빠르게 떨림, 내리면 흐물흐물 · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label>출렁임 깎기<code>damp</code><span class="v" id="v-damp"></span></label><input type="range" id="damp" min="0" max="30" step="0.5"><small class="hint">0이면 멈추지 않고 계속 출렁임 · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label>부피 지키기<code>volume</code><span class="v" id="v-volume"></span></label><input type="range" id="volume" min="0" max="1" step="1"><small class="hint">0으로 끄면 눌려도 옆으로 퍼지지 않아 쪼그라든 것처럼 보임 · <a href="ch03.html">3장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>튀기 · 4장 중력과 반발</h3>
+      <div class="row"><label>반발 계수<code>bounce</code><span class="v" id="v-bounce"></span></label><input type="range" id="bounce" min="0" max="0.95" step="0.05"><small class="hint">튈 때마다 속도가 이만큼 남음. 높이는 그 제곱 · <a href="ch04.html">4장</a></small></div>
+      <div class="row"><label>뛰는 속도<code>hop</code><span class="v" id="v-hop"></span></label><input type="range" id="hop" min="0" max="8" step="0.1"><small class="hint">0이면 뛰지 않고 기어가기만 함</small></div>
+      <div class="row"><label>중력<code>gravity</code><span class="v" id="v-gravity"></span></label><input type="range" id="gravity" min="1.6" max="25" step="0.1"><small class="hint">1.6은 달, 9.8은 지구, 24.8은 목성</small></div>
+    </div>
+
+    <div class="group">
+      <h3>기어가기 · 5장 진행파</h3>
+      <div class="row"><label>물결 높이<code>wave</code><span class="v" id="v-wave"></span></label><input type="range" id="wave" min="0" max="0.2" step="0.005"><small class="hint">몸 위를 앞으로 흐르는 물결의 크기 · <a href="ch05.html">5장</a></small></div>
+      <div class="row"><label>한 걸음 시간(초)<code>crawlT</code><span class="v" id="v-crawlT"></span></label><input type="range" id="crawlT" min="0.4" max="3" step="0.05"><small class="hint">내리면 물결이 빨리 흐르고 빨리 기어감</small></div>
+      <div class="row"><label>보폭<code>stride</code><span class="v" id="v-stride"></span></label><input type="range" id="stride" min="0" max="0.8" step="0.01"><small class="hint">속도 = 보폭 ÷ 한 걸음 시간</small></div>
+    </div>
+
+    <div class="group">
+      <h3>합쳐지기 · 6장 메타볼 / 7장 이분법</h3>
+      <div class="row"><label>합쳐지기<code>merge</code><span class="v" id="v-merge"></span></label><input type="range" id="merge" min="0" max="1" step="1"><small class="hint">0이면 가까이 가도 각자 공 모양 · <a href="ch06.html">6장</a> (2마리 버튼으로 보기 좋음)</small></div>
+      <div class="row"><label>이분법 반복<code>steps</code><span class="v" id="v-steps"></span></label><input type="range" id="steps" min="0" max="12" step="1"><small class="hint">1~2번이면 이어진 곳이 울퉁불퉁, 8번이면 매끈 · <a href="ch07.html">7장</a></small></div>
+      <div class="row"><label>빛 번짐<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="2" step="0.05"><small class="hint">너무 올리면 화면이 하얗게 번짐</small></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">일시정지</button>
+        <button id="poke">꾹 누르기</button>
+        <button id="zoom">글자 가까이 보기</button>
+        <button id="reset">처음 값으로</button>
+      </div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. 출렁임 깎기를 0으로 하고 '꾹 누르기'를 누르면 멈추지 않고 계속 출렁입니다.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_02_slime · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/slime-core.js">slime-core.js</a> · 그리기 Three.js (MIT)
+</footer>
+
+<script type="module">
+import { Swarm, DEFAULTS } from './js/slime-core.js';
+import { createView } from './js/slime-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['rings', 'stiff', 'damp', 'volume', 'bounce', 'hop', 'gravity', 'wave', 'crawlT', 'stride', 'merge', 'steps', 'glow'];
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?damp=0&n=2
+for (const k of keys) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const swarm = new Swarm(+(Q.get('n') || 1), preset);
+const view = createView(document.getElementById('stage'), swarm, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+
+const fmt = { rings: 0, stiff: 0, damp: 1, volume: 0, bounce: 2, hop: 1, gravity: 1, wave: 3, crawlT: 2, stride: 2, merge: 0, steps: 0, glow: 2 };
+const show = (k, v) => (k === 'volume' || k === 'merge') ? (v ? '켜짐' : '꺼짐') : (+v).toFixed(fmt[k]);
+function syncUI() { for (const k of keys) { document.getElementById(k).value = swarm.p[k]; document.getElementById('v-' + k).textContent = show(k, swarm.p[k]); } }
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  swarm.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = show(k, swarm.p[k]);
+  if (k === 'rings') { swarm.rebuild(); view.attach(); }
+});
+syncUI();
+
+document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === swarm.n));
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', x === b));
+  swarm.setCount(+b.dataset.n); view.attach();
+}));
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('poke').onclick = () => { swarm.main.sv -= 4; };
+document.getElementById('zoom').onclick = () => view.zoomTo(2.6);
+document.getElementById('reset').onclick = () => { Object.assign(swarm.p, DEFAULTS); swarm.rebuild(); view.attach(); syncUI(); view.zoomTo(7.5, 0.5); };
+
+// 키(납작한 정도)와 높이 그래프 — 2·4장
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+const hs = [], ys = [];
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 6, mid = h * 0.45;
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, mid); g.lineTo(w - pad, mid); g.stroke();
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath();
+  hs.forEach((v, i) => { const x = pad + (w - 2 * pad) * i / 180, y = mid - (v - 1) * 60; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  g.strokeStyle = '#e0952f'; g.lineWidth = 1.5; g.beginPath();
+  ys.forEach((v, i) => { const x = pad + (w - 2 * pad) * i / 180, y = h - 14 - v * 14; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('파랑 = 키 배율(1이 보통), 주황 = 바닥에서 높이 · 최근 6초', pad, h - 2);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const m = swarm.main;
+  statusEl.innerHTML =
+    `<span>글자 <b>${swarm.count.toLocaleString()}</b></span>` +
+    `<span>슬라임 <b>${swarm.n}</b></span>` +
+    `<span>키 배율 <b>${m.sy.toFixed(2)}</b></span>` +
+    `<span>옆 배율 <b>${(swarm.p.volume ? 1 / Math.sqrt(m.sy) : 1).toFixed(2)}</b></span>` +
+    `<span>높이 <b>${Math.max(0, m.pos[1] - m.R * m.sy * 0.35).toFixed(2)}</b></span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+
+const DT = 1 / 30; let acc = 0;
+function tick() { swarm.step(DT); hs.push(swarm.main.sy); ys.push(Math.max(0, swarm.main.pos[1] - swarm.main.R * swarm.main.sy * 0.35)); if (hs.length > 180) { hs.shift(); ys.shift(); } }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; while (acc >= DT) { tick(); acc -= DT; } }
+  view.render(); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+if (capture) {
+  window.SLIME = { swarm, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(); drawGraph(); status(); } };
+  window.SLIME.render();
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

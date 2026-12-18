@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4장 통통 튀다가 멈추기 — 중력과 반발 계수 · 슬라임 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="슬라임이 뛰어올랐다가 떨어지고, 바닥에서 튈 때마다 조금씩 낮아지게 합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4장 통통 튀다가 멈추기 — 중력과 반발 계수">
+<meta property="og:description" content="슬라임이 뛰어올랐다가 떨어지고, 바닥에서 튈 때마다 조금씩 낮아지게 합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "통통 튀다가 멈추기 — 중력과 반발 계수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["중력 가속도", "반발 계수", "등비수열"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch04.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 점 자리</a><a href="ch02.html">2 탱탱함</a><a href="ch03.html">3 부피</a><a href="ch04.html" class=on>4 튀기</a><a href="ch05.html">5 진행파</a><a href="ch06.html">6 합쳐지기</a><a href="ch07.html">7 이분법</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">슬라임 수학 연구실 · 4장</div>
+<h1>통통 튀다가 멈추기 — 중력과 반발 계수</h1>
+<figure class="hero pending"><div class="ph">그림 준비 중 — 계단을 통통 내려오는 슬라임 봇은 튈 때마다 낮아지고, 바닥의 슬라임 둘은 하나로 합쳐진다. 하루·모아·시아가 지켜본다.</div></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 슬라임이 뛰어올랐다가 떨어지고, 바닥에서 튈 때마다 조금씩 낮아지게 합니다.</li><li><b>왜 중요한가:</b> 매번 같은 높이로 튀면 영원히 멈추지 않는 고무공 같아 젤리답지 않습니다.</li><li><b>현장에서는:</b> 농구공 검사, 스포츠 장비 규격, 물리 엔진의 충돌 처리가 같은 계수를 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 점 자리</span><i>→</i><span class="">2 탱탱함</span><i>→</i><span class="">3 부피</span><i>→</i><span class="on">4 튀기</span><i>→</i><span class="">5 진행파</span><i>→</i><span class="">6 합쳐지기</span><i>→</i><span class="">7 이분법</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>주판봇, 슬라임이 1만큼 높이에서 떨어지면 다음엔 얼마나 튈까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>1만큼이요! 떨어진 만큼 다시 올라갑니다!</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>에이, 젤리는 철퍼덕하잖아요. 훨씬 덜 튈 것 같은데요?</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨 말이 맞아요. 얼마나 덜 튀는지를 숫자 하나로 정해 봅시다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 중력만 있으면 슬라임은 떨어지기만 합니다. 바닥에서 어떻게 되돌아 나올지 정해야 합니다.</p>
+      <p><b>앞 방법의 한계</b> — 바닥에 닿으면 속도를 0으로 만들면 철퍼덕 붙어 버리고, 부호만 바꾸면 영원히 같은 높이로 튑니다.</p>
+      <p><b>해법</b> — 부딪힌 순간 위아래 속도에 −e를 곱합니다(e = 0.6, 반발 계수). 높이는 속도의 제곱에 비례하므로 튈 때마다 e² = 0.36배가 됩니다. 부딪힌 속도만큼 2장의 용수철을 눌러 철퍼덕 납작해지게 합니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 튈 때마다 속도의 60%만 남고, 나머지 40%는 젤리가 출렁이며 써 버립니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 속도는 0.6배인데 왜 높이는 0.36배예요?</div></div>
+      <p class="school">학교 수학으로 보면: 등가속도 운동 h = v² ÷ 2g, 등비수열</p>
+      <div class="formula">최고 높이 h = v² ÷ (2 × 9.8)<br>튄 뒤 속도 = 0.6 × 부딪힌 속도  →  높이 × 0.6² = × 0.36</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>9.8</b></td><td>중력 가속도 g. 1초마다 아래로 9.8씩 빨라짐</td></tr><tr><td><b>v²</b></td><td>속도의 제곱. 속도가 0.6배면 0.36배</td></tr><tr><td><b>e = 0.6</b></td><td>반발 계수. 1이면 완전 탄성, 0이면 철퍼덕</td></tr><tr><td><b>2v ÷ g</b></td><td>한 번 날아 있는 시간</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>뛰는 속도 4.4 → h = 4.4² ÷ 19.6 = 19.36 ÷ 19.6 = <b>0.988</b></li><li>튈 때마다 높이: 0.988 → 0.356 → 0.128 → 0.046 (매번 × 0.36)</li><li>첫 비행 시간 = 2 × 4.4 ÷ 9.8 = <b>0.898초</b></li><li>모든 튀기가 끝날 때까지 = 0.898 ÷ (1 − 0.6) = <b>2.24초</b> (무한히 튀어도 시간은 유한)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 속도가 0.6배면 올라가는 시간도 0.6배, 평균 속도도 0.6배라서 곱하면 0.36배구나!</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="공중에 그린 튀기 궤적. 튈 때마다 높이가 0.36배로 줄고, 닿을 때마다 납작해진다"><rect width="860" height="300" fill="#fff"/>
+<line x1="30" y1="250" x2="830" y2="250" stroke="#c9d3dd"/>
+<path d="M60 250 Q160 -10 260 250 Q320 105 380 250 Q416 158 452 250 Q474 192 496 250" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<ellipse cx="260" cy="244" rx="30" ry="7" fill="#7be0c4"/><ellipse cx="380" cy="245" rx="22" ry="6" fill="#7be0c4"/><ellipse cx="452" cy="246" rx="16" ry="5" fill="#7be0c4"/>
+<text x="130" y="110" font-size="14" fill="#1b2430">0.988</text><text x="350" y="170" font-size="14" fill="#1b2430">0.356</text><text x="430" y="215" font-size="13" fill="#1b2430">0.128</text>
+<text x="560" y="90" font-size="15" fill="#e0952f">속도 × 0.6</text><text x="560" y="120" font-size="15" fill="#e0952f">높이 × 0.36</text>
+<text x="560" y="150" font-size="15" fill="#5b6878">닿을 때마다 철퍼덕 (2장 용수철)</text>
+<text x="40" y="285" font-size="14" fill="#5b6878">바닥 — 아랫면(중심 − 0.35 × 키 × R)이 0보다 내려가면 튀어 오름</text></svg><figcaption>튈 때마다 높이는 0.36배. 모든 튀기를 더해도 2.24초면 끝납니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>반발 계수를 1로 올리면 어떻게 될까요?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>1이면 손해 없이 튀는 거잖아. 영원히 통통통!</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>젤리가 탱탱볼이 됐어요… 이건 슬라임이 아닌데요.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>e = 0.2면 높이가 0.04배! 거의 바로 철퍼덕 붙습니다.</div></div></div>
+  <div id="anim" data-hint="반발 계수와 중력을 바꿔 보세요. 오른쪽 그래프에 튈 때마다의 높이가 막대로 쌓입니다." data-alt="통통 튀다가 멈추기 — 중력과 반발 계수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?bounce=0.9">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="4장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>농구공을 떨어뜨리면 처음 높이의 절반 남짓까지 튀고, 진흙 덩어리는 거의 튀지 않습니다. 반발 계수가 다르기 때문입니다.</p></div><div><h3>현장에서는</h3><p>국제 농구 규격은 1.8 m에서 떨어뜨린 공이 약 1.2~1.4 m까지 튀어야 한다고 정합니다(반발 계수 약 0.8). 게임과 로봇 시뮬레이터의 물리 엔진도 물체마다 반발 계수를 넣어 충돌을 처리합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제로는 튈 때 잃는 에너지가 부딪힌 속도에 따라 조금씩 다르고, 공기 저항도 있습니다. 여기서는 e를 늘 0.6으로 두었습니다. 또 아주 느리게(속도 0.6보다 작게) 부딪히면 튀지 않고 바닥에 멈추게 했습니다. 그러지 않으면 아주 작은 튀기가 끝없이 이어집니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch04_bounce.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>v -= G * DT</code></td><td>중력: 장면마다 아래로 9.8 × 1/30씩 빨라짐</td></tr><tr><td><code>v = -e * v if v &lt; -0.6 else 0</code></td><td>바닥: 빠르게 닿으면 0.6배로 튀고, 느리면 멈춤</td></tr><tr><td><code>v * v / (2 * G)</code></td><td>최고 높이</td></tr></table>
+    <pre class="code"><code># 4장 통통 튀기 — 중력 9.8, 바닥에서 속도 × 0.6 (반발 계수)
+# 실행: python ch04_bounce.py  →  ch04_bounce.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+G, E, HOP, DT = 9.8, 0.6, 4.4, 1 / 30
+
+print(&quot;뛰는 속도 4.4 → 최고 높이 = v² ÷ 2g =&quot;, round(HOP ** 2 / (2 * G), 3))
+v, hs = HOP, []
+for k in range(4):
+    hs.append(v * v / (2 * G)); v *= E
+print(&quot;튈 때마다 높이:&quot;, [round(h, 3) for h in hs], &quot; (매번 × 0.6² = × 0.36)&quot;)
+print(&quot;첫 비행 시간 = 2v ÷ g =&quot;, round(2 * HOP / G, 3), &quot;초&quot;)
+print(&quot;모든 튀기가 끝날 때까지 = 첫 비행 ÷ (1 − 0.6) =&quot;, round(2 * HOP / G / (1 - E), 2), &quot;초&quot;)
+
+def simulate(e=E, seconds=3.5):
+    y, v, T, Y = 0.0, HOP, [], []
+    for n in range(int(seconds / DT)):
+        v -= G * DT; y += v * DT
+        if y &lt; 0:
+            y = 0; v = -e * v if v &lt; -0.6 else 0
+        T.append((n + 1) * DT); Y.append(y)
+    return np.array(T), np.array(Y)
+
+T, Y = simulate()
+fig, ax = plt.subplots(figsize=(9, 3.8), dpi=110)
+for e, col in ((0.6, &quot;#2f7fb8&quot;), (0.9, &quot;#e0952f&quot;), (0.2, &quot;#e2577f&quot;)):
+    t, y = simulate(e); ax.plot(t, y, color=col, label=f&quot;bounce e = {e}&quot;)
+ax.set_xlabel(&quot;Time (s)&quot;); ax.set_ylabel(&quot;Height above floor&quot;); ax.set_title(&quot;Every bounce keeps e of the speed, e^2 of the height&quot;)
+ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.savefig(&quot;ch04_bounce.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">뛰는 속도 4.4 → 최고 높이 = v² ÷ 2g = 0.988
+튈 때마다 높이: [0.988, 0.356, 0.128, 0.046]  (매번 × 0.6² = × 0.36)
+첫 비행 시간 = 2v ÷ g = 0.898 초
+모든 튀기가 끝날 때까지 = 첫 비행 ÷ (1 − 0.6) = 2.24 초</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch04_bounce.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch04_bounce.webp" width="990" height="418" alt="통통 튀다가 멈추기 — 중력과 반발 계수 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch04_bounce.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬으로 바닥에서 튀는 슬라임의 높이를 계산하는 코드를 써 줘.
+- 중력 g = 9.8, 처음 위로 뛰는 속도 4.4, 반발 계수 e = 0.6, 한 장면 1/30초.
+- 장면마다 v -= g*dt, y += v*dt. y가 0 아래로 가면 y = 0으로 두고, v &lt; -0.6이면 v = -e*v, 아니면 v = 0.
+- 최고 높이 v²/(2g), 튈 때마다 높이 4개(매번 e²배), 첫 비행 시간 2v/g, 전체 튀기 시간 (2v/g)/(1-e)를 출력한다.
+- e = 0.6, 0.9, 0.2 세 경우의 높이를 3.5초 동안 한 그래프에 그린다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>높이에도 e를 곱하는지(0.6배) — 튈 때마다 높이가 0.593, 0.356…이면 틀렸습니다. 높이는 e² = 0.36배입니다.</li><li>바닥 아래로 들어간 y를 0으로 되돌리지 않는지 — 슬라임이 바닥을 뚫고 내려가거나 바닥에 끼어 떨립니다.</li><li>느린 충돌에서 멈추는 조건이 없는지 — 그래프 끝에서 아주 작은 떨림이 끝없이 이어지면 이 문제입니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 0.988 × 0.6² = 0.988 × 0.36 = 0.356입니다." data-wrong="속도가 0.6배면 높이는 속도의 제곱에 비례해요. 0.6 × 0.6을 곱해 보세요."><b>질문 1. 반발 계수 0.6인 슬라임이 높이 0.988까지 뛰었다가 떨어졌습니다. 한 번 튄 뒤 최고 높이는?</b><div class="opts"><button class="opt" data-ok="0">0.593</button><button class="opt" data-ok="1">0.356</button><button class="opt" data-ok="0">0.988</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.9² = 0.81. 탱탱볼처럼 오래 튑니다." data-wrong="높이는 반발 계수의 제곱만큼 남아요."><b>질문 2. 반발 계수를 0.6에서 0.9로 올리면 한 번 튈 때 높이는 몇 배가 남을까요?</b><div class="opts"><button class="opt" data-ok="0">0.9배</button><button class="opt" data-ok="1">0.81배</button><button class="opt" data-ok="0">0.36배</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2 × 4.4 ÷ 9.8 = 0.898초. 올라가는 데 0.449초, 내려오는 데 0.449초입니다." data-wrong="올라가는 시간 v ÷ g에 내려오는 시간을 더해 보세요."><b>질문 3. 뛰는 속도 4.4로 뛰었을 때 처음 바닥에 다시 닿을 때까지의 시간은? (g = 9.8)</b><div class="opts"><button class="opt" data-ok="0">0.449초</button><button class="opt" data-ok="1">0.898초</button><button class="opt" data-ok="0">2.24초</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>튀기는 중력과 숫자 하나 e로 끝났습니다. 다음 장에서는 바닥에 내려앉은 슬라임이 꿈틀꿈틀 기어가게 합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← 앞 장</small>3장 부피</a><a class="next" href="ch05.html"><small>다음 장 →</small>5장 진행파</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>중력 가속도</dt><dd>1초마다 아래로 9.8씩 빨라지게 하는 값 g</dd><dt>반발 계수</dt><dd>부딪힌 뒤 남는 속도의 비율 e (0~1)</dd><dt>등비수열</dt><dd>같은 수(e²)를 계속 곱해 가는 수의 줄. 무한히 더해도 유한한 합</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

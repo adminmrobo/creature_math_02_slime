@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 2장 · 슬라임 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch02.html">2장 해설로</a></div>
+<div class="meta">슬라임 수학 연구실 · 활동지</div>
+<h1>2장 눌렀다 놓으면 출렁 — 감쇠 용수철</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 눌린 슬라임이 원래 키로 돌아가며 몇 번 출렁이다 멈추게 합니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">가속도 a = −k × (키 − 1) − c × 속도<br>속도 ← 속도 + a × 1/30,  키 ← 키 + 속도 × 1/30</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>깎는 힘 c를 0으로 하고 꾹 누르기</td><td></td><td></td></tr><tr><td>용수철 세기 k를 30으로</td><td></td><td></td></tr><tr><td>k를 400으로</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>키 0.7, 속도 0에서 손을 뗀 순간의 가속도는? (k = 120, c = 4)</p><ol type="a"><li>−36</li><li>36</li><li>84</li></ol><p class="blank">내 답과 이유: </p></li><li><p>깎는 힘 c를 0으로 하면 1초 뒤 떨림 폭은 처음의 몇 배일까요?</p><ol type="a"><li>0.135배</li><li>1배 (줄지 않음)</li><li>0배 (바로 멈춤)</li></ol><p class="blank">내 답과 이유: </p></li><li><p>용수철 세기 k를 120에서 30으로 줄이면 한 번 떨리는 시간은?</p><ol type="a"><li>절반이 된다</li><li>두 배가 된다</li><li>네 배가 된다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>36 — 맞아요. −120 × (−0.3) = 36. 위쪽(키가 커지는 쪽)으로 되밉니다.</li><li>1배 (줄지 않음) — 맞아요. e^(−0 ÷ 2) = e^0 = 1. 하나도 줄지 않고 계속 출렁입니다.</li><li>두 배가 된다 — 맞아요. 2π ÷ √30은 2π ÷ √120의 두 배입니다(√4 = 2). 흐물흐물 느리게 떨립니다.</li></ol><p class="meta">숫자는 저장소의 python/ch02_spring.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

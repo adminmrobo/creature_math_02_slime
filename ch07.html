@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 겉면은 정확히 어디? — 이분법 · 슬라임 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="합쳐진 슬라임의 겉면(기운 = 1인 곳)을 반씩 좁혀 가며 찾습니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7장 겉면은 정확히 어디? — 이분법">
+<meta property="og:description" content="합쳐진 슬라임의 겉면(기운 = 1인 곳)을 반씩 좁혀 가며 찾습니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "겉면은 정확히 어디? — 이분법", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["이분법", "중간값 정리", "수렴 속도"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch07.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 점 자리</a><a href="ch02.html">2 탱탱함</a><a href="ch03.html">3 부피</a><a href="ch04.html">4 튀기</a><a href="ch05.html">5 진행파</a><a href="ch06.html">6 합쳐지기</a><a href="ch07.html" class=on>7 이분법</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">슬라임 수학 연구실 · 7장</div>
+<h1>겉면은 정확히 어디? — 이분법</h1>
+<figure class="hero pending"><div class="ph">그림 준비 중 — 시아가 돋보기로 슬라임 봇의 겉면을 들여다보며 점 하나하나의 자리를 확인한다.</div></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 합쳐진 슬라임의 겉면(기운 = 1인 곳)을 반씩 좁혀 가며 찾습니다.</li><li><b>왜 중요한가:</b> 6장의 식은 &#x27;몸 안이냐 밖이냐&#x27;만 알려 줄 뿐, 겉면이 어디인지 바로 답해 주지 않습니다.</li><li><b>현장에서는:</b> 계산기의 제곱근, 공학 프로그램의 방정식 풀기, 3D 그래픽의 표면 찾기가 같은 방법을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 점 자리</span><i>→</i><span class="">2 탱탱함</span><i>→</i><span class="">3 부피</span><i>→</i><span class="">4 튀기</span><i>→</i><span class="">5 진행파</span><i>→</i><span class="">6 합쳐지기</span><i>→</i><span class="on">7 이분법</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>주판봇, 슬라임 가운데에서 이웃 쪽으로 걸어가다 보면 어디서 몸 밖으로 나갈까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>1부터 1.6까지 0.0001씩 전부 재 보겠습니다! 11,000번이면 됩니다!</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>점이 2,304개인데 점마다 11,000번이요? 1초에 30장면은 못 그려요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>8번이면 됩니다. 스무고개처럼 반씩 잘라 나가면 돼요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 6장의 기운 f는 어떤 자리를 넣으면 값을 알려 줍니다. 하지만 f = 1이 되는 자리를 식으로 바로 풀기는 어렵습니다.</p>
+      <p><b>앞 방법의 한계</b> — 조금씩 전부 재 보는 방법은 정확해지려면 너무 많이 재야 합니다. 0.0043 간격으로 1.1 구간을 재려면 256번이 필요합니다.</p>
+      <p><b>해법</b> — 답이 있는 구간 [안, 밖]의 가운데를 잽니다. 가운데가 아직 몸 안(f ≥ 1)이면 바깥쪽 절반, 몸 밖이면 안쪽 절반만 남깁니다. 한 번에 구간이 절반이 되니, 8번이면 1/256입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 스무고개에서 &#x27;50보다 커?&#x27;처럼 묻는 것과 같습니다. 1~100 사이 숫자도 7번 질문이면 맞힙니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/jupanbot.webp" alt="주판봇"><div><b>주판봇</b> 8번만 재는데 어떻게 256번 잰 것과 같은 정확도가 나옵니까?</div></div>
+      <p class="school">학교 수학으로 보면: 거듭제곱 (1/2)ⁿ, 중간값 정리</p>
+      <div class="formula">가운데 m = (안 + 밖) ÷ 2<br>f(m) ≥ 1 → 안 = m,  아니면 → 밖 = m<br>n번 뒤 구간 길이 = 처음 길이 × (1/2)ⁿ</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>안, 밖</b></td><td>답이 그 사이에 있는 구간의 양 끝 (안쪽은 몸 안, 바깥쪽은 몸 밖)</td></tr><tr><td><b>f(m)</b></td><td>6장의 기운. 내 기운 1/m² + 이웃 기운 1/(3.2 − m)²</td></tr><tr><td><b>(1/2)ⁿ</b></td><td>n번 반으로 자른 비율. 8번이면 1/256</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>이웃(R = 1)이 3.2 떨어져 있을 때, 그쪽 방향 겉면 찾기. 처음 구간 [0.5, 1.6]</li><li>1번째: 가운데 1.05, f = 1.123 → 몸 안 → [1.05, 1.6]</li><li>2번째: 가운데 1.325, f = 0.854 → 몸 밖 → [1.05, 1.325]</li><li>8번 뒤: 겉면 r = <b>1.147</b>, 남은 구간 1.1 ÷ 256 = <b>0.0043</b></li><li>이웃이 없으면 겉면은 1 → 이웃 쪽으로 <b>14.7%</b> 부풀었음</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/jupanbot.webp" alt="주판봇"><div><b>주판봇</b> 한 번에 절반씩 버리니까 8번이면 2를 8번 곱한 256분의 1! 계산이 2,304 × 8번이면 충분합니다!</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="수직선 위에서 구간이 매번 절반으로 줄어드는 모습. 1번째 0.5~1.6에서 8번째 약 1.147 근처로"><rect width="860" height="300" fill="#fff"/>
+<line x1="60" y1="60" x2="800" y2="60" stroke="#c9d3dd"/>
+<text x="50" y="45" font-size="13" fill="#5b6878">0.5</text><text x="785" y="45" font-size="13" fill="#5b6878">1.6</text>
+<rect x="60" y="54" width="740" height="12" fill="#7be0c4" rx="4"/>
+<rect x="430" y="94" width="370" height="12" fill="#7be0c4" rx="4"/><text x="300" y="105" font-size="13" fill="#1b2430">1번: 1.05 몸 안</text>
+<rect x="430" y="134" width="185" height="12" fill="#7be0c4" rx="4"/><text x="660" y="145" font-size="13" fill="#1b2430">2번: 1.325 몸 밖</text>
+<rect x="430" y="174" width="93" height="12" fill="#7be0c4" rx="4"/><text x="560" y="185" font-size="13" fill="#1b2430">3번: 1.1875 몸 밖</text>
+<rect x="430" y="214" width="46" height="12" fill="#7be0c4" rx="4"/><text x="500" y="225" font-size="13" fill="#1b2430">4번: 1.119 몸 안</text>
+<line x1="493" y1="40" x2="493" y2="250" stroke="#e2577f" stroke-dasharray="4 4"/>
+<text x="400" y="275" font-size="14" fill="#e2577f">겉면 1.147 — 8번이면 구간 0.0043</text></svg><figcaption>잴 때마다 답이 있는 구간이 절반이 됩니다. 8번이면 처음의 1/256.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>반복 횟수를 2번으로 줄이면 어떻게 될까요?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>2번이면 4배 빨라지잖아. 겉면이 좀 틀려도 누가 알겠어?</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>합쳐진 다리가 계단처럼 울퉁불퉁해요. 다 보이는데요!</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>2번이면 구간이 1.1 ÷ 4 = 0.275. 겉면이 최대 0.14나 어긋납니다!</div></div></div>
+  <div id="anim" data-hint="반복 횟수를 1부터 하나씩 올리며 구간이 좁아지는 모습과 아래 표를 보세요. 이웃 거리도 바꿔 볼 수 있습니다." data-alt="겉면은 정확히 어디? — 이분법 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=2&steps=2">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="7장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>스무고개, 업다운 숫자 맞히기, 두꺼운 사전에서 단어를 찾을 때 가운데를 펼쳐 앞뒤를 고르는 것이 모두 이분법입니다.</p></div><div><h3>현장에서는</h3><p>계산기와 컴퓨터는 제곱근이나 복잡한 방정식의 답을 이분법이나 그 빠른 친척(뉴턴법)으로 찾습니다. 3D 그래픽은 광선을 쏴서 물체 겉면과 만나는 곳을 이렇게 좁혀 찾고, 소프트웨어 개발자는 버그가 생긴 커밋을 &#x27;git bisect&#x27;로 반씩 좁혀 찾습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>이분법은 처음 구간의 양 끝이 하나는 몸 안, 하나는 몸 밖이어야 답을 보장합니다. 두 슬라임이 깊이 겹쳐 바깥 끝까지 몸 안이면 답이 없습니다. 엔진은 그런 점을 &#x27;이웃 몸속에 묻힌 점&#x27;으로 보고 그리지 않습니다. 또 구간 안에 겉면이 두 번 있으면(몸 밖 → 안 → 밖) 그중 하나만 찾습니다. 그래서 화면을 그리는 엔진은 먼저 0.15씩 성큼성큼 나가며 처음으로 몸 밖이 되는 칸을 찾고, 그 칸 안에서만 이분법을 8번 씁니다. 이웃이 먼 점은 이분법 없이 원래 모양을 그대로 씁니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch07_bisect.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>m = (lo + hi) / 2</code></td><td>구간 가운데</td></tr><tr><td><code>if inside: lo = m else: hi = m</code></td><td>답이 있는 절반만 남김</td></tr><tr><td><code>1.1 / 2 ** k</code></td><td>k번 뒤 구간 길이</td></tr></table>
+    <pre class="code"><code># 7장 겉면 찾기 — 이분법: f(r) = 1 인 r을 반씩 좁혀 찾기
+# 실행: python ch07_bisect.py  →  ch07_bisect.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+D = 3.2                                       # 이웃 슬라임(R=1)까지 거리
+def f(r):                                     # 내 기운 + 이웃 기운 (이웃 쪽으로 r만큼 나아간 곳)
+    return 1 / r ** 2 + 1 / (D - r) ** 2
+
+lo, hi = 0.5, 1.6
+rows = []
+for k in range(8):
+    m = (lo + hi) / 2
+    inside = f(m) &gt;= 1
+    rows.append((k + 1, lo, hi, m, f(m)))
+    print(f&quot;{k + 1}번째: [{lo:.4f}, {hi:.4f}] 가운데 {m:.4f}, f = {f(m):.4f} → {&#x27;아직 몸 안, 바깥쪽 반&#x27; if inside else &#x27;몸 밖, 안쪽 반&#x27;}&quot;)
+    if inside: lo = m
+    else: hi = m
+print(&quot;찾은 겉면 r =&quot;, round((lo + hi) / 2, 4), &quot; 남은 구간 길이 =&quot;, round(hi - lo, 4), &quot;= 1.1 ÷ 256&quot;)
+print(&quot;이웃이 없을 때 겉면은 r = 1 → 이웃 쪽으로&quot;, round(((lo + hi) / 2 - 1) * 100, 1), &quot;% 부풀었음&quot;)
+
+r = np.linspace(0.6, 1.6, 200)
+fig, (p1, p2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+p1.plot(r, f(r), color=&quot;#2f7fb8&quot;); p1.axhline(1, color=&quot;#e2577f&quot;, ls=&quot;--&quot;, label=&quot;f = 1 (surface)&quot;)
+for k, lo_, hi_, m, fm in rows[:5]:
+    p1.plot([lo_, hi_], [3.2 - 0.25 * k] * 2, color=&quot;#e0952f&quot;, lw=3)
+p1.set_ylim(0, 3.5); p1.set_xlabel(&quot;r (distance from center)&quot;); p1.set_title(&quot;Halve the bracket each step&quot;); p1.legend(); p1.grid(alpha=.3)
+p2.semilogy(range(0, 13), [1.1 / 2 ** k for k in range(13)], &quot;o-&quot;, color=&quot;#2f7fb8&quot;)
+p2.set_xlabel(&quot;Steps&quot;); p2.set_ylabel(&quot;Bracket width&quot;); p2.set_title(&quot;8 steps -&gt; 1/256&quot;); p2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch07_bisect.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">1번째: [0.5000, 1.6000] 가운데 1.0500, f = 1.1234 → 아직 몸 안, 바깥쪽 반
+2번째: [1.0500, 1.6000] 가운데 1.3250, f = 0.8540 → 몸 밖, 안쪽 반
+3번째: [1.0500, 1.3250] 가운데 1.1875, f = 0.9560 → 몸 밖, 안쪽 반
+4번째: [1.0500, 1.1875] 가운데 1.1187, f = 1.0298 → 아직 몸 안, 바깥쪽 반
+5번째: [1.1187, 1.1875] 가운데 1.1531, f = 0.9907 → 몸 밖, 안쪽 반
+6번째: [1.1187, 1.1531] 가운데 1.1359, f = 1.0097 → 아직 몸 안, 바깥쪽 반
+7번째: [1.1359, 1.1531] 가운데 1.1445, f = 1.0001 → 아직 몸 안, 바깥쪽 반
+8번째: [1.1445, 1.1531] 가운데 1.1488, f = 0.9954 → 몸 밖, 안쪽 반
+찾은 겉면 r = 1.1467  남은 구간 길이 = 0.0043 = 1.1 ÷ 256
+이웃이 없을 때 겉면은 r = 1 → 이웃 쪽으로 14.7 % 부풀었음</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch07_bisect.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch07_bisect.webp" width="990" height="418" alt="겉면은 정확히 어디? — 이분법 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch07_bisect.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬으로 두 슬라임 사이 겉면을 이분법으로 찾는 코드를 써 줘.
+- 이웃 슬라임(R = 1)이 거리 3.2에 있다. 내 중심에서 이웃 쪽으로 r만큼 간 곳의 기운 f(r) = 1/r² + 1/(3.2 - r)².
+- f(r) = 1인 r을 구간 [0.5, 1.6]에서 이분법 8번으로 찾는다. 가운데 m에서 f(m) ≥ 1이면 아래 끝을 m으로, 아니면 위 끝을 m으로.
+- 매번 구간, 가운데 값, f, 판정을 출력하고 마지막에 찾은 r(소수 넷째 자리), 남은 구간 길이, 이웃이 없을 때(r = 1)보다 몇 % 부풀었는지 출력한다.
+- 왼쪽에 f(r) 그래프와 f = 1 선, 구간이 줄어드는 막대를, 오른쪽에 반복 횟수별 구간 길이(로그 눈금)를 그린다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>판정 방향이 거꾸로인지(f ≥ 1일 때 hi = m) — 그러면 구간이 몸 안쪽 끝으로 몰려 r = 0.5 근처가 나옵니다(맞는 값 1.147).</li><li>반복 끝에 lo나 hi 한쪽만 답으로 쓰는지 — 가운데 (lo + hi)/2를 쓰면 오차가 절반으로 줄어듭니다.</li><li>처음 구간 양 끝의 판정이 서로 다른지 확인하지 않는지 — f(0.5)는 몸 안, f(1.6)은 몸 밖이어야 이분법이 답을 보장합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 1.1 × (1/2)⁸ = 1.1 ÷ 256 = 0.0043입니다." data-wrong="한 번에 절반이 되니 1.1을 2로 8번 나눠 보세요. 2⁸ = 256입니다."><b>질문 1. 처음 구간 길이가 1.1일 때, 이분법을 8번 하면 남는 구간 길이는?</b><div class="opts"><button class="opt" data-ok="0">0.1375</button><button class="opt" data-ok="1">0.0043</button><button class="opt" data-ok="0">0.0009</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2¹⁰ = 1,024 &gt; 1,000이니 10번이면 됩니다." data-wrong="2를 몇 번 곱해야 1,000을 넘는지 세어 보세요."><b>질문 2. 이분법으로 구간 길이를 처음의 1/1000보다 작게 하려면 최소 몇 번 반복해야 할까요?</b><div class="opts"><button class="opt" data-ok="0">8번</button><button class="opt" data-ok="1">10번</button><button class="opt" data-ok="0">500번</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. m은 아직 몸 안이니 겉면은 m보다 바깥에 있습니다." data-wrong="겉면은 몸 안에서 몸 밖으로 바뀌는 곳이에요. m이 몸 안이면 겉면은 어느 쪽에 있을까요?"><b>질문 3. 가운데 m에서 f(m) ≥ 1(아직 몸 안)이면 어느 쪽을 남겨야 할까요?</b><div class="opts"><button class="opt" data-ok="1">[m, 밖] — 바깥쪽 절반</button><button class="opt" data-ok="0">[안, m] — 안쪽 절반</button><button class="opt" data-ok="0">둘 다 버리고 처음부터</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>점 자리, 용수철, 부피, 튀기, 물결, 기운, 이분법. 일곱 가지 수학이 모여 글자 슬라임이 움직였습니다. 마지막 장 연습장에서 이 값들을 직접 맞춰 보세요.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 합쳐지기</a><a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>이분법</dt><dd>답이 있는 구간을 매번 절반으로 줄여 방정식의 해를 찾는 방법</dd><dt>중간값 정리</dt><dd>양 끝 값이 기준의 양쪽에 있으면 그 사이 어딘가에서 기준과 같아진다는 성질</dd><dt>수렴 속도</dt><dd>반복할수록 오차가 줄어드는 빠르기. 이분법은 한 번에 절반</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 7장 · 슬라임 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch07.html">7장 해설로</a></div>
+<div class="meta">슬라임 수학 연구실 · 활동지</div>
+<h1>7장 겉면은 정확히 어디? — 이분법</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 합쳐진 슬라임의 겉면(기운 = 1인 곳)을 반씩 좁혀 가며 찾습니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">가운데 m = (안 + 밖) ÷ 2<br>f(m) ≥ 1 → 안 = m,  아니면 → 밖 = m<br>n번 뒤 구간 길이 = 처음 길이 × (1/2)ⁿ</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>반복 횟수를 1, 2, 8로</td><td></td><td></td></tr><tr><td>이웃 거리를 2.6으로</td><td></td><td></td></tr><tr><td>이웃 거리를 4.0으로</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>처음 구간 길이가 1.1일 때, 이분법을 8번 하면 남는 구간 길이는?</p><ol type="a"><li>0.1375</li><li>0.0043</li><li>0.0009</li></ol><p class="blank">내 답과 이유: </p></li><li><p>이분법으로 구간 길이를 처음의 1/1000보다 작게 하려면 최소 몇 번 반복해야 할까요?</p><ol type="a"><li>8번</li><li>10번</li><li>500번</li></ol><p class="blank">내 답과 이유: </p></li><li><p>가운데 m에서 f(m) ≥ 1(아직 몸 안)이면 어느 쪽을 남겨야 할까요?</p><ol type="a"><li>[m, 밖] — 바깥쪽 절반</li><li>[안, m] — 안쪽 절반</li><li>둘 다 버리고 처음부터</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0.0043 — 맞아요. 1.1 × (1/2)⁸ = 1.1 ÷ 256 = 0.0043입니다.</li><li>10번 — 맞아요. 2¹⁰ = 1,024 &gt; 1,000이니 10번이면 됩니다.</li><li>[m, 밖] — 바깥쪽 절반 — 맞아요. m은 아직 몸 안이니 겉면은 m보다 바깥에 있습니다.</li></ol><p class="meta">숫자는 저장소의 python/ch07_bisect.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="눌린 슬라임이 원래 키로 돌아가며 몇 번 출렁이다 멈추게 합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2장 눌렀다 놓으면 출렁 — 감쇠 용수철">
+<meta property="og:description" content="눌린 슬라임이 원래 키로 돌아가며 몇 번 출렁이다 멈추게 합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "눌렀다 놓으면 출렁 — 감쇠 용수철", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["후크의 법칙", "감쇠", "반암시적 오일러"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch02.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 점 자리</a><a href="ch02.html" class=on>2 탱탱함</a><a href="ch03.html">3 부피</a><a href="ch04.html">4 튀기</a><a href="ch05.html">5 진행파</a><a href="ch06.html">6 합쳐지기</a><a href="ch07.html">7 이분법</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">슬라임 수학 연구실 · 2장</div>
+<h1>눌렀다 놓으면 출렁 — 감쇠 용수철</h1>
+<figure class="hero pending"><div class="ph">그림 준비 중 — 하루가 손가락으로 슬라임 봇 옆구리를 찌르자, 눌린 자리는 쏙 들어가고 몸 전체가 용수철처럼 출렁인다.</div></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 눌린 슬라임이 원래 키로 돌아가며 몇 번 출렁이다 멈추게 합니다.</li><li><b>왜 중요한가:</b> 되돌아오는 힘이 없으면 찌그러진 채로 남고, 깎는 힘이 없으면 영원히 출렁입니다.</li><li><b>현장에서는:</b> 자동차 충격 흡수기, 건물 내진 장치, 게임 속 말랑한 물체가 모두 같은 식을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 점 자리</span><i>→</i><span class="on">2 탱탱함</span><i>→</i><span class="">3 부피</span><i>→</i><span class="">4 튀기</span><i>→</i><span class="">5 진행파</span><i>→</i><span class="">6 합쳐지기</span><i>→</i><span class="">7 이분법</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 슬라임을 꾹 눌렀다가 손을 떼면 어떻게 되죠?</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>통 하고 솟았다가, 몇 번 출렁출렁하다 멈춰요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 &#x27;통&#x27;과 &#x27;멈춤&#x27;을 숫자 두 개로 만들어 봅시다. 하나는 되밀기, 하나는 깎기예요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 키 배율 sy가 1이면 보통, 0.7이면 30% 눌린 것입니다. 손을 떼면 다시 1로 가야 합니다.</p>
+      <p><b>앞 방법의 한계</b> — &#x27;바로 1로 되돌리기&#x27;를 쓰면 출렁임이 없어 딱딱한 플라스틱처럼 보입니다.</p>
+      <p><b>해법</b> — 눌린 만큼 되미는 힘(−k × 눌린 양)과, 움직이는 만큼 깎는 힘(−c × 속도)을 더해 가속도로 씁니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 그네를 밀면 몇 번 왔다 갔다 하다 멈춥니다. 되돌아오려는 힘과 공기가 막는 힘이 함께 있기 때문입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 가속도에 마이너스가 두 번이나 붙어요. 왜 빼는 거예요?</div></div>
+      <p class="school">학교 수학으로 보면: 후크의 법칙 F = −kx, 그리고 뉴턴의 F = ma</p>
+      <div class="formula">가속도 a = −k × (키 − 1) − c × 속도<br>속도 ← 속도 + a × 1/30,  키 ← 키 + 속도 × 1/30</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>키 − 1</b></td><td>눌린 양. 0.7이면 −0.3</td></tr><tr><td><b>−k × (키 − 1)</b></td><td>되미는 힘. 눌린 반대쪽으로. k = 120이 &#x27;탱탱함&#x27;</td></tr><tr><td><b>−c × 속도</b></td><td>깎는 힘. 움직이는 반대쪽으로. c = 4가 &#x27;멈추는 빠르기&#x27;</td></tr><tr><td><b>1/30</b></td><td>한 장면 시간(초)</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>키 0.7에서 손을 뗌: a = −120 × (0.7 − 1) − 4 × 0 = −120 × (−0.3) = <b>36</b></li><li>한 장면 뒤 속도 = 36 ÷ 30 = 1.2,  키 = 0.7 + 1.2 ÷ 30 = <b>0.74</b></li><li>한 번 떨리는 시간 = 2π ÷ √120 = <b>0.574초</b></li><li>1초 뒤 남는 떨림 폭 = e^(−4 ÷ 2) = <b>0.135</b> (처음의 13.5%)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 마이너스는 &#x27;반대쪽으로&#x27;라는 뜻이었군요. 눌리면 위로, 올라가는 중이면 아래로!</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="눌린 슬라임과 되미는 화살표, 오른쪽은 점점 줄어드는 출렁임 그래프"><rect width="860" height="300" fill="#fff"/>
+<line x1="40" y1="240" x2="380" y2="240" stroke="#c9d3dd"/>
+<path d="M80 240 C80 180 130 160 210 160 C290 160 340 180 340 240" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<path d="M80 240 C80 120 130 90 210 90 C290 90 340 120 340 240" fill="none" stroke="#9aa8b6" stroke-dasharray="5 5"/>
+<line x1="210" y1="150" x2="210" y2="100" stroke="#e2577f" stroke-width="3" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e2577f"/></marker></defs>
+<text x="222" y="128" font-size="14" fill="#e2577f">되밀기 −k × (키 − 1)</text>
+<text x="60" y="275" font-size="14" fill="#5b6878">점선 = 보통 키(1), 초록 = 눌린 키(0.7)</text>
+<line x1="470" y1="150" x2="830" y2="150" stroke="#c9d3dd"/>
+<path d="M470 210 C490 210 500 95 520 95 C540 95 550 185 570 185 C590 185 600 125 620 125 C640 125 650 165 670 165 C690 165 700 140 720 140 C740 140 750 155 770 155 C790 155 800 148 830 150" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<text x="470" y="60" font-size="14" fill="#1b2430">키 배율: 0.7에서 놓으면</text>
+<text x="470" y="275" font-size="14" fill="#5b6878">한 번 떨림 0.574초, 1초마다 폭이 0.135배로</text></svg><figcaption>되미는 힘은 원래 키로 돌려놓고, 깎는 힘은 출렁임을 조금씩 줄입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>깎는 힘 c를 0으로 하면 어떻게 될까요?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>멈추는 건 지루해! c를 0으로 하고 꾹 눌러 보자!</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>어… 계속 출렁여요. 10초가 지나도 안 멈춰요.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>c = 0이면 1초 뒤 남는 폭이 e^0 = 1입니다. 하나도 안 줄어듭니다!</div></div></div>
+  <div id="anim" data-hint="&#x27;꾹 누르기&#x27;를 누른 뒤 k와 c를 바꿔 보세요. 그래프에 키 배율이 그려집니다." data-alt="눌렀다 놓으면 출렁 — 감쇠 용수철 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?damp=0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="2장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>자동차가 과속방지턱을 넘으면 차체가 한두 번 출렁이다 멈춥니다. 스프링이 되밀고, 쇼크업소버가 깎기 때문입니다.</p></div><div><h3>현장에서는</h3><p>자동차 서스펜션은 k(스프링)와 c(댐퍼)를 골라 승차감을 정합니다. 고층 건물의 진동 감쇠 장치, 게임 엔진의 말랑한 물체(소프트 바디)도 같은 식을 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>여기서는 키 배율 하나만 용수철로 움직였습니다. 실제 젤리는 점마다 이웃과 용수철로 이어져 있어, 찌른 자리만 쏙 들어가는 모양도 생깁니다. 또 &#x27;속도 먼저, 그다음 위치&#x27; 순서(반암시적 오일러)를 써서 오래 돌려도 터지지 않게 했습니다. 순서를 바꾸면 c = 0일 때 출렁임이 점점 커집니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch02_spring.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>a = -k * (sy - 1) - c * sv</code></td><td>되밀기와 깎기를 더한 가속도</td></tr><tr><td><code>sv += a * DT</code></td><td>속도를 먼저 바꾸고</td></tr><tr><td><code>sy += sv * DT</code></td><td>새 속도로 키를 바꿈 (순서가 중요)</td></tr></table>
+    <pre class="code"><code># 2장 탱탱함 — 감쇠 용수철: 가속도 = −k × (키 − 1) − c × 속도
+# 실행: python ch02_spring.py  →  ch02_spring.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+K, C, DT = 120, 4, 1 / 30                    # 용수철 세기, 출렁임 깎기, 한 장면 = 1/30초
+
+def simulate(sy=0.7, k=K, c=C, seconds=3):
+    sv, T, S = 0.0, [0.0], [sy]
+    for n in range(int(seconds / DT)):
+        a = -k * (sy - 1) - c * sv
+        sv += a * DT                          # 속도 먼저
+        sy += sv * DT                         # 그다음 키
+        T.append((n + 1) * DT); S.append(sy)
+    return np.array(T), np.array(S)
+
+a0 = -K * (0.7 - 1) - C * 0
+print(&quot;키 0.7로 눌린 순간 가속도 =&quot;, round(a0, 1))
+print(&quot;한 장면 뒤 속도 =&quot;, round(a0 * DT, 3), &quot; 키 =&quot;, round(0.7 + a0 * DT * DT, 3))
+print(&quot;한 번 떨리는 시간 = 2π ÷ √k =&quot;, round(2 * np.pi / np.sqrt(K), 3), &quot;초&quot;)
+print(&quot;1초 뒤 남는 떨림 폭 = e^(−c/2 × 1) =&quot;, round(np.exp(-C / 2), 3))
+T, S = simulate()
+print(&quot;1초 뒤 키 =&quot;, round(S[30], 3), &quot; 3초 뒤 키 =&quot;, round(S[-1], 3))
+
+fig, ax = plt.subplots(figsize=(9, 3.8), dpi=110)
+for (k, c, col, lab) in ((K, C, &quot;#2f7fb8&quot;, &quot;k=120, c=4 (default)&quot;), (K, 0, &quot;#e2577f&quot;, &quot;c=0: never settles&quot;), (30, C, &quot;#e0952f&quot;, &quot;k=30: soft and slow&quot;)):
+    t, s = simulate(k=k, c=c); ax.plot(t, s, color=col, label=lab)
+ax.axhline(1, color=&quot;#999&quot;, lw=.8); ax.set_xlabel(&quot;Time (s)&quot;); ax.set_ylabel(&quot;Height scale&quot;); ax.set_title(&quot;Pressed to 0.7, then let go&quot;)
+ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.savefig(&quot;ch02_spring.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">키 0.7로 눌린 순간 가속도 = 36.0
+한 장면 뒤 속도 = 1.2  키 = 0.74
+한 번 떨리는 시간 = 2π ÷ √k = 0.574 초
+1초 뒤 남는 떨림 폭 = e^(−c/2 × 1) = 0.135
+1초 뒤 키 = 0.992  3초 뒤 키 = 1.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch02_spring.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch02_spring.webp" width="990" height="418" alt="눌렀다 놓으면 출렁 — 감쇠 용수철 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch02_spring.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬으로 슬라임의 &#x27;키 배율&#x27;이 감쇠 용수철처럼 움직이는 코드를 써 줘.
+- 키 배율 sy는 처음 0.7, 속도 sv는 0. 한 장면은 1/30초.
+- 장면마다: a = -k*(sy-1) - c*sv,  sv += a*dt,  sy += sv*dt  (속도를 먼저 바꾼 뒤 키를 바꾼다).
+- 기본값 k = 120, c = 4. 3초 동안 계산한다.
+- 처음 가속도, 한 장면 뒤 속도와 키, 한 번 떨리는 시간 2π/√k, 1초 뒤 남는 폭 e^(-c/2), 1초 뒤와 3초 뒤 키를 출력한다.
+- (k=120, c=4), (k=120, c=0), (k=30, c=4) 세 경우를 한 그래프에 그린다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>키를 먼저 바꾸고 속도를 나중에 바꾸는지(오일러 순서) — c = 0일 때 출렁임이 점점 커지면 이 실수입니다.</li><li>깎는 힘에 마이너스를 빼먹었는지 — 출렁임이 줄지 않고 커지면 부호를 보세요.</li><li>dt를 곱하지 않고 a를 속도에 그대로 더하는지 — 한 장면 뒤 속도가 36이면 1/30을 빼먹은 것입니다(맞는 값 1.2).</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. −120 × (−0.3) = 36. 위쪽(키가 커지는 쪽)으로 되밉니다." data-wrong="눌린 양은 0.7 − 1 = −0.3이에요. −120을 곱하면 부호가 어떻게 될까요?"><b>질문 1. 키 0.7, 속도 0에서 손을 뗀 순간의 가속도는? (k = 120, c = 4)</b><div class="opts"><button class="opt" data-ok="0">−36</button><button class="opt" data-ok="1">36</button><button class="opt" data-ok="0">84</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. e^(−0 ÷ 2) = e^0 = 1. 하나도 줄지 않고 계속 출렁입니다." data-wrong="1초 뒤 남는 폭은 e^(−c ÷ 2)예요. c = 0을 넣어 보세요."><b>질문 2. 깎는 힘 c를 0으로 하면 1초 뒤 떨림 폭은 처음의 몇 배일까요?</b><div class="opts"><button class="opt" data-ok="0">0.135배</button><button class="opt" data-ok="1">1배 (줄지 않음)</button><button class="opt" data-ok="0">0배 (바로 멈춤)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2π ÷ √30은 2π ÷ √120의 두 배입니다(√4 = 2). 흐물흐물 느리게 떨립니다." data-wrong="떨리는 시간은 √k에 반비례해요. k가 4분의 1이면 √k는?"><b>질문 3. 용수철 세기 k를 120에서 30으로 줄이면 한 번 떨리는 시간은?</b><div class="opts"><button class="opt" data-ok="0">절반이 된다</button><button class="opt" data-ok="1">두 배가 된다</button><button class="opt" data-ok="0">네 배가 된다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>되밀기와 깎기, 두 힘이면 말랑함이 생깁니다. 그런데 눌렸을 때 키만 줄면 슬라임이 쪼그라든 것처럼 보이죠. 다음 장에서는 줄어든 키만큼 옆으로 퍼지게 합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← 앞 장</small>1장 점 자리</a><a class="next" href="ch03.html"><small>다음 장 →</small>3장 부피</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>후크의 법칙</dt><dd>늘거나 줄어든 만큼 반대로 되미는 힘 F = −kx</dd><dt>감쇠</dt><dd>움직이는 만큼 반대로 깎아 출렁임을 줄이는 힘</dd><dt>반암시적 오일러</dt><dd>속도를 먼저, 위치를 나중에 바꿔 오래 돌려도 안정한 계산 순서</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

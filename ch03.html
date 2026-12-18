@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 눌러도 줄지 않는 젤리 — 부피 지키기 · 슬라임 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="키가 줄면 옆으로 퍼지게 해서 젤리의 양(부피)을 그대로 지킵니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3장 눌러도 줄지 않는 젤리 — 부피 지키기">
+<meta property="og:description" content="키가 줄면 옆으로 퍼지게 해서 젤리의 양(부피)을 그대로 지킵니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "눌러도 줄지 않는 젤리 — 부피 지키기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["부피 보존", "제곱근", "찌그러짐과 늘어남"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch03.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 점 자리</a><a href="ch02.html">2 탱탱함</a><a href="ch03.html" class=on>3 부피</a><a href="ch04.html">4 튀기</a><a href="ch05.html">5 진행파</a><a href="ch06.html">6 합쳐지기</a><a href="ch07.html">7 이분법</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">슬라임 수학 연구실 · 3장</div>
+<h1>눌러도 줄지 않는 젤리 — 부피 지키기</h1>
+<figure class="hero pending"><div class="ph">그림 준비 중 — 모아가 두 손바닥으로 슬라임 봇을 위에서 누르자, 키는 낮아지고 양옆으로 넓게 퍼진다. 뒤에 원래 모양이 점선으로 보인다.</div></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 키가 줄면 옆으로 퍼지게 해서 젤리의 양(부피)을 그대로 지킵니다.</li><li><b>왜 중요한가:</b> 키만 줄이면 눌릴 때마다 젤리가 사라진 것처럼 보여 어색합니다.</li><li><b>현장에서는:</b> 애니메이션의 &#x27;찌그러짐과 늘어남(squash and stretch)&#x27; 원칙, 타이어·쿠션 설계가 같은 생각을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 점 자리</span><i>→</i><span class="">2 탱탱함</span><i>→</i><span class="on">3 부피</span><i>→</i><span class="">4 튀기</span><i>→</i><span class="">5 진행파</span><i>→</i><span class="">6 합쳐지기</span><i>→</i><span class="">7 이분법</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 물풍선을 위에서 누르면 어떻게 되죠?</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>옆으로 볼록하게 퍼져요. 물이 어디로 사라지진 않으니까요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그렇죠. 오늘은 &#x27;얼마나&#x27; 퍼져야 하는지를 계산합니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 2장에서 키 배율 sy만 바꾸면, 눌렸을 때 슬라임이 납작하게 쪼그라들어 보입니다.</p>
+      <p><b>앞 방법의 한계</b> — 옆도 &#x27;키가 줄어든 만큼 더하기&#x27;로 늘리면 많이 눌릴수록 부피가 틀어집니다. 부피는 곱으로 정해지기 때문입니다.</p>
+      <p><b>해법</b> — 부피 = 앞뒤 × 옆 × 키 = 1을 지킵니다. 앞뒤와 옆을 같은 배율 q로 늘리면 q × q × 키 = 1, 그래서 q = 1 ÷ √키입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 같은 양의 반죽을 납작하게 밀면 넓어집니다. 높이가 절반이면 넓이는 두 배가 됩니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 왜 그냥 나누기가 아니고 루트(√)가 들어가요?</div></div>
+      <p class="school">학교 수학으로 보면: 직육면체 부피 = 가로 × 세로 × 높이, 제곱근</p>
+      <div class="formula">옆 배율 q = 1 ÷ √(키)<br>부피 = q × q × 키 = 1</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>키</b></td><td>2장의 키 배율 sy. 0.64면 36% 눌림</td></tr><tr><td><b>q</b></td><td>앞뒤와 옆, 두 방향에 똑같이 곱하는 배율</td></tr><tr><td><b>√</b></td><td>제곱근. 두 방향에 나눠 늘려야 해서 &#x27;반씩&#x27; 늘리는 셈</td></tr><tr><td><b>기어갈 때</b></td><td>앞뒤로 sh배 늘면 옆은 1 ÷ √(키 × sh)</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>키 0.64 → √0.64 = 0.8 → q = 1 ÷ 0.8 = <b>1.25</b></li><li>부피 = 1.25 × 1.25 × 0.64 = <b>1.000</b></li><li>부피 지키기를 끄면 1 × 1 × 0.64 = <b>0.64</b> (젤리 36%가 사라짐)</li><li>기어가며 앞뒤로 1.1배 → 앞뒤 1.049, 옆 0.953 (1.049 × 0.953 × 1 = 1.000)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 두 방향에 나눠 늘리니까 루트구나! 한 방향만 늘리면 그냥 나누기였겠네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="보통 슬라임, 눌린 슬라임, 늘어난 슬라임의 크기 비교. 셋 다 부피 1"><rect width="860" height="300" fill="#fff"/>
+<line x1="30" y1="230" x2="830" y2="230" stroke="#c9d3dd"/>
+<path d="M60 230 C60 150 100 120 160 120 C220 120 260 150 260 230Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="95" y="265" font-size="14" fill="#1b2430">보통: 키 1, 옆 1</text>
+<path d="M310 230 C310 185 370 166 450 166 C530 166 590 185 590 230Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<path d="M350 230 C350 150 390 120 450 120 C510 120 550 150 550 230" fill="none" stroke="#9aa8b6" stroke-dasharray="5 5"/>
+<text x="345" y="265" font-size="14" fill="#1b2430">눌림: 키 0.64, 옆 1.25</text>
+<path d="M670 230 C670 120 700 75 740 75 C780 75 810 120 810 230Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="652" y="265" font-size="14" fill="#1b2430">늘어남: 키 1.44, 옆 0.83</text>
+<text x="300" y="40" font-size="15" fill="#e0952f">셋 다 옆 × 옆 × 키 = 1</text></svg><figcaption>키가 0.64배면 옆은 1.25배, 키가 1.44배면 옆은 0.83배. 곱은 언제나 1입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>부피 지키기를 끄고 꾹 눌러 보면 어떨까요?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>끄면 계산이 하나 줄잖아. 그냥 꺼 버리자!</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>눌릴 때마다 슬라임이 쪼그라들어요. 바람 빠진 공 같아요.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>키 0.64일 때 부피 0.64! 젤리 36%가 어디론가 사라졌습니다!</div></div></div>
+  <div id="anim" data-hint="&#x27;꾹 누르기&#x27;로 키를 바꾸고, 부피 지키기를 켜고 꺼서 부피 막대를 비교해 보세요." data-alt="눌러도 줄지 않는 젤리 — 부피 지키기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?volume=0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>같은 양의 밀가루 반죽을 밀대로 밀면 얇아지는 만큼 넓어집니다. 반죽 양은 그대로입니다.</p></div><div><h3>현장에서는</h3><p>애니메이션의 12원칙 중 &#x27;찌그러짐과 늘어남&#x27;은 부피를 지키며 모양을 바꾸라고 가르칩니다. 공이 바닥에 닿을 때 납작하고 넓게, 튀어 오를 때 길쭉하고 가늘게 그리는 이유입니다. 고무 패킹이나 쿠션 설계에서도 &#x27;눌리면 옆으로 나간다&#x27;를 계산에 넣습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 젤리는 눌린 쪽 가까이가 더 많이 불룩해지는 등 모양이 고르지 않게 변합니다. 여기서는 몸 전체를 같은 배율로 늘이고 줄였습니다(축별 배율 하나씩). 또 바닥에 닿은 아랫면은 화면에서만 평평하게 잘라 보여 줍니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch03_volume.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>q = 1 / np.sqrt(sy * sh)</code></td><td>부피가 1이 되는 옆 배율</td></tr><tr><td><code>return sh * q, q</code></td><td>앞뒤 배율, 옆 배율</td></tr><tr><td><code>a * b * sy</code></td><td>부피 확인 — 언제나 1</td></tr></table>
+    <pre class="code"><code># 3장 부피 지키기 — 키가 sy배가 되면 옆 두 방향은 1 ÷ √sy 배
+# 실행: python ch03_volume.py  →  ch03_volume.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def keep(sy, sh=1.0):
+    q = 1 / np.sqrt(sy * sh)
+    return sh * q, q                          # (앞뒤 배율, 옆 배율)
+
+for sy in (0.64, 0.5, 1.44):
+    a, b = keep(sy)
+    print(f&quot;키 {sy} → 옆 배율 {a:.3f}, 부피 = {a:.3f} × {b:.3f} × {sy} = {a * b * sy:.3f}&quot;)
+print(&quot;부피 지키기를 끄면 키 0.64일 때 부피 =&quot;, 1 * 1 * 0.64)
+a, b = keep(1.0, 1.1)
+print(&quot;기어가며 앞뒤로 1.1배 늘면 → 앞뒤&quot;, round(a, 3), &quot;옆&quot;, round(b, 3))
+
+sy = np.linspace(0.35, 1.8, 100)
+fig, (p1, p2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+p1.plot(sy, 1 / np.sqrt(sy), color=&quot;#2f7fb8&quot;, label=&quot;width = 1/sqrt(height)&quot;)
+p1.plot(sy, np.ones_like(sy), &quot;--&quot;, color=&quot;#e2577f&quot;, label=&quot;volume keeping OFF&quot;)
+p1.set_xlabel(&quot;Height scale&quot;); p1.set_ylabel(&quot;Width scale&quot;); p1.legend(); p1.grid(alpha=.3); p1.set_title(&quot;Squash -&gt; spread&quot;)
+for s, col in ((1.0, &quot;#999&quot;), (0.64, &quot;#2f7fb8&quot;), (1.44, &quot;#e0952f&quot;)):
+    w = 1 / np.sqrt(s); t = np.linspace(0, np.pi, 80)
+    p2.plot(np.cos(t) * w * 1.15, np.sin(t) * s * 0.9, color=col, label=f&quot;height {s}, width {w:.2f}&quot;)
+p2.set_aspect(&quot;equal&quot;); p2.legend(fontsize=8); p2.set_title(&quot;Same amount of jelly&quot;); p2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch03_volume.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">키 0.64 → 옆 배율 1.250, 부피 = 1.250 × 1.250 × 0.64 = 1.000
+키 0.5 → 옆 배율 1.414, 부피 = 1.414 × 1.414 × 0.5 = 1.000
+키 1.44 → 옆 배율 0.833, 부피 = 0.833 × 0.833 × 1.44 = 1.000
+부피 지키기를 끄면 키 0.64일 때 부피 = 0.64
+기어가며 앞뒤로 1.1배 늘면 → 앞뒤 1.049 옆 0.953</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch03_volume.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch03_volume.webp" width="990" height="418" alt="눌러도 줄지 않는 젤리 — 부피 지키기 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch03_volume.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬으로 슬라임이 눌려도 부피를 지키는 배율을 계산하는 코드를 써 줘.
+- 키 배율 sy가 주어지면 앞뒤와 옆 배율 q = 1/√sy 로 정한다. 앞뒤로 sh배 늘었을 때는 q = 1/√(sy*sh), 앞뒤 배율은 sh*q.
+- 키 0.64, 0.5, 1.44에 대해 옆 배율과 부피(앞뒤 × 옆 × 키)를 소수 셋째 자리까지 출력한다.
+- 부피 지키기를 껐을 때(옆 배율 1) 키 0.64의 부피도 출력한다.
+- 키 1, 앞뒤 1.1배일 때 앞뒤·옆 배율을 출력한다.
+- 왼쪽에 키에 따른 옆 배율 그래프, 오른쪽에 세 경우의 단면 윤곽을 그린다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>q = 1/sy 처럼 루트를 빼먹는지 — 키 0.64에서 옆 배율이 1.5625면 부피가 1.56으로 부풀어 버립니다(맞는 값 1.25).</li><li>한 방향(옆)만 늘리는지 — 단면 그림에서는 맞아 보여도 3D에서는 앞뒤가 안 늘어 부피가 0.8이 됩니다.</li><li>앞뒤로 늘어나는 sh를 넣을 때 옆 배율에도 반영하는지 — 1.1배 늘었을 때 옆이 0.953인지 보세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. √0.64 = 0.8이고 1 ÷ 0.8 = 1.25. 1.25 × 1.25 × 0.64 = 1입니다." data-wrong="옆 두 방향에 똑같이 곱해야 하니 q × q × 0.64 = 1이 되는 q를 찾아보세요."><b>질문 1. 키 배율이 0.64일 때, 부피를 지키는 옆 배율은?</b><div class="opts"><button class="opt" data-ok="0">1.36</button><button class="opt" data-ok="0">1.5625</button><button class="opt" data-ok="1">1.25</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 ÷ √0.5 = 1.414. 1.414 × 1.414 × 0.5 = 1입니다." data-wrong="q × q × 0.5 = 1이 되는 q를 찾아보세요."><b>질문 2. 키 배율이 0.5일 때 부피를 지키는 옆 배율은?</b><div class="opts"><button class="opt" data-ok="0">2</button><button class="opt" data-ok="1">1.414</button><button class="opt" data-ok="0">1.5</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 × 1 × 0.64 = 0.64. 젤리 36%가 사라진 것처럼 보입니다." data-wrong="옆 배율이 1 그대로면 부피는 키 배율과 같아요."><b>질문 3. 부피 지키기를 끈 채 키 배율 0.64로 눌리면 젤리는 몇 % 사라져 보일까요?</b><div class="opts"><button class="opt" data-ok="1">36%</button><button class="opt" data-ok="0">64%</button><button class="opt" data-ok="0">20%</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>이제 눌리면 퍼지는 젤리가 되었습니다. 다음 장에서는 이 젤리를 공중으로 띄워, 떨어지고 튀어 오르게 합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← 앞 장</small>2장 탱탱함</a><a class="next" href="ch04.html"><small>다음 장 →</small>4장 튀기</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>부피 보존</dt><dd>모양이 바뀌어도 앞뒤 × 옆 × 키를 1로 지키는 규칙</dd><dt>제곱근</dt><dd>두 번 곱해 그 수가 되는 수. 두 방향에 나눠 늘릴 때 쓰임</dd><dt>찌그러짐과 늘어남</dt><dd>애니메이션 원칙: 부피를 지키며 눌리고 늘어나게 그리기</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

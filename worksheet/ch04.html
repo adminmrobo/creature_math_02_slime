@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 4장 · 슬라임 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch04.html">4장 해설로</a></div>
+<div class="meta">슬라임 수학 연구실 · 활동지</div>
+<h1>4장 통통 튀다가 멈추기 — 중력과 반발 계수</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 슬라임이 뛰어올랐다가 떨어지고, 바닥에서 튈 때마다 조금씩 낮아지게 합니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">최고 높이 h = v² ÷ (2 × 9.8)<br>튄 뒤 속도 = 0.6 × 부딪힌 속도  →  높이 × 0.6² = × 0.36</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>반발 계수를 0.9로</td><td></td><td></td></tr><tr><td>반발 계수를 0.2로</td><td></td><td></td></tr><tr><td>중력을 1.6(달)으로</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>반발 계수 0.6인 슬라임이 높이 0.988까지 뛰었다가 떨어졌습니다. 한 번 튄 뒤 최고 높이는?</p><ol type="a"><li>0.593</li><li>0.356</li><li>0.988</li></ol><p class="blank">내 답과 이유: </p></li><li><p>반발 계수를 0.6에서 0.9로 올리면 한 번 튈 때 높이는 몇 배가 남을까요?</p><ol type="a"><li>0.9배</li><li>0.81배</li><li>0.36배</li></ol><p class="blank">내 답과 이유: </p></li><li><p>뛰는 속도 4.4로 뛰었을 때 처음 바닥에 다시 닿을 때까지의 시간은? (g = 9.8)</p><ol type="a"><li>0.449초</li><li>0.898초</li><li>2.24초</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0.356 — 맞아요. 0.988 × 0.6² = 0.988 × 0.36 = 0.356입니다.</li><li>0.81배 — 맞아요. 0.9² = 0.81. 탱탱볼처럼 오래 튑니다.</li><li>0.898초 — 맞아요. 2 × 4.4 ÷ 9.8 = 0.898초. 올라가는 데 0.449초, 내려오는 데 0.449초입니다.</li></ol><p class="meta">숫자는 저장소의 python/ch04_bounce.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

@@ -1,0 +1,356 @@
+{
+ "series": "슬라임 수학 연구실 (creature_math_02_slime)",
+ "author": "안상선",
+ "url": "https://adminmrobo.github.io/creature_math_02_slime/",
+ "language": "ko",
+ "nodes": [
+  {
+   "id": "ch01",
+   "type": "Chapter",
+   "label": "1장 점을 어디에 찍을까 — 구면좌표",
+   "url": "https://adminmrobo.github.io/creature_math_02_slime/ch01.html"
+  },
+  {
+   "id": "구면좌표",
+   "type": "Concept",
+   "label": "구면좌표",
+   "definition": "각도 두 개(θ, φ)로 둥근 면 위의 자리를 정하는 방법"
+  },
+  {
+   "id": "삼각함수",
+   "type": "Concept",
+   "label": "삼각함수",
+   "definition": "각도를 길이로 바꾸는 sin, cos"
+  },
+  {
+   "id": "축별 늘이기",
+   "type": "Concept",
+   "label": "축별 늘이기",
+   "definition": "x, y, z에 서로 다른 수를 곱해 공을 원하는 모양으로 바꾸기"
+  },
+  {
+   "id": "ch02",
+   "type": "Chapter",
+   "label": "2장 눌렀다 놓으면 출렁 — 감쇠 용수철",
+   "url": "https://adminmrobo.github.io/creature_math_02_slime/ch02.html"
+  },
+  {
+   "id": "후크의 법칙",
+   "type": "Concept",
+   "label": "후크의 법칙",
+   "definition": "늘거나 줄어든 만큼 반대로 되미는 힘 F = −kx"
+  },
+  {
+   "id": "감쇠",
+   "type": "Concept",
+   "label": "감쇠",
+   "definition": "움직이는 만큼 반대로 깎아 출렁임을 줄이는 힘"
+  },
+  {
+   "id": "반암시적 오일러",
+   "type": "Concept",
+   "label": "반암시적 오일러",
+   "definition": "속도를 먼저, 위치를 나중에 바꿔 오래 돌려도 안정한 계산 순서"
+  },
+  {
+   "id": "ch03",
+   "type": "Chapter",
+   "label": "3장 눌러도 줄지 않는 젤리 — 부피 지키기",
+   "url": "https://adminmrobo.github.io/creature_math_02_slime/ch03.html"
+  },
+  {
+   "id": "부피 보존",
+   "type": "Concept",
+   "label": "부피 보존",
+   "definition": "모양이 바뀌어도 앞뒤 × 옆 × 키를 1로 지키는 규칙"
+  },
+  {
+   "id": "제곱근",
+   "type": "Concept",
+   "label": "제곱근",
+   "definition": "두 번 곱해 그 수가 되는 수. 두 방향에 나눠 늘릴 때 쓰임"
+  },
+  {
+   "id": "찌그러짐과 늘어남",
+   "type": "Concept",
+   "label": "찌그러짐과 늘어남",
+   "definition": "애니메이션 원칙: 부피를 지키며 눌리고 늘어나게 그리기"
+  },
+  {
+   "id": "ch04",
+   "type": "Chapter",
+   "label": "4장 통통 튀다가 멈추기 — 중력과 반발 계수",
+   "url": "https://adminmrobo.github.io/creature_math_02_slime/ch04.html"
+  },
+  {
+   "id": "중력 가속도",
+   "type": "Concept",
+   "label": "중력 가속도",
+   "definition": "1초마다 아래로 9.8씩 빨라지게 하는 값 g"
+  },
+  {
+   "id": "반발 계수",
+   "type": "Concept",
+   "label": "반발 계수",
+   "definition": "부딪힌 뒤 남는 속도의 비율 e (0~1)"
+  },
+  {
+   "id": "등비수열",
+   "type": "Concept",
+   "label": "등비수열",
+   "definition": "같은 수(e²)를 계속 곱해 가는 수의 줄. 무한히 더해도 유한한 합"
+  },
+  {
+   "id": "ch05",
+   "type": "Chapter",
+   "label": "5장 꿈틀꿈틀 기어가기 — 진행파",
+   "url": "https://adminmrobo.github.io/creature_math_02_slime/ch05.html"
+  },
+  {
+   "id": "진행파",
+   "type": "Concept",
+   "label": "진행파",
+   "definition": "시간이 흐르면 같은 모양이 한쪽으로 밀려가는 물결 sin(kx − ωt)"
+  },
+  {
+   "id": "각진동수",
+   "type": "Concept",
+   "label": "각진동수",
+   "definition": "1초에 도는 각도 ω = 2π ÷ 주기"
+  },
+  {
+   "id": "위상 속도",
+   "type": "Concept",
+   "label": "위상 속도",
+   "definition": "물결 모양이 나아가는 빠르기 ω ÷ k"
+  },
+  {
+   "id": "ch06",
+   "type": "Chapter",
+   "label": "6장 가까워지면 하나로 — 메타볼",
+   "url": "https://adminmrobo.github.io/creature_math_02_slime/ch06.html"
+  },
+  {
+   "id": "메타볼",
+   "type": "Concept",
+   "label": "메타볼",
+   "definition": "물체마다 기운을 뿌리고, 더한 값이 기준 이상인 곳을 몸으로 보는 모양 만들기"
+  },
+  {
+   "id": "음함수 곡면",
+   "type": "Concept",
+   "label": "음함수 곡면",
+   "definition": "f(점) = 1 처럼 식을 만족하는 점들로 정한 겉면"
+  },
+  {
+   "id": "역제곱",
+   "type": "Concept",
+   "label": "역제곱",
+   "definition": "거리의 제곱에 반비례해 가까울수록 급하게 커지는 관계"
+  },
+  {
+   "id": "ch07",
+   "type": "Chapter",
+   "label": "7장 겉면은 정확히 어디? — 이분법",
+   "url": "https://adminmrobo.github.io/creature_math_02_slime/ch07.html"
+  },
+  {
+   "id": "이분법",
+   "type": "Concept",
+   "label": "이분법",
+   "definition": "답이 있는 구간을 매번 절반으로 줄여 방정식의 해를 찾는 방법"
+  },
+  {
+   "id": "중간값 정리",
+   "type": "Concept",
+   "label": "중간값 정리",
+   "definition": "양 끝 값이 기준의 양쪽에 있으면 그 사이 어딘가에서 기준과 같아진다는 성질"
+  },
+  {
+   "id": "수렴 속도",
+   "type": "Concept",
+   "label": "수렴 속도",
+   "definition": "반복할수록 오차가 줄어드는 빠르기. 이분법은 한 번에 절반"
+  }
+ ],
+ "edges": [
+  {
+   "from": "ch01",
+   "to": "구면좌표",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "삼각함수",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "축별 늘이기",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "후크의 법칙",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "감쇠",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "반암시적 오일러",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "ch02",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch03",
+   "to": "부피 보존",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "제곱근",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "찌그러짐과 늘어남",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "ch03",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch04",
+   "to": "중력 가속도",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "반발 계수",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "등비수열",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "ch04",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch05",
+   "to": "진행파",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "각진동수",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "위상 속도",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "ch05",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch06",
+   "to": "메타볼",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "음함수 곡면",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "역제곱",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "ch06",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch07",
+   "to": "이분법",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "중간값 정리",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "수렴 속도",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "ch07",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "후크의 법칙",
+   "to": "부피 보존",
+   "rel": "drives"
+  },
+  {
+   "from": "반발 계수",
+   "to": "후크의 법칙",
+   "rel": "drives"
+  },
+  {
+   "from": "구면좌표",
+   "to": "축별 늘이기",
+   "rel": "shapedBy"
+  },
+  {
+   "from": "메타볼",
+   "to": "이분법",
+   "rel": "solvedBy"
+  },
+  {
+   "from": "진행파",
+   "to": "각진동수",
+   "rel": "uses"
+  }
+ ],
+ "bibliography": [
+  {
+   "title": "A Generalization of Algebraic Surface Drawing",
+   "note": "Blinn, J. F. (1982), ACM Transactions on Graphics 1(3), 235–256 — 6장 메타볼(블롭)의 시작"
+  },
+  {
+   "title": "The Illusion of Life: Disney Animation",
+   "note": "Thomas, F. & Johnston, O. (1981) — 3장 찌그러짐과 늘어남(squash and stretch)"
+  },
+  {
+   "title": "FIBA Official Basketball Rules — Equipment",
+   "note": "공을 1,800 mm에서 떨어뜨려 1,200~1,400 mm 튀어야 함 — 4장 현장 예"
+  },
+  {
+   "title": "Three.js UnrealBloomPass",
+   "note": "빛 번짐 구현, MIT License"
+  }
+ ]
+}

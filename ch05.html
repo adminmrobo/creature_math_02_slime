@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 꿈틀꿈틀 기어가기 — 진행파 · 슬라임 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="슬라임 몸 위로 물결이 뒤에서 앞으로 흐르게 하고, 한 걸음마다 보폭만큼 나아가게 합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5장 꿈틀꿈틀 기어가기 — 진행파">
+<meta property="og:description" content="슬라임 몸 위로 물결이 뒤에서 앞으로 흐르게 하고, 한 걸음마다 보폭만큼 나아가게 합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "꿈틀꿈틀 기어가기 — 진행파", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["진행파", "각진동수", "위상 속도"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch05.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 점 자리</a><a href="ch02.html">2 탱탱함</a><a href="ch03.html">3 부피</a><a href="ch04.html">4 튀기</a><a href="ch05.html" class=on>5 진행파</a><a href="ch06.html">6 합쳐지기</a><a href="ch07.html">7 이분법</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">슬라임 수학 연구실 · 5장</div>
+<h1>꿈틀꿈틀 기어가기 — 진행파</h1>
+<figure class="hero pending"><div class="ph">그림 준비 중 — 하얀 연구실 놀이 판 위의 슬라임 봇들. 하나는 튀어 오르고, 하나는 물결을 타며 기어가고, 둘은 합쳐지는 중이다.</div></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 슬라임 몸 위로 물결이 뒤에서 앞으로 흐르게 하고, 한 걸음마다 보폭만큼 나아가게 합니다.</li><li><b>왜 중요한가:</b> 제자리에서 떨기만 하면 살아 있는 느낌이 없고, 미끄러지듯 움직이면 장난감처럼 보입니다.</li><li><b>현장에서는:</b> 지렁이·달팽이의 기어가기, 소리와 바다 물결, 뱀 로봇과 내시경 로봇이 같은 진행파를 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 점 자리</span><i>→</i><span class="">2 탱탱함</span><i>→</i><span class="">3 부피</span><i>→</i><span class="">4 튀기</span><i>→</i><span class="on">5 진행파</span><i>→</i><span class="">6 합쳐지기</span><i>→</i><span class="">7 이분법</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 달팽이가 기어갈 때 배 쪽을 보면 뭐가 보일까요?</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>줄무늬가 꿈틀꿈틀 앞으로 흘러가요. 몸은 천천히 따라가고요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 흐르는 줄무늬가 &#x27;진행파&#x27;입니다. 사인 함수 안에 시간을 넣으면 만들어져요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 1장에서 찍은 점들이 제자리에만 있으면 슬라임이 굳은 젤리처럼 보입니다.</p>
+      <p><b>앞 방법의 한계</b> — 모든 점을 똑같이 위아래로 흔들면 몸 전체가 숨 쉬듯 부풀 뿐, 앞으로 가는 느낌이 나지 않습니다.</p>
+      <p><b>해법</b> — 흔드는 각도에 &#x27;몸 위 자리 s&#x27;와 &#x27;시간 t&#x27;를 함께 넣습니다: A × sin(k × s − ω × t). 시간이 흐르면 같은 모양이 앞으로 밀려갑니다. 몸은 한 걸음 시간마다 보폭만큼 나아갑니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 경기장 파도타기처럼, 사람은 제자리에서 일어났다 앉을 뿐인데 파도는 옆으로 흘러갑니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> sin 안에 빼기가 있어요. 그 빼기 때문에 물결이 앞으로 가는 거예요?</div></div>
+      <p class="school">학교 수학으로 보면: 사인 함수와 그래프의 평행이동 y = sin(x − a)</p>
+      <div class="formula">물결 = A × sin(k × s − ω × t)<br>ω = 2π ÷ 한 걸음 시간,  기어가는 속도 = 보폭 ÷ 한 걸음 시간</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>A = 0.06</b></td><td>물결 높이 (몸 크기의 6%)</td></tr><tr><td><b>k = 3</b></td><td>물결 촘촘함. 클수록 물결이 잘게</td></tr><tr><td><b>s</b></td><td>몸 위에서 앞쪽으로 간 거리 (뒤 −1.15 ~ 앞 +1.15)</td></tr><tr><td><b>ω (오메가)</b></td><td>1초에 도는 각도. 한 걸음 1.2초면 2π ÷ 1.2 = 5.236</td></tr><tr><td><b>− ω × t</b></td><td>시간이 흐를수록 그래프를 앞(+)쪽으로 밀어내는 부분</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>ω = 2π ÷ 1.2 = <b>5.236</b></li><li>s = 0.5, t = 0.1: 각도 = 3 × 0.5 − 5.236 × 0.1 = 0.976 → 물결 = 0.06 × sin 0.976 = <b>0.0497</b></li><li>물결이 앞으로 가는 빠르기 = ω ÷ k = 5.236 ÷ 3 = <b>1.745</b></li><li>기어가는 속도 = 0.25 ÷ 1.2 = <b>0.208</b> → 10초에 2.08 (물결보다 훨씬 느림)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 빼기 덕분에 시간이 지나면 같은 모양이 앞쪽에 다시 나타나는 거네요. 물결은 빠르고 몸은 느리고!</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="세 시각의 물결 그래프. 같은 모양이 시간이 흐를수록 오른쪽(앞)으로 밀려간다"><rect width="860" height="300" fill="#fff"/>
+<line x1="60" y1="150" x2="800" y2="150" stroke="#c9d3dd"/>
+<path d="M60 150 C110 90 160 90 210 150 C260 210 310 210 360 150 C410 90 460 90 510 150 C560 210 610 210 660 150 C710 90 760 90 800 140" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<path d="M60 190 C100 205 150 210 200 150 C250 90 300 90 350 150 C400 210 450 210 500 150 C550 90 600 90 650 150 C700 210 750 210 800 160" fill="none" stroke="#e0952f" stroke-width="3" opacity=".8"/>
+<circle cx="135" cy="105" r="7" fill="#2f7fb8"/><circle cx="275" cy="105" r="7" fill="#e0952f"/>
+<line x1="145" y1="70" x2="262" y2="70" stroke="#e2577f" stroke-width="2.5" marker-end="url(#b)"/>
+<defs><marker id="b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e2577f"/></marker></defs>
+<text x="150" y="58" font-size="14" fill="#e2577f">물결 꼭대기가 앞으로 (1.745/초)</text>
+<text x="60" y="270" font-size="14" fill="#5b6878">파랑 = 지금, 주황 = 조금 뒤.  ← 뒤 · 슬라임 몸 위 자리 s · 앞 →</text></svg><figcaption>sin 안의 &#x27;− ω × t&#x27; 때문에 시간이 흐르면 같은 물결 모양이 앞쪽으로 밀려갑니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>빼기(−)를 더하기(+)로 바꾸면 어떻게 될까요?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>빼기든 더하기든 sin이니까 똑같지 뭐. 바꿔 봐!</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>물결이 뒤로 흘러가요! 몸은 앞으로 가는데 물결은 거꾸로라 문워크 같아요.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>부호 하나로 방향이 바뀝니다. 물결이 가는 쪽 = 몸이 가는 쪽이어야 자연스럽습니다.</div></div></div>
+  <div id="anim" data-hint="한 걸음 시간과 보폭을 바꾸고, &#x27;물결 방향 거꾸로&#x27;를 켜서 차이를 보세요." data-alt="꿈틀꿈틀 기어가기 — 진행파 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wave=0.15&crawlT=0.8">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>경기장 파도타기, 바람 부는 밀밭, 줄넘기 줄을 흔들 때 생기는 물결이 모두 진행파입니다. 사람·이삭·줄은 제자리에서 움직이고, 모양만 흘러갑니다.</p></div><div><h3>현장에서는</h3><p>뱀 로봇과 장 내시경 로봇은 몸에 진행파를 만들어 좁은 관 속을 나아갑니다. 소리, 지진파, 전파도 같은 sin(kx − ωt) 꼴로 계산합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 달팽이와 지렁이는 바닥을 붙잡는 마찰이 앞뒤로 달라서 나아갑니다. 여기서는 물결은 보이기만 하고, 나아가는 속도는 &#x27;보폭 ÷ 한 걸음 시간&#x27;으로 따로 정했습니다. 그래서 물결 높이를 0으로 해도 슬라임은 계속 기어갑니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch05_wave.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>W = 2 * np.pi / T_STEP</code></td><td>ω: 한 걸음 시간에 한 바퀴(2π)</td></tr><tr><td><code>A * np.sin(K * ss - W * tt)</code></td><td>시각 tt의 물결 모양</td></tr><tr><td><code>(1 - np.cos(2*np.pi*ph))</code></td><td>한 걸음 안에서 빨랐다 느렸다, 평균은 보폭 ÷ 시간</td></tr></table>
+    <pre class="code"><code># 5장 꿈틀꿈틀 기어가기 — 진행파 A × sin(k × s − ω × t), 속도 = 보폭 ÷ 한 걸음 시간
+# 실행: python ch05_wave.py  →  ch05_wave.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+A, K, T_STEP, STRIDE = 0.06, 3, 1.2, 0.25
+W = 2 * np.pi / T_STEP                       # ω: 1초에 도는 각도
+
+print(&quot;ω = 2π ÷ 1.2 =&quot;, round(W, 3))
+print(&quot;물결이 앞으로 가는 빠르기 = ω ÷ k =&quot;, round(W / K, 3))
+s, t = 0.5, 0.1
+print(f&quot;s={s}, t={t}: 각도 = {K}×{s} − {W:.3f}×{t} = {K * s - W * t:.3f},  물결 = 0.06 × sin(...) = {A * np.sin(K * s - W * t):.4f}&quot;)
+print(&quot;기어가는 속도 = 0.25 ÷ 1.2 =&quot;, round(STRIDE / T_STEP, 3), &quot; → 10초에&quot;, round(10 * STRIDE / T_STEP, 2))
+
+ss = np.linspace(-1.15, 1.15, 200)
+fig, (p1, p2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+for tt, col in ((0, &quot;#2f7fb8&quot;), (0.2, &quot;#e0952f&quot;), (0.4, &quot;#e2577f&quot;)):
+    p1.plot(ss, A * np.sin(K * ss - W * tt), color=col, label=f&quot;t = {tt} s&quot;)
+p1.set_xlabel(&quot;Position along the body (back -&gt; front)&quot;); p1.set_title(&quot;The ripple moves forward&quot;); p1.legend(); p1.grid(alpha=.3)
+tt = np.linspace(0, 6, 400); ph = (tt / T_STEP) % 1
+speed = STRIDE / T_STEP * (1 - np.cos(2 * np.pi * ph))
+pos = np.cumsum(speed) * (tt[1] - tt[0])
+p2.plot(tt, pos, color=&quot;#2f7fb8&quot;, label=&quot;position (steps)&quot;); p2.plot(tt, STRIDE / T_STEP * tt, &quot;--&quot;, color=&quot;#999&quot;, label=&quot;average 0.208 per s&quot;)
+p2.set_xlabel(&quot;Time (s)&quot;); p2.set_title(&quot;Crawling: one stride every 1.2 s&quot;); p2.legend(); p2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch05_wave.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">ω = 2π ÷ 1.2 = 5.236
+물결이 앞으로 가는 빠르기 = ω ÷ k = 1.745
+s=0.5, t=0.1: 각도 = 3×0.5 − 5.236×0.1 = 0.976,  물결 = 0.06 × sin(...) = 0.0497
+기어가는 속도 = 0.25 ÷ 1.2 = 0.208  → 10초에 2.08</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch05_wave.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch05_wave.webp" width="990" height="418" alt="꿈틀꿈틀 기어가기 — 진행파 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_wave.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬으로 슬라임 몸 위를 흐르는 진행파와 기어가는 거리를 계산하는 코드를 써 줘.
+- 물결 = A*sin(k*s - ω*t), A = 0.06, k = 3, 한 걸음 시간 1.2초, ω = 2π/1.2. s는 -1.15 ~ 1.15.
+- ω, 물결 빠르기 ω/k, s=0.5·t=0.1일 때 각도와 물결 값, 기어가는 속도 = 보폭 0.25 / 1.2와 10초 동안 간 거리를 출력한다.
+- 왼쪽에 t = 0, 0.2, 0.4초의 물결을 겹쳐 그리고, 오른쪽에 6초 동안의 위치를 그린다.
+- 한 걸음 안의 속도는 (보폭/시간) × (1 - cos(2π × 위상))으로 한다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>sin(k*s + ω*t)처럼 더하기를 쓰는지 — 그래프에서 물결이 뒤(왼쪽)로 가면 이 실수입니다.</li><li>ω에 2π를 곱하지 않고 1/1.2를 그대로 쓰는지 — ω가 0.833이면 물결이 6배 넘게 느려집니다(맞는 값 5.236).</li><li>물결 빠르기(1.745)와 기어가는 속도(0.208)를 같은 것으로 쓰는지 — 둘은 다릅니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 2π ÷ 1.2 = 6.283 ÷ 1.2 = 5.236입니다." data-wrong="한 걸음에 한 바퀴(2π = 6.283)를 도니, 6.283을 1.2로 나눠 보세요."><b>질문 1. 한 걸음 시간이 1.2초일 때 ω(1초에 도는 각도)는?</b><div class="opts"><button class="opt" data-ok="0">0.833</button><button class="opt" data-ok="1">5.236</button><button class="opt" data-ok="0">7.540</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 시간이 흐를수록 그래프가 왼쪽(뒤)으로 밀립니다." data-wrong="t가 커질 때 같은 각도가 나오려면 s가 커져야 할까요, 작아져야 할까요?"><b>질문 2. sin(k × s − ω × t)의 빼기를 더하기로 바꾸면?</b><div class="opts"><button class="opt" data-ok="1">물결이 뒤로 흐른다</button><button class="opt" data-ok="0">물결이 두 배로 커진다</button><button class="opt" data-ok="0">아무 변화 없다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.25 ÷ 1.2 = 0.208, 10초면 2.08입니다. 17.45는 물결이 간 거리예요." data-wrong="속도 = 보폭 ÷ 한 걸음 시간을 먼저 구해 보세요."><b>질문 3. 보폭 0.25, 한 걸음 시간 1.2초인 슬라임은 10초에 얼마나 갈까요?</b><div class="opts"><button class="opt" data-ok="0">0.21</button><button class="opt" data-ok="1">2.08</button><button class="opt" data-ok="0">17.45</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>sin 안의 빼기 하나가 물결을 앞으로 보냈습니다. 다음 장에서는 기어가던 두 슬라임이 만나면 어떻게 하나로 이어지는지 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 앞 장</small>4장 튀기</a><a class="next" href="ch06.html"><small>다음 장 →</small>6장 합쳐지기</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>진행파</dt><dd>시간이 흐르면 같은 모양이 한쪽으로 밀려가는 물결 sin(kx − ωt)</dd><dt>각진동수</dt><dd>1초에 도는 각도 ω = 2π ÷ 주기</dd><dt>위상 속도</dt><dd>물결 모양이 나아가는 빠르기 ω ÷ k</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>
