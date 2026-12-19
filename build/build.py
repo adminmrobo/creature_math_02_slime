@@ -6,6 +6,7 @@ import html, json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chapters import CAST, CHAPTERS, MORE_QUIZ
+import toc_cards
 
 SITE = "https://adminmrobo.github.io/creature_math_02_slime/"
 AUTHOR = "안상선"
@@ -297,11 +298,11 @@ def index():
     hero = (f'<a class="hero" href="playground.html"><img src="{cover}" alt="연구실 식구 픽셀 표지: 하얀 연구실 놀이 판 위에서 슬라임 봇이 통통 튀어 오르고, 유리 판 안의 슬라임 둘은 합쳐지는 중이다. 하루는 손가락으로 찌르고, 시아는 돋보기를 대고, 모아는 작은 슬라임을 두 손에 안았다. 박사가 가리키며 주판봇은 주판을 들고, 초파리는 튀어 오른 슬라임에 다리가 붙었다" width="1600" height="900"></a>'
             if os.path.exists(os.path.join(ROOT, cover)) else
             '<a class="hero" href="playground.html"><img src="img/preview_swarm.webp" alt="3D 놀이터에서 숫자와 자모로 만든 슬라임 40마리가 놀이판 위를 기어가고 튀는 화면" width="1600" height="900"></a>')
-    toc = "".join(f'<tr><td>{c["num"]}</td><td><a href="{c["slug"]}.html">{E(c["title"])}</a></td><td>{E(c["kg"][0][0])}</td></tr>' for c in CHAPTERS)
+    toc = toc_cards.cards(CHAPTERS, CAST, E)
     ws = " · ".join(f'<a href="worksheet/{c["slug"]}.html">{c["num"]}장</a>' for c in CHAPTERS)
     shorts = " · ".join(f'<a href="video/shorts/short_ch{c["num"]}.mp4">{c["num"]}장</a>' for c in CHAPTERS)
     gal = "".join(f'<figure><img src="{s}" alt="{E(t)}" loading="lazy"><figcaption><b>{E(k)}</b> — {E(t)}</figcaption></figure>' for s, k, t in GALLERY if os.path.exists(os.path.join(ROOT, s)))
-    gal = f'<h2>슬라임 봇과 노는 연구실 식구</h2><div class="cast">{gal}</div>' if gal else '<h2>슬라임 봇과 노는 연구실 식구</h2><p class="relax">장면 그림은 준비 중입니다. 그동안 식구들은 아래 등장인물과 각 장의 대화창에서 만날 수 있습니다.</p>'
+    gal = f'<h2>슬라임 봇 개발 및 테스트 과정</h2><div class="cast">{gal}</div>' if gal else '<h2>슬라임 봇 개발 및 테스트 과정</h2><p class="relax">장면 그림은 준비 중입니다. 그동안 식구들은 아래 등장인물과 각 장의 대화창에서 만날 수 있습니다.</p>'
     kg = "\n".join(f'<dt>{E(a)}</dt><dd>{E(b)} <a href="{c["slug"]}.html">({c["num"]}장)</a></dd>' for c in CHAPTERS for a, b in c["kg"])
     vid = os.path.exists(os.path.join(ROOT, "video", "slime_build.mp4"))
     videos = f"""
@@ -343,12 +344,14 @@ def index():
   </div>
 
   <h2 id="toc">목차 — 슬라임 속 수학 일곱 가지</h2>
-  <table>
-    <tr><th>장</th><th>제목</th><th>핵심 개념</th></tr>{toc}
-    <tr><td>수업 자료</td><td>장별 인쇄용 활동지 {ws} · <a href="python/check_ai.py">AI 코드 검사기</a></td><td>질문·기록표</td></tr>
-    <tr><td>마지막 장</td><td><a href="practice/">실전 연습장 — 젤리 쿠션 공장 · 슬라임 트램펄린 쇼 · 물방울 로봇 합체실</a></td><td>종합 미션</td></tr>
-    <tr><td>놀이터</td><td><a href="playground.html">3D 놀이터 — 일곱 가지를 한꺼번에 바꿔 보기</a></td><td>종합</td></tr>
-  </table>
+  <div class="toc-grid">
+{toc}
+  </div>
+  <div class="toc-more">
+    <a class="tm" href="practice/"><img src="img/cast/fruitfly.webp" alt="초파리" width="38" height="38"><div><b>마지막 장 · 실전 연습장</b><span>젤리 쿠션 공장 · 트램펄린 쇼 · 물방울 로봇 합체실, 미션 9개</span></div></a>
+    <a class="tm" href="playground.html"><img src="img/cast/haru.webp" alt="하루" width="38" height="38"><div><b>3D 놀이터</b><span>일곱 가지를 한꺼번에 바꿔 보기</span></div></a>
+    <div class="tm"><img src="img/cast/jupanbot.webp" alt="주판봇" width="38" height="38"><div><b>수업 자료</b><span>인쇄용 활동지 {ws} · <a href="python/check_ai.py">AI 코드 검사기</a></span></div></div>
+  </div>
 {videos}
   {gal}
 
