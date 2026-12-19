@@ -288,13 +288,13 @@ GALLERY = [
     ("img/scene_01_sia_rings.webp", "1장 구면좌표", "시아의 돋보기 속에서 점들이 둘레를 도는 고리와 위아래 줄로 늘어서 있습니다. 위에서 몇 번째 줄, 둘레 몇 번째 자리, 두 숫자면 점 하나가 정해집니다."),
     ("img/scene_02_haru_poke.webp", "2장 탱탱함", "하루가 찌르자 쏙 들어갔다가 용수철처럼 출렁입니다. 되미는 힘과 깎는 힘 두 가지면 말랑함이 생깁니다."),
     ("img/scene_03_moa_squeeze.webp", "3장 부피", "모아가 누르자 낮아진 만큼 옆으로 퍼집니다. 옆 배율은 1 ÷ √키입니다."),
-    ("img/scene_04_bounce_merge.webp", "4장 튀기 · 6장 합쳐지기", "계단을 내려오며 튈 때마다 높이가 0.36배로 줄고, 가까운 둘은 젤리 다리로 이어집니다."),
+    ("img/scene_04_bounce_merge.webp", "4장 튀기 · 6장 합쳐지기", "계단을 통통 내려오는 슬라임과 젤리 다리로 이어진 둘. 같은 바닥에서 튄다면 높이는 튈 때마다 0.36배로 줄어듭니다."),
 ]
 
 def index():
     head = open(os.path.join(ROOT, "build", "index_head.html"), encoding="utf-8").read()
     cover = "img/cover_slime.webp"
-    hero = (f'<a class="hero" href="playground.html"><img src="{cover}" alt="연구실 식구 픽셀 표지: 하얀 연구실 놀이 판 위에서 슬라임 봇이 통통 튀어 오르고, 하루는 찌르고 모아는 누르고 시아는 돋보기를 대고, 박사가 가리키며 주판봇은 주판을 튕기고 초파리는 슬라임에 다리가 붙었다" width="1600" height="900"></a>'
+    hero = (f'<a class="hero" href="playground.html"><img src="{cover}" alt="연구실 식구 픽셀 표지: 하얀 연구실 놀이 판 위에서 슬라임 봇이 통통 튀어 오르고, 유리 판 안의 슬라임 둘은 합쳐지는 중이다. 하루는 손가락으로 찌르고, 시아는 돋보기를 대고, 모아는 작은 슬라임을 두 손에 안았다. 박사가 가리키며 주판봇은 주판을 들고, 초파리는 튀어 오른 슬라임에 다리가 붙었다" width="1600" height="900"></a>'
             if os.path.exists(os.path.join(ROOT, cover)) else
             '<a class="hero" href="playground.html"><img src="img/preview_swarm.webp" alt="3D 놀이터에서 숫자와 자모로 만든 슬라임 40마리가 놀이판 위를 기어가고 튀는 화면" width="1600" height="900"></a>')
     toc = "".join(f'<tr><td>{c["num"]}</td><td><a href="{c["slug"]}.html">{E(c["title"])}</a></td><td>{E(c["kg"][0][0])}</td></tr>' for c in CHAPTERS)

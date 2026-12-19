@@ -16,7 +16,7 @@ h3 { font-size:16px; margin:0 0 8px; }
 .lead { color:var(--sub); margin:0 0 18px; }
 section.step { margin-top:88px; }
 @media (max-width:640px){ section.step { margin-top:64px; } h1 { font-size:23px; } }
-.hero img { width:100%; display:block; border-radius:14px; border:1px solid var(--line); }
+.hero img { width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line); }
 .hero figcaption { font-size:13px; color:var(--sub); margin-top:6px; }
 .three { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:18px 20px; margin:20px 0; }
 .three h3 { margin:0 0 8px; font-size:15px; }
