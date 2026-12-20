@@ -369,34 +369,21 @@ def index():
   <a class="shot" href="playground.html?n=40"><img src="img/preview_swarm.webp" alt="3D 놀이터에서 숫자와 자모로 만든 슬라임 40마리가 놀이판 위에 있는 화면" loading="lazy"></a>
   <a class="shot" href="playground.html?n=2"><img src="img/preview_merge.webp" alt="3D 놀이터에서 슬라임 두 마리가 젤리 다리로 이어진 화면. 겉면의 숫자와 눈 'ㅇ'이 보인다" loading="lazy"></a>
 
-  <section id="refs" style="margin-top:32px">
-    <h2>함께 읽으면 좋은 글 (참고 학습)</h2>
-    <p style="font-size:14px;color:var(--sub)">같은 연구실 식구들이 진행하는 다른 해설입니다. 장을 읽다가 더 알고 싶은 개념이 생기면 이어서 보세요.</p>
-    <h3 style="font-size:16px;margin:16px 0 6px">같은 시리즈 · 생물 움직임 수학</h3>
-    <ul class="rf">
-      <li><span class="rf-tag">01</span> <a href="https://adminmrobo.github.io/creature_math_01_jellyfish/">해파리 수학 연구실</a> — 구면좌표·박동·촉수·원근</li>
-      <li><span class="rf-tag">03</span> <a href="https://adminmrobo.github.io/creature_math_03_amoeba/">아메바 수학 연구실</a> — 거리장·분열</li>
-      <li><span class="rf-tag">04</span> <a href="https://adminmrobo.github.io/creature_math_04_virus/">바이러스 수학 연구실</a> — 가상의 바이러스 봇과 퍼짐 모형</li>
-    </ul>
-    <h3 style="font-size:16px;margin:16px 0 6px">장별로 이어 읽기 · adminmrobo.github.io</h3>
-    <ul class="rf">
-      <li><span class="rf-tag">1장 구면좌표</span> <a href="https://adminmrobo.github.io/sphere_tag_lab/">구슬 행성 술래잡기</a> — 위도·경도를 3차원 좌표로 바꾸는 법을 둥근 땅 위 길 찾기로 다시 봅니다.</li>
-      <li><span class="rf-tag">1장 구면좌표</span> <a href="https://adminmrobo.github.io/vector_calculus_lab/01_differential.html">∇ 네 형제 · ∇ 특별편</a> — 원통 좌표와 구 좌표를 화살표로 읽는 법입니다.</li>
-      <li><span class="rf-tag">2장 탱탱함</span> <a href="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html">두 장의 지도 · 라그랑지안</a> — "모든 바닥은 용수철"과 뉴턴 법칙이 어디서 나오는지 봅니다.</li>
-      <li><span class="rf-tag">2·4장 한 걸음씩 계산</span> <a href="https://adminmrobo.github.io/optimization_3d_map/first_step_2.html">최적화 첫걸음 ②</a> — 미분방정식을 계단처럼 한 걸음씩 푸는 오일러 방법입니다.</li>
-      <li><span class="rf-tag">3장 부피</span> <a href="https://adminmrobo.github.io/drawing_lab_fun/03_motion.html">웃음 편 · 움직임</a> — 애니메이션의 찌그러짐과 늘어남, 부피를 지키며 눌리는 그림입니다.</li>
-      <li><span class="rf-tag">6장 합쳐지기</span> <a href="https://adminmrobo.github.io/covariant_chase_lab/practice/inverse_square.html">역제곱 법칙과 휘어진 면</a> — 메타볼 기운 R²/d²와 같은 꼴, 멀어질수록 약해지는 신호입니다.</li>
-      <li><span class="rf-tag">7장 이분법</span> <a href="https://adminmrobo.github.io/fish_market_learning_epoch_etc/02_loss_and_gradient.html">손실과 기울기 · 뉴턴법</a> — 반씩 자르는 대신 기울기로 답에 더 빨리 다가가는 방법입니다.</li>
-      <li><span class="rf-tag">3D 놀이터</span> <a href="https://adminmrobo.github.io/ai_rendering/">AI 렌더링 연구실 3부작</a> — 점과 빛으로 화면을 그리는 렌더링을 AI 쪽에서 봅니다.</li>
-    </ul>
-    <h3 style="font-size:16px;margin:16px 0 6px">분야별 목록 · ahnboat.xyz 연구실 서버</h3>
-    <ul class="rf">
-      <li><a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/calculus">경제·수학·최적화 › 수학 › 미분과 적분</a> — 2·4·7장의 변화율과 한 걸음씩 계산</li>
-      <li><a href="https://ahnboat.xyz/#/lab-server/rack05/coordinate-space">경제·수학·최적화 › 좌표 공간</a> — 1장 구면좌표와 이어지는 공간 해설</li>
-      <li><a href="https://ahnboat.xyz/#/lab-server/rack03/generation/ai-rendering">AI 감각·생성 › 만들어 내기 › AI 렌더링</a> — 3D 놀이터의 렌더링</li>
-      <li><a href="https://ahnboat.xyz/#/lab-server/rack03/character-design">AI 감각·생성 › 캐릭터 디자인</a> — 찌그러짐·늘어남 같은 움직임 그리기</li>
-    </ul>
-  </section>
+  <h2 id="more">참고 학습 — 함께 읽으면 좋은 글</h2>
+  <p style="font-size:14px;color:var(--sub);margin:0 0 8px">같은 연구실의 다른 해설 가운데, 이 편의 장과 이어지는 글을 골랐습니다(목록 기준 2026-12-19).</p>
+  <table>
+    <tr><th>장</th><th>글</th><th>이어지는 점</th></tr><tr><td>1장</td><td><a href="https://adminmrobo.github.io/sphere_tag_lab/">구슬 행성 술래잡기</a></td><td>위도·경도를 3차원 좌표로 바꾸는 법, 둥근 면 위의 자리</td></tr>
+<tr><td>1장</td><td><a href="https://adminmrobo.github.io/vector_calculus_lab/01_differential.html">∇ 특별편 · ∇ 네 형제</a></td><td>원통 좌표와 구 좌표로 둥근 물체를 읽는 법</td></tr>
+<tr><td>2장</td><td><a href="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html">두 장의 지도 · 라그랑지안</a></td><td>"모든 바닥은 용수철"과 뉴턴 법칙이 나오는 자리</td></tr>
+<tr><td>2·4장</td><td><a href="https://adminmrobo.github.io/optimization_3d_map/first_step_2.html">좌표축 위의 그릇 · 최적화 첫걸음 ②</a></td><td>미분방정식을 계단처럼 한 걸음씩 푸는 오일러 방법</td></tr>
+<tr><td>3장</td><td><a href="https://adminmrobo.github.io/drawing_lab_fun/03_motion.html">구조 먼저 그리기 · 웃음 편 움직임</a></td><td>애니메이션의 찌그러짐과 늘어남, 부피를 지키며 눌리기</td></tr>
+<tr><td>6장</td><td><a href="https://adminmrobo.github.io/covariant_chase_lab/practice/inverse_square.html">초파리 추적 대작전 · 역제곱 법칙 부록</a></td><td>멀어질수록 1/d²로 약해지는 신호 (메타볼 기운 R²/d²와 같은 꼴)</td></tr>
+<tr><td>7장</td><td><a href="https://adminmrobo.github.io/fish_market_learning_epoch_etc/02_loss_and_gradient.html">손실과 기울기 · 뉴턴법</a></td><td>반씩 자르는 대신 기울기로 답에 더 빨리 다가가는 방법</td></tr>
+<tr><td>놀이터</td><td><a href="https://adminmrobo.github.io/ai_rendering/">AI 렌더링 연구실 3부작</a></td><td>점과 빛으로 3D 화면을 그리는 렌더링</td></tr>
+
+  </table>
+  <p style="font-size:14px;margin-top:10px"><b>생물 수학 시리즈</b>: <a href="https://adminmrobo.github.io/creature_math_01_jellyfish/">해파리 수학 연구실</a> · 슬라임(이 편) · <a href="https://adminmrobo.github.io/creature_math_03_amoeba/">아메바 수학 연구실</a> · <a href="https://adminmrobo.github.io/creature_math_04_virus/">바이러스 수학 연구실</a></p>
+  <p style="font-size:14px;margin-top:4px"><b>더 보기</b>: <a href="https://adminmrobo.github.io/">adminmrobo.github.io 전체 해설</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 모음 (Article &amp; Study)</a></p>
 
   <section id="kg" style="margin-top:36px">
     <h2>지식 색인</h2>
