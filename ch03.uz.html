@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_02_slime_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-bob bosilsa ham qisqarmaydigan jele — hajmni saqlash · Sliz matematikasi laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Bo‘y kamaysa, yon tomonga kengayib jelening miqdori (hajmi) saqlanadi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3-bob Bosilsa ham kamaymaydigan jele — hajm saqlash">
+<meta property="og:description" content="Bo‘y kamaysa, yon tomonga kengayib jelening miqdori (hajmi) saqlanadi.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "눌러도 줄지 않는 젤리 — 부피 지키기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["부피 보존", "제곱근", "찌그러짐과 늘어남"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="3-bob bosilsa ham qisqarmaydigan jele — hajmni saqlash · Sliz matematikasi laboratoriyasi">
+<meta name="dc.title" content="3-bob bosilsa ham qisqarmaydigan jele — hajmni saqlash · Sliz matematikasi laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Shilimshiq matematika laboratoriyasi · creature_math_02_slime">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html">1 Nuqta joyi</a><a href="ch02.html">2 Yumshoqlik</a><a href="ch03.html" class=on>3 Hajm</a><a href="ch04.html">4 Sakrash</a><a href="ch05.html">5 To‘lqin</a><a href="ch06.html">6 Qo‘shilish</a><a href="ch07.html">7 Ikkilik</a><a href="practice/">Yakuniy mashqxona</a><a href="playground.html">Maydonchа</a></nav>
+<div class="kicker">Sliz matematikasi laboratoriyasi · 3-bob</div>
+<h1>Bosilsa ham qisqarmaydigan jele — hajmni saqlash</h1>
+<figure class="hero"><img src="img/scene_03_moa_squeeze.webp" alt="Moa ikki kaftini bilan sliz botni yuqoridan bosadi: bo‘y pasayadi, yonlarga kengayadi. Orqada asl shakl nuqtali chiziq bilan ko‘rinadi." width="1200" height="675"><figcaption>Moa ikki kaftini bilan sliz botni yuqoridan bosadi: bo‘y pasayadi, yonlarga kengayadi. Orqada asl shakl nuqtali chiziq bilan ko‘rinadi.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlarga — bu bobni 3 qatorda</h3>
+  <ol><li><b>Nima:</b> Bo‘y kamaysa, yon tomonga kengayib jelening miqdori (hajmi) saqlanadi.</li><li><b>Nega muhim:</b> Faqat bo‘yni kamaytirsak, har bosilganda jele yo‘qolgandek ko‘rinib, g‘alati tuyuladi.</li><li><b>Amaliyotda:</b> Animatsiyadagi “siqilish va cho‘zilish” (squash and stretch) tamoyili, shina va yostiq loyihalash bir xil g‘oyadan foydalanadi.</li></ol>
+  <p class="note">Kod yoki formulani bilish shart emas. Python kodi pastdagi yig‘iladigan qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="">1 Nuqta joyi</span><i>→</i><span class="">2 Yumshoqlik</span><i>→</i><span class="on">3 Hajm</span><i>→</i><span class="">4 Sakrash</span><i>→</i><span class="">5 To‘lqin</span><i>→</i><span class="">6 Qo‘shilish</span><i>→</i><span class="">7 Ikkilik</span></div>
+</div>
+<nav class="jump" aria-label="Bu bob ichida tezkor o‘tish"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma’no</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Moa, suv to‘ldirilgan sharchani yuqoridan bossangiz nima bo‘ladi?</div></div><div class="say "><img src="img/cast/moa.webp" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Yon tomonga bo‘rtib kengayadi. Suv biror joyga yo‘qolmaydi-ku.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>To‘g‘ri. Bugun “qancha” kengayishi kerakligini hisoblaymiz.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega aynan shu usul</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega aynan shu usul</h3>
+      <p><b>Muammo</b> — 2-bobda faqat bo‘y koeffitsiyenti sy ni o‘zgartirsak, bosilganda sliz yassilanib qisqarib ko‘rinadi.</p>
+      <p><b>Oldingi usulning cheklovi</b> — yonni ham “pasaygan miqdorcha qo‘shish” bilan oshirsak, qancha ko‘p bossak, hajm shuncha buziladi. Hajm ko‘paytmaga bog‘liq bo‘lgani uchun.</p>
+      <p><b>Yechim</b> — hajm = old-orqa × yon × bo‘y = 1 ni saqlaymiz. Old-orqa va yonni bir xil q koeffitsiyent bilan o‘zgartirsak, q × q × bo‘y = 1, demak q = 1 ÷ √bo‘y.</p>
+      <div class="easy"><b>Oddiy qilib aytganda</b> bir xil hajmdagi xamirni yassi qilib yoysangiz, kengayadi. Balandlik yarmiga tushsa, kenglik ikki barobar bo‘ladi.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalarni yoqtirmaydigan yordamchi o‘zi so‘raydi</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="Moa"><div><b>Moa</b> Nega oddiy bo‘lish emas, ildiz (√) kerak bo‘ladi?</div></div>
+      <p class="school">Maktab matematikasi bo‘yicha: to‘g‘ri to‘rtburchakli parallelepiped hajmi = eni × bo‘yi × balandligi, kvadrat ildiz</p>
+      <div class="formula">Yon koeffitsiyent q = 1 ÷ √(bo‘y)<br>Hajm = q × q × bo‘y = 1</div>
+      <table class="parts"><tr><th>Bo‘lak</th><th>O‘qilishi va ma’nosi</th></tr><tr><td><b>Bo‘y</b></td><td>2-bobdagi bo‘y koeffitsiyenti sy. 0.64 bo‘lsa 36% yassilanadi</td></tr><tr><td><b>q</b></td><td>Old-orqa va yon ikki yo‘nalishga bir xil ko‘paytiriladigan koeffitsiyent</td></tr><tr><td><b>√</b></td><td>Kvadrat ildiz. Ikki yo‘nalishga bo‘lib cho‘zish kerak bo‘lgani uchun “yarimma-yarim” cho‘ziladi</td></tr><tr><td><b>Sudralganda</b></td><td>Old-orqaga sh barobar cho‘zilsa, yon = 1 ÷ √(bo‘y × sh)</td></tr></table>
+      <h3 style="margin-top:12px">Sonlar bilan bir marta sinab ko‘ring</h3>
+      <ul class="calc"><li>Bo‘y 0.64 → √0.64 = 0.8 → q = 1 ÷ 0.8 = <b>1.25</b></li><li>Hajm = 1.25 × 1.25 × 0.64 = <b>1.000</b></li><li>Hajmni saqlashni o‘chirsak 1 × 1 × 0.64 = <b>0.64</b> (jeleyning 36% yo‘qoladi)</li><li>Sudralib old-orqaga 1.1 barobar → old-orqa 1.049, yon 0.953 (1.049 × 0.953 × 1 = 1.000)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="Moa"><div><b>Moa</b> Ikki yo‘nalishga bo‘lib cho‘zilgani uchun ildiz ekan! Faqat bir yo‘nalishda cho‘zilsa, oddiy bo‘lish bo‘lardi-da.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bu yerda to‘xtab turishingiz mumkin. Yuqoridagi hisob pastdagi tajriba panelida va Python kodida xuddi shu qiymat bilan chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko‘rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Oddiy sliz, bosilgan sliz va cho‘zilgan slizning o‘lchamini taqqoslash. Uchalasining hajmi 1"><rect width="860" height="300" fill="#fff"/>
+<line x1="30" y1="230" x2="830" y2="230" stroke="#c9d3dd"/>
+<path d="M60 230 C60 150 100 120 160 120 C220 120 260 150 260 230Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="95" y="265" font-size="14" fill="#1b2430">Oddiy: bo‘y 1, yon 1</text>
+<path d="M310 230 C310 185 370 166 450 166 C530 166 590 185 590 230Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<path d="M350 230 C350 150 390 120 450 120 C510 120 550 150 550 230" fill="none" stroke="#9aa8b6" stroke-dasharray="5 5"/>
+<text x="345" y="265" font-size="14" fill="#1b2430">Bosilgan: bo‘y 0.64, yon 1.25</text>
+<path d="M670 230 C670 120 700 75 740 75 C780 75 810 120 810 230Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="652" y="265" font-size="14" fill="#1b2430">Cho‘zilgan: bo‘y 1.44, yon 0.83</text>
+<text x="300" y="40" font-size="15" fill="#e0952f">Uchalasida yon × yon × bo‘y = 1</text></svg><figcaption>Bo‘y 0.64 bo‘lsa yon 1.25 barobar, bo‘y 1.44 bo‘lsa yon 0.83 barobar. Ko‘paytma doim 1.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O‘zingiz harakatlantirib ko‘ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Hajmni saqlashni o‘chirib, qattiq bossak nima bo‘ladi?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Drozofila</span>O‘chirsak hisobda bitta qadam kamayadi-ku. Shunchaki o‘chiraylik!</div></div><div class="say "><img src="img/cast/sia.webp" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Har bosganda sliz qisqarib qoladi. Havosi chiqqan to‘pga o‘xshaydi.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Bo‘y 0.64 bo‘lganda hajm 0.64! Jelening 36%i qayergadir yo‘qoldi!</div></div></div>
+  <div id="anim" data-hint="가장 눌린 키를 바꾸고, 부피 지키기를 켜고 꺼서 부피 막대를 비교해 보세요. 멈추면 그 키에서 숫자를 읽을 수 있어요." data-alt="눌러도 줄지 않는 젤리 — 부피 지키기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?volume=0">3D maydonchada bu qiymatlarni o‘zgartirib ko‘ring →</a>
+  <details class="fold"><summary>15 soniyali shorts bilan qayta ko‘rish <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3-bob 15 soniyali shorts: savol, tajriba ekrani, raqamli subtitr uchta"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu raqamlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Bir xil miqdordagi un xamirini yoyish mumi bilan yassilasangiz, yupqalashgani sari kengayadi. Xamir miqdori o‘sha-o‘sha.</p></div><div><h3>Amaliyotda</h3><p>Animatsiyaning 12 tamoyilidan “siqilish va cho‘zilish” hajmni saqlab shaklni o‘zgartirishni o‘rgatadi. To‘p yerga tegganda yassi va keng, sakraganda uzun va ingichka chiziladi. Rezina tiqin yoki yostiq loyihalashda ham “bosilsa yonga chiqadi” hisobga olinadi.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>Haqiqiy jele bosilganda tegib turgan joy yaqinida ko‘proq bo‘rtadi, shakli notekis o‘zgaradi. Bu yerda esa butun tanani bir xil koeffitsiyentda cho‘zib va qisdik (har o‘qqa bittadan koeffitsiyent). Pastki qismi yerga tekkanda esa faqat ekranda tekis qilib kesib ko‘rsatiladi.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatni tekshirish</h2>
+  <p>Quyidagi kod shu bobdagi hisobni aynan ko‘chirgan. Haqiqatan ishga tushirilgan chiqish va rasm ham qo‘shilgan.</p>
+  <details class="fold"><summary>Darsdagi Python kodi bilan (bilmasangiz ham bo‘ladi) <span class="sub">python/ch03_volume.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma’nosi</th></tr><tr><td><code>q = 1 / np.sqrt(sy * sh)</code></td><td>Hajm 1 bo‘ladigan yon koeffitsiyent</td></tr><tr><td><code>return sh * q, q</code></td><td>Old-orqa koeffitsiyenti, yon koeffitsiyenti</td></tr><tr><td><code>a * b * sy</code></td><td>Hajm tekshiruvi — doim 1</td></tr></table>
+    <pre class="code"><code># 3-bob Hajmni saqlash — bo‘y sy barobar bo‘lsa, yon ikki yo‘nalish 1 ÷ √sy barobar bo‘ladi
+# Ishga tushirish: python ch03_volume.py  →  ch03_volume.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def keep(sy, sh=1.0):
+    q = 1 / np.sqrt(sy * sh)
+    return sh * q, q                          # (old-orqa koeffitsiyenti, yon koeffitsiyenti)
+
+for sy in (0.64, 0.5, 1.44):
+    a, b = keep(sy)
+    print(f&quot;Bo‘y {sy} → yon koeffitsiyenti {a:.3f}, hajm = {a:.3f} × {b:.3f} × {sy} = {a * b * sy:.3f}&quot;)
+print(&quot;Hajmni saqlashni o‘chirsak bo‘y 0.64 da hajm =&quot;, 1 * 1 * 0.64)
+a, b = keep(1.0, 1.1)
+print(&quot;Sudralib old-orqaga 1.1 barobar cho‘zilsa → old-orqa&quot;, round(a, 3), &quot;yon&quot;, round(b, 3))
+
+sy = np.linspace(0.35, 1.8, 100)
+fig, (p1, p2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+p1.plot(sy, 1 / np.sqrt(sy), color=&quot;#2f7fb8&quot;, label=&quot;width = 1/sqrt(height)&quot;)
+p1.plot(sy, np.ones_like(sy), &quot;--&quot;, color=&quot;#e2577f&quot;, label=&quot;volume keeping OFF&quot;)
+p1.set_xlabel(&quot;Height scale&quot;); p1.set_ylabel(&quot;Width scale&quot;); p1.legend(); p1.grid(alpha=.3); p1.set_title(&quot;Squash -&gt; spread&quot;)
+for s, col in ((1.0, &quot;#999&quot;), (0.64, &quot;#2f7fb8&quot;), (1.44, &quot;#e0952f&quot;)):
+    w = 1 / np.sqrt(s); t = np.linspace(0, np.pi, 80)
+    p2.plot(np.cos(t) * w * 1.15, np.sin(t) * s * 0.9, color=col, label=f&quot;height {s}, width {w:.2f}&quot;)
+p2.set_aspect(&quot;equal&quot;); p2.legend(fontsize=8); p2.set_title(&quot;Same amount of jelly&quot;); p2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch03_volume.png&quot;)
+</code></pre>
+    <h3>Ishga tushirganda chiqadigan natija</h3>
+    <div class="out">Bo‘y 0.64 → yon koeffitsiyenti 1.250, hajm = 1.250 × 1.250 × 0.64 = 1.000
+Bo‘y 0.5 → yon koeffitsiyenti 1.414, hajm = 1.414 × 1.414 × 0.5 = 1.000
+Bo‘y 1.44 → yon koeffitsiyenti 0.833, hajm = 0.833 × 0.833 × 1.44 = 1.000
+Hajmni saqlashni o‘chirsak bo‘y 0.64 da hajm = 0.64
+Sudralib old-orqaga 1.1 barobar cho‘zilsa → old-orqa 1.049 yon 0.953</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch03_volume.ipynb">Colab’da darhol ishga tushirish (o‘rnatmasdan) →</a></p>
+  <figure class="result"><img src="img/py/ch03_volume.webp" width="990" height="418" alt="Bosilsa ham qisqarmaydigan jele — hajmni saqlash Python natijasi grafigi" loading="lazy"><figcaption class="kicker">python/ch03_volume.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI tuzib bersin desangiz</h2>
+  <div class="prompt"><h3>Kod yasash uchun prompt</h3><button class="btn copy">Promptni nusxalash</button><pre>Python’da slizni bosganda ham hajmni saqlaydigan koeffitsiyentlarni hisoblaydigan kod yozing.
+- Bo‘y koeffitsiyenti sy berilsa, old-orqa va yon koeffitsiyenti q = 1/√sy. Old-orqaga sh barobar cho‘zilganda q = 1/√(sy*sh), old-orqa koeffitsiyenti sh*q.
+- Bo‘y 0.64, 0.5, 1.44 uchun yon koeffitsiyenti va hajmni (old-orqa × yon × bo‘y) uchinchi o‘nlik xonagacha chiqaring.
+- Hajmni saqlash o‘chirilganda (yon koeffitsiyenti 1) bo‘y 0.64 dagi hajmni ham chiqaring.
+- Bo‘y 1, old-orqa 1.1 barobar bo‘lganda old-orqa va yon koeffitsiyentlarini chiqaring.
+- Chapda bo‘yga qarab yon koeffitsiyenti grafigi, o‘ngda uch holatning kesim konturi.</pre></div>
+  <div class="aicheck"><h3>AI hukm burchagi — AI bergan kodda avval shularni tekshiring</h3><ol><li>q = 1/sy kabi ildizni unutdingizmi — bo‘y 0.64 da yon koeffitsiyenti 1.5625 bo‘lsa, hajm 1.56 ga shishadi (to‘g‘ri qiymat 1.25).</li><li>Faqat bir yo‘nalishni (yonni) o‘zgartiryapsizmi — kesim rasmida to‘g‘ri ko‘rinadi, lekin 3D da old-orqa cho‘zilmagani uchun hajm 0.8 bo‘ladi.</li><li>Old-orqaga cho‘zilishni sh bilan kiritganda yon koeffitsiyentiga ham ta’sirini hisobga olyapsizmi — 1.1 barobar cho‘zilganda yon 0.953 bo‘lishini tekshiring.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi ro‘yxat shunday kod yozishda ko‘p uchraydigan xato turlari. Haqiqatan tekshirish uchun AI yozgan kodni <code>ai.py</code> sifatida saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlar bilan solishtiring: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. √0.64 = 0.8이고 1 ÷ 0.8 = 1.25. 1.25 × 1.25 × 0.64 = 1입니다." data-wrong="옆 두 방향에 똑같이 곱해야 하니 q × q × 0.64 = 1이 되는 q를 찾아보세요."><b>Savol 1. Bo‘y koeffitsiyenti 0.64 bo‘lganda hajmni saqlaydigan yon koeffitsiyenti qancha?</b><div class="opts"><button class="opt" data-ok="0">1.36</button><button class="opt" data-ok="0">1.5625</button><button class="opt" data-ok="1">1.25</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 ÷ √0.5 = 1.414. 1.414 × 1.414 × 0.5 = 1입니다." data-wrong="q × q × 0.5 = 1이 되는 q를 찾아보세요."><b>Savol 2. Bo‘y koeffitsiyenti 0.5 bo‘lganda hajmni saqlaydigan yon koeffitsiyenti qancha?</b><div class="opts"><button class="opt" data-ok="0">2</button><button class="opt" data-ok="1">1.414</button><button class="opt" data-ok="0">1.5</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 × 1 × 0.64 = 0.64. 젤리 36%가 사라진 것처럼 보입니다." data-wrong="옆 배율이 1 그대로면 부피는 키 배율과 같아요."><b>Savol 3. Hajmni saqlash o‘chiq holda bo‘y koeffitsiyenti 0.64 gacha bosilsa, jeleyning necha foizi yo‘qolgandek ko‘rinadi?</b><div class="opts"><button class="opt" data-ok="1">36%</button><button class="opt" data-ok="0">64%</button><button class="opt" data-ok="0">20%</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">Chop etish uchun ish varag‘i (3 savol · tajriba jadvali · AI natijasini tekshirish jadvali · o‘qituvchi javoblari) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Endi bosilsa kengayadigan jele bo‘ldi. Keyingi bobda bu jelени havoga ko‘tarib, tushirib, sakratamiz.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← Oldingi bob</small>2-bob yumshoqlik</a><a class="next" href="ch04.html"><small>Keyingi bob →</small>4-bob sakrash</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Hajmni saqlash</dt><dd>Shakl o‘zgarsa ham old-orqa × yon × bo‘y ni 1 da ushlab turadigan qoida</dd><dt>Kvadrat ildiz</dt><dd>O‘zini ikki marta ko‘paytirganda shu son chiqadigan son. Ikki yo‘nalishga bo‘lib cho‘zishda ishlatiladi</dd><dt>Siqilish va cho‘zilish</dt><dd>Animatsiya tamoyili: hajmni saqlab bosilgan va cho‘zilgan shaklni chizish</dd></dl>
+  <p class="kicker">Barcha boblardagi tushuncha va bog‘liqliklar <a href="index.html#export">bosh sahifadagi to‘plam</a>dan olinadi.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/scale-factor", "type": "Concept", "label": {"ko": "배율(스케일 인자)", "en": "Scale factor"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ)."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/scale-factor", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 눌러도 줄지 않는 젤리 — 부피 지키기 · 슬라임 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"슬라임 수학 연구실 · creature_math_02_slime","schema:about":[{"@id":"lab:concept/scale-factor"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/scale-factor","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배율(스케일 인자)","@language":"ko"},{"@value":"Scale factor","@language":"en"}],"skos:definition":[{"@value":"좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "3-bob bosilsa ham qisqarmaydigan jele — hajmni saqlash · Sliz matematikasi laboratoriyasi", "number": "03", "series": "Shilimshiq matematika laboratoriyasi · creature_math_02_slime", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/scale-factor", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_02_slime/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 눌러도 줄지 않는 젤리 — 부피 지키기 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "title_ko": "3장 눌러도 줄지 않는 젤리 — 부피 지키기 · 슬라임 수학 연구실", "series_ko": "슬라임 수학 연구실 · creature_math_02_slime", "suggestedCitation_ko": "안상선 (2026). 3장 눌러도 줄지 않는 젤리 — 부피 지키기 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "language": ["uz"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtirish</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT image · Dvigatel <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

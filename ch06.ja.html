@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_02_slime_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6章 近づくと一つに — メタボール · スライム数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="2つのスライムが近づくと、間がゼリーの橋でつながり、一つに合体するようにします。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6章 近づくと一つに — メタボール">
+<meta property="og:description" content="2つのスライムが近づくと、間がゼリーの橋でつながり、一つに合体するようにします。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "가까워지면 하나로 — 메타볼", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["메타볼", "음함수 곡면", "역제곱"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第6章 近づくと一つに — メタボール · スライム数学研究室">
+<meta name="dc.title" content="第6章 近づくと一つに — メタボール · スライム数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="スライム数学研究室 · creature_math_02_slime">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">はじめ</a><a href="ch01.html">1 点の位置</a><a href="ch02.html">2 弾力</a><a href="ch03.html">3 体積</a><a href="ch04.html">4 跳ね</a><a href="ch05.html">5 進行波</a><a href="ch06.html" class=on>6 くっつき</a><a href="ch07.html">7 二分法</a><a href="practice/">最後の章 練習場</a><a href="playground.html">遊び場</a></nav>
+<div class="kicker">スライム数学研究室 · 第6章</div>
+<h1>近づくと一つに — メタボール</h1>
+<figure class="hero"><img src="img/scene_04_bounce_merge.webp" alt="床の上の2つのスライムが、真ん中がくびれたゼリーの橋でつながり一つに合体し、モアがしゃがんでのぞき込んでいる。" width="1200" height="675"><figcaption>床の上の2つのスライムが、真ん中がくびれたゼリーの橋でつながり一つに合体し、モアがしゃがんでのぞき込んでいる。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何をするか：</b>2つのスライムが近づくと、間がゼリーの橋でつながり一つに合体するようにします。</li><li><b>なぜ大事か：</b>ボールを2つ単に重ねると、境目がナイフで切ったように硬くなり、ゼリーには見えません。</li><li><b>現場では：</b>水滴が合体するコンピュータグラフィックス、医療画像で表面をつくること、ゲームの中の液体の表現が同じ方法を使います。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 点の位置</span><i>→</i><span class="">2 弾力</span><i>→</i><span class="">3 体積</span><i>→</i><span class="">4 跳ね</span><i>→</i><span class="">5 進行波</span><i>→</i><span class="on">6 くっつき</span><i>→</i><span class="">7 二分法</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>シアさん、水滴が2つ近づくとどうなりますか？</div></div><div class="say "><img src="img/cast/sia.webp" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>くっつく少し前から、お互いに引かれるようにふくらんで、ぽとんと一つになります。</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>その「ふくらんでから一つに」は、足し算ひとつで作れます。メタボールという方法です。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 1〜5章のスライムはそれぞれ一つの球の形です。2つが出会うと、ただ重なって見えるだけです。</p>
+      <p><b>前の方法の限界</b> — 「重なった部分を消して輪郭だけ描く」と、触れた瞬間に境目が角ばって折れ、くっつく前のふくらみがありません。</p>
+      <p><b>解決</b> — スライムごとに、まわりに「ゼリーの気配」R² ÷ 距離² をまき散らすと考えます。すべてのスライムの気配を足し、1以上になったところを体の中とみなします。近ければ間の気配が重なって橋ができます。</p>
+      <div class="easy"><b>かんたんに言うと</b>ストーブが2台あると、間は両方の熱が足されて暖かくなります。「十分に暖かい場所」を体とみなせば、ストーブが近づくと間も体になります。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="シア"><div><b>シア</b>なぜ距離を二乗してから割るんですか？ただ距離で割ってはだめなんですか？</div></div>
+      <p class="school">学校の数学で見ると：反比例のグラフ y = 1/x²、二点間の距離</p>
+      <div class="formula">勢い f(点) = Σ R² ÷ (そのスライムまでの距離)²<br>f ≥ 1 なら体の中、f = 1 の場所が表面</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>Σ（シグマ）</b></td><td>すべてのスライムの勢いを足す</td></tr><tr><td><b>R² ÷ 距離²</b></td><td>一つのスライムの勢い。自分の表面（距離 = R）でちょうど 1</td></tr><tr><td><b>f = 1</b></td><td>表面になる基準値</td></tr><tr><td><b>8R² ÷ d²</b></td><td>同じ大きさの二つが d だけ離れたときの真ん中の勢い</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>真ん中までの距離は d ÷ 2 → 勢い = 2 × R² ÷ (d/2)² = <b>8R² ÷ d²</b></li><li>R = 1, d = 3：8 ÷ 9 = <b>0.889</b> → 1 より小さいので離れている</li><li>R = 1, d = 2.5：8 ÷ 6.25 = <b>1.280</b> → つながる</li><li>つながる距離：8 ÷ d² = 1 → d = √8 = 2√2 = <b>2.83</b>（R の 2.83 倍）</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="シア"><div><b>シア</b> 二乗だから近いほどぐっと強くなって、遠ざかるとすぐ弱まるんですね。だから「触れるか触れないか」でポンとくっつくんだ！</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードでも同じ値として出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="二つのスライムの距離によって、離れている → 橋ができる → 一つにまとまる、の三段階"><rect width="860" height="300" fill="#fff"/>
+<circle cx="90" cy="150" r="50" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/><circle cx="230" cy="150" r="50" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="95" y="250" font-size="14" fill="#1b2430">d = 3：真ん中 0.889</text>
+<path d="M330 150 C330 100 360 100 400 100 C430 100 440 125 460 125 C480 125 490 100 520 100 C560 100 590 100 590 150 C590 200 560 200 520 200 C490 200 480 175 460 175 C440 175 430 200 400 200 C360 200 330 200 330 150Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="375" y="250" font-size="14" fill="#1b2430">d = 2.5：真ん中 1.28</text>
+<path d="M640 150 C640 105 680 100 740 108 C800 100 840 105 840 150 C840 195 800 200 740 192 C680 200 640 195 640 150Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="670" y="250" font-size="14" fill="#1b2430">もっと近づくと：一つのかたまり</text>
+<text x="230" y="40" font-size="15" fill="#e0952f">真ん中の勢い = 8R² ÷ d²、1 以上でつながる（d ≤ 2.83R）</text></svg><figcaption>二つのスライムの勢いを足した値が 1 になる線が表面です。真ん中の勢いが 1 を超えると橋ができます。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>距離を 2.83 あたりでゆっくり動かしてみてください。</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>橋が切れたりつながったりするのが面白いね。2.9、2.8、2.9、2.8！</div></div><div class="say "><img src="img/cast/moa.webp" alt="モア" width="52" height="52"><div class="b"><span class="who">モア</span>触れる前から、お互いの方へ丸くふくらんでいくのが見えます。本物のしずくみたい。</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>勢いの基準値を 1 から 0.5 に下げると、体が全部大きくなって、もっと遠くからでもくっつきます！</div></div></div>
+  <div id="anim" data-hint="두 슬라임 사이 거리와 기준값을 바꿔 보세요. 가운데 기운 숫자가 1을 넘는 순간 다리가 생깁니다." data-alt="가까워지면 하나로 — 메타볼 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=2">3D 遊び場でこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="6章 15秒ショート：質問、実験画面、数字の字幕の三つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味するもの</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>窓の雨粒二つが近づくと、引き合うように くっついて一つになって流れ落ちます。シャボン玉も触れるとつながります。</p></div><div><h3>現場では</h3><p>映画やゲームの水・溶岩・スライムの表現、分子構造を滑らかな表面で描く化学ソフト、CT 写真から臓器の表面を作る医療画像処理は、「勢い（値）を足して基準値の場所を表面にする」という同じ方法を使います。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純に見ました</h3><p>R² ÷ 距離² は遠くまで少しずつ残るので、隣が多いと体全体がふくらんでしまいます。そこでエンジンは隣の勢いを 1.4R から弱めて 2.4R で 0 に切りました。また本物のしずくは表面張力と流れでまとまりますが、ここでは形だけを計算しています。離れていくときは、ただ遠ざかれば橋が切れます。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図も合わせて載せています。</p>
+  <details class="fold"><summary>教材のパイソンコードで見ると（わからなくても大丈夫です） <span class="sub">python/ch06_metaball.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コード1行</th><th>意味</th></tr><tr><td><code>2 * R * R / (d / 2) ** 2</code></td><td>二つのスライムの真ん中の勢い</td></tr><tr><td><code>F = R*R/(…)**2 + R*R/(…)**2</code></td><td>格子上のすべての点で二つの勢いを足す</td></tr><tr><td><code>contour(…, levels=[1])</code></td><td>勢いが 1 の線 = 表面</td></tr></table>
+    <pre class="code"><code># 6章 合わさる — メタボール：スライムごとに R² ÷ 距離² の「ゼリー勢い」、合計が 1 以上なら体の中
+# 実行：python ch06_metaball.py  →  ch06_metaball.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+R = 1.0
+def mid(d):                                   # 二つのスライムの真ん中の勢い
+    return 2 * R * R / (d / 2) ** 2
+for d in (3.0, 2.83, 2.5):
+    f = mid(d)
+    print(f&quot;距離 {d}：真ん中の勢い = 8 ÷ {d}² = {f:.3f} → {&#x27;つながる&#x27; if f &gt;= 1 else &#x27;離れている&#x27;}&quot;)
+print(&quot;つながる距離 = 2√2 × R =&quot;, round(2 * np.sqrt(2) * R, 3))
+
+xs, ys = np.meshgrid(np.linspace(-3, 3, 300), np.linspace(-2, 2, 200))
+fig, axs = plt.subplots(1, 3, figsize=(9.6, 3.2), dpi=110)
+for a, d in zip(axs, (3.4, 2.83, 2.2)):
+    F = R * R / ((xs + d / 2) ** 2 + ys ** 2 + 1e-9) + R * R / ((xs - d / 2) ** 2 + ys ** 2 + 1e-9)
+    a.contourf(xs, ys, F &gt;= 1, levels=[0.5, 1.5], colors=[&quot;#7be0c4&quot;])
+    a.contour(xs, ys, F, levels=[1], colors=[&quot;#1f6f6a&quot;])
+    a.set_title(f&quot;distance {d}&quot;); a.set_aspect(&quot;equal&quot;); a.set_xticks([]); a.set_yticks([])
+plt.suptitle(&quot;Field &gt;= 1 is inside the slime&quot;); plt.tight_layout(); plt.savefig(&quot;ch06_metaball.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">距離 3.0：真ん中の勢い = 8 ÷ 3.0² = 0.889 → 離れている
+距離 2.83：真ん中の勢い = 8 ÷ 2.83² = 0.999 → 離れている
+距離 2.5：真ん中の勢い = 8 ÷ 2.5² = 1.280 → つながる
+つながる距離 = 2√2 × R = 2.828</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch06_metaball.ipynb">Colab ですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch06_metaball.webp" width="990" height="418" alt="近づくと一つに — メタボールのパイソン実行結果グラフ" loading="lazy"><figcaption class="kicker">python/ch06_metaball.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作らせるプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>パイソンで二つのスライムがメタボールで合わさる様子を描くコードを書いてください。
+- スライムの半径 R = 1。勢い f = Σ R²/(距離²)。f ≥ 1 なら体の中。
+- 二つのスライムが距離 d 離れているときの真ん中の勢い 2R²/(d/2)² を d = 3.0、2.83、2.5 について出力し、つながるかどうかを言う。
+- つながる境界の距離 2√2 R も出力する。
+- d = 3.4、2.83、2.2 の三つの場合について、平面の格子で f を計算し、f ≥ 1 の領域を塗り、f = 1 の線を描く。
+- 距離が 0 の点で 0 で割らないように、ごく小さい数を足す。</pre></div>
+  <div class="aicheck"><h3>AI判定コーナー — AIが出したコードでまずこれを確認してください</h3><ol><li>距離を二乗せず（R/距離）で使っていないか — そうすると、つながる距離が 4R になり、遠くからでもくっついてしまいます（正しい値は 2.83R）。</li><li>勢いを足さず、大きい方だけを選んでいないか（max）— そうすると橋ができず、二つの円が重なるだけになります。</li><li>スライムの中心で 0 で割るエラー（inf、nan）が出ないか — 小さい数（1e-9）を足したかを確認してください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上の一覧は、このようなコードを作るときによくある間違いの種類です。実際に確かめるには、AI が作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照らし合わせてください： <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 8 ÷ 3² = 0.889로 1보다 작아 아직 떨어져 있습니다." data-wrong="한가운데까지 거리는 1.5예요. 한 슬라임의 기운 1 ÷ 1.5²를 두 번 더해 보세요."><b>質問 1. 半径 1 の二つのスライムが距離 3 離れています。真ん中の勢いは？ つながっているでしょうか？</b><div class="opts"><button class="opt" data-ok="1">0.889、離れている</button><button class="opt" data-ok="0">1.28、つながっている</button><button class="opt" data-ok="0">0.444、離れている</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 8 ÷ d² = 1에서 d = √8 = 2.83. 공 두 개가 닿는 거리(2)보다 멀리서 이어집니다." data-wrong="한가운데 기운 8 ÷ d²이 1이 되는 d를 구해 보세요."><b>質問 2. 半径 1 の二つのスライムがつながり始める距離は？</b><div class="opts"><button class="opt" data-ok="0">2</button><button class="opt" data-ok="1">2.83</button><button class="opt" data-ok="0">4</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 사이의 기운이 더해지지 않으니 가운데가 1을 넘지 못해 다리가 생기지 않습니다." data-wrong="한가운데에서 0.889와 0.444 중 큰 값만 쓰면 1을 넘을까요?"><b>質問 3. 勢いを足さず、二つのスライムのうち大きい方の値だけを使う（max）と、どうなるでしょうか？</b><div class="opts"><button class="opt" data-ok="1">ゼリーの橋ができず、二つの球が重なるだけになる</button><button class="opt" data-ok="0">もっと遠くからつながる</button><button class="opt" data-ok="0">スライムが消える</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">印刷用の活動シート（質問 3 つ・実験記録表・AI 結果確認表・教師用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>勢いを足しただけなのに、ゼリーの橋ができました。ただ、画面に点を打つには「f = 1 になる場所」が正確にどこかを探さないといけませんね。最後の章では、その位置を半分ずつ狭めて探します。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← 前の章</small>5章 進行波</a><a class="next" href="ch07.html"><small>次の章 →</small>7章 二分法</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>メタボール</dt><dd>物体ごとに勢いを広げ、足した値が基準以上の場所を体として見える形にする</dd><dt>陰関数曲面</dt><dd>f(点) = 1 のように式を満たす点で決めた表面</dd><dt>逆二乗</dt><dd>距離の二乗に反比例し、近いほど急に大きくなる関係</dd></dl>
+  <p class="kicker">すべての章の概念と関係は、<a href="index.html#export">はじめのページのパック</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:metric/r2", "type": "Metric", "label": {"ko": "R² (결정계수)", "en": "Coefficient of determination"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설명된 변동의 비율."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/base-value", "type": "Concept", "label": {"ko": "기준값", "en": "base value (expected prediction)"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "crime"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "아무 정보가 없을 때의 예측 = 배경 배치의 평균 예측."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch06", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:metric/r2", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/base-value", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 가까워지면 하나로 — 메타볼 · 슬라임 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"슬라임 수학 연구실 · creature_math_02_slime","schema:about":[{"@id":"lab:metric/r2"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/base-value"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/r2","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"R² (결정계수)","@language":"ko"},{"@value":"Coefficient of determination","@language":"en"}],"skos:definition":[{"@value":"설명된 변동의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/base-value","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준값","@language":"ko"},{"@value":"base value (expected prediction)","@language":"en"}],"skos:definition":[{"@value":"아무 정보가 없을 때의 예측 = 배경 배치의 평균 예측.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第6章 近づくと一つに — メタボール · スライム数学研究室", "number": "06", "series": "スライム数学研究室 · creature_math_02_slime", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/r2", "lab:concept/prompt", "lab:concept/base-value", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_02_slime/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 가까워지면 하나로 — 메타볼 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "title_ko": "6장 가까워지면 하나로 — 메타볼 · 슬라임 수학 연구실", "series_ko": "슬라임 수학 연구실 · creature_math_02_slime", "suggestedCitation_ko": "안상선 (2026). 6장 가까워지면 하나로 — 메타볼 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "language": ["ja"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文・アン・サンソン (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>) · 株式会社M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

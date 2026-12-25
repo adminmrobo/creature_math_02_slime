@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_02_slime_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 6 Merging when close — Metaballs · Slime Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="Make two slimes, once they get close, connect with a jelly bridge between them and merge into one.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chapter 6 Becomes one when close — metaballs">
+<meta property="og:description" content="Make two slimes, once they get close, connect with a jelly bridge between them and merge into one.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "가까워지면 하나로 — 메타볼", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["메타볼", "음함수 곡면", "역제곱"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Ch 6 Merging when close — Metaballs · Slime Math Lab">
+<meta name="dc.title" content="Ch 6 Merging when close — Metaballs · Slime Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Slime Math Lab · creature_math_02_slime">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Point position</a><a href="ch02.html">2 Firmness</a><a href="ch03.html">3 Volume</a><a href="ch04.html">4 Bouncing</a><a href="ch05.html">5 Traveling wave</a><a href="ch06.html" class=on>6 Merging</a><a href="ch07.html">7 Bisection</a><a href="practice/">Final practice room</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Slime Math Lab · Ch 6</div>
+<h1>Merging when close — Metaballs</h1>
+<figure class="hero"><img src="img/scene_04_bounce_merge.webp" alt="Two slimes on the floor connect with a narrow jelly bridge in the middle and merge into one, while Moa crouches down to look closely." width="1200" height="675"><figcaption>Two slimes on the floor connect with a narrow jelly bridge in the middle and merge into one, while Moa crouches down to look closely.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time visitors — this chapter in 3 lines</h3>
+  <ol><li><b>What:</b> When two slimes get close, make a jelly bridge connect them so they merge into one.</li><li><b>Why it matters:</b> If you just overlap two balls, the boundary looks cut with a knife, stiff, and nothing like jelly.</li><li><b>On the shop floor:</b> Computer graphics for merging water droplets, surface building in medical imaging, and liquid effects in games all use this same method.</li></ol>
+  <p class="note">You don't need to know code or formulas. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Full map"><span class="">1 Point position</span><i>→</i><span class="">2 Firmness</span><i>→</i><span class="">3 Volume</span><i>→</i><span class="">4 Bouncing</span><i>→</i><span class="">5 Traveling wave</span><i>→</i><span class="on">6 Merging</span><i>→</i><span class="">7 Bisection</span></div>
+</div>
+<nav class="jump" aria-label="Quick links in this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Sia, what happens when two water droplets get close?</div></div><div class="say "><img src="img/cast/sia.webp" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Just before they touch, they start bulging toward each other, then with a plop they become one.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>That &#x27;bulge then become one&#x27; can be made with just addition. It's a method called metaballs.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Problem</b> — The slimes in Ch 1–5 were each a single ball. When two meet, they just look overlapped.</p>
+      <p><b>Limit of the previous method</b> — &#x27;Erase the overlapping part and draw only the outline&#x27; makes the boundary bend sharply at contact, with no bulge before touching.</p>
+      <p><b>Solution</b> — Imagine each slime spreads a &#x27;jelly aura&#x27; R² ÷ distance² around it. Add up all the auras, and treat places where the total is 1 or more as inside the body. When close, the auras between them add up, forming a bridge.</p>
+      <div class="easy"><b>Simply put</b> The space between two heaters is warm from both sides' heat added together. If you see the &#x27;warm enough spots&#x27; as body, the space between nearby heaters becomes body too.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant, who is not comfortable with math formulas, asks on her behalf</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="Sia"><div><b>Sia</b> Why square the distance and then divide? Can't you just divide by the distance?</div></div>
+      <p class="school">From school math: an inverse-square graph y = 1/x², the distance between two points</p>
+      <div class="formula">Field f(point) = Σ R² ÷ (distance to that slime)²<br>f ≥ 1 means inside the body; f = 1 is the surface</div>
+      <table class="parts"><tr><th>Parts</th><th>How to read it and what it means</th></tr><tr><td><b>Σ (sigma)</b></td><td>add up the fields of all the slimes</td></tr><tr><td><b>R² ÷ distance²</b></td><td>one slime's field. On its own surface (distance = R) it is exactly 1</td></tr><tr><td><b>f = 1</b></td><td>the threshold value that defines the surface</td></tr><tr><td><b>8R² ÷ d²</b></td><td>the midpoint field when two equal ones sit a distance d apart</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>the distance to the midpoint is d ÷ 2 → field = 2 × R² ÷ (d/2)² = <b>8R² ÷ d²</b></li><li>R = 1, d = 3: 8 ÷ 9 = <b>0.889</b> → below 1, so they stay apart</li><li>R = 1, d = 2.5: 8 ÷ 6.25 = <b>1.280</b> → they join</li><li>joining distance: 8 ÷ d² = 1 → d = √8 = 2√2 = <b>2.83</b> (2.83 times R)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="Sia"><div><b>Sia</b> Since it's squared, it jumps up when close and fades fast when far. So they snap together right at the 'just touching' point!</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculation above gives the same values again in the experiment panel and the Python code below.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ See it in a diagram</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="three stages by distance between two slimes: apart, bridge forms, merged into one"><rect width="860" height="300" fill="#fff"/>
+<circle cx="90" cy="150" r="50" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/><circle cx="230" cy="150" r="50" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="95" y="250" font-size="14" fill="#1b2430">d = 3: midpoint 0.889</text>
+<path d="M330 150 C330 100 360 100 400 100 C430 100 440 125 460 125 C480 125 490 100 520 100 C560 100 590 100 590 150 C590 200 560 200 520 200 C490 200 480 175 460 175 C440 175 430 200 400 200 C360 200 330 200 330 150Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="375" y="250" font-size="14" fill="#1b2430">d = 2.5: midpoint 1.28</text>
+<path d="M640 150 C640 105 680 100 740 108 C800 100 840 105 840 150 C840 195 800 200 740 192 C680 200 640 195 640 150Z" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<text x="670" y="250" font-size="14" fill="#1b2430">closer still: one blob</text>
+<text x="230" y="40" font-size="15" fill="#e0952f">midpoint field = 8R² ÷ d², 1 or more means joined (d ≤ 2.83R)</text></svg><figcaption>The surface is the line where the sum of the two slimes' fields equals 1. When the midpoint field exceeds 1, a bridge forms.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Slowly move the distance near 2.83 and watch.</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly</span>It's fun how the bridge breaks and reconnects. 2.9, 2.8, 2.9, 2.8!</div></div><div class="say "><img src="img/cast/moa.webp" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Before they touch, the sides bulge toward each other. It really looks like water droplets.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Lower the threshold from 1 to 0.5 and every body grows and they join from even farther away!</div></div></div>
+  <div id="anim" data-hint="두 슬라임 사이 거리와 기준값을 바꿔 보세요. 가운데 기운 숫자가 1을 넘는 순간 다리가 생깁니다." data-alt="가까워지면 하나로 — 메타볼 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=2">Change this value in the 3D playground →</a>
+  <details class="fold"><summary>Watch again in the 15-second short <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 6 15-second short: a question, the experiment screen, three numeric captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>When two raindrops on a window get close, they pull together and run down as one. Soap bubbles join when they touch.</p></div><div><h3>On the shop floor</h3><p>Water, lava, and slime effects in films and games, chemistry software drawing molecules as smooth surfaces, and medical imaging that builds organ surfaces from CT scans all use the same method: add up the field values and take the region at the threshold as the surface.</p></div></div>
+  <div class="limit"><h3>Limits of this method — kept simple here</h3><p>R² ÷ distance² lingers far out, so with many neighbors the whole body would swell. The engine therefore ramps the neighbor's field down from 1.4R and cuts it to 0 at 2.4R. Real droplets merge through surface tension and flow, but here only the shape is computed. When pulling apart, the bridge simply breaks as they separate.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Check the same values in Python</h2>
+  <p>The code below follows this chapter's calculation exactly. The output and the picture from an actual run are included.</p>
+  <details class="fold"><summary>In the lesson's Python code (you don't need to know it) <span class="sub">python/ch06_metaball.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Line of code</th><th>Meaning</th></tr><tr><td><code>2 * R * R / (d / 2) ** 2</code></td><td>field at the midpoint between two slimes</td></tr><tr><td><code>F = R*R/(…)**2 + R*R/(…)**2</code></td><td>add the two fields at every point on the grid</td></tr><tr><td><code>contour(…, levels=[1])</code></td><td>the line where field = 1 → the surface</td></tr></table>
+    <pre class="code"><code># Chapter 6 Joining — metaball: each slime gives 'jelly field' R² ÷ distance²; sum ≥ 1 means inside the body
+# Run: python ch06_metaball.py  →  ch06_metaball.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+R = 1.0
+def mid(d):                                   # field at the midpoint between two slimes
+    return 2 * R * R / (d / 2) ** 2
+for d in (3.0, 2.83, 2.5):
+    f = mid(d)
+    print(f&quot;distance {d}: midpoint field = 8 ÷ {d}² = {f:.3f} → {&#x27;joined&#x27; if f &gt;= 1 else &#x27;apart&#x27;}&quot;)
+print(&quot;joining distance = 2√2 × R =&quot;, round(2 * np.sqrt(2) * R, 3))
+
+xs, ys = np.meshgrid(np.linspace(-3, 3, 300), np.linspace(-2, 2, 200))
+fig, axs = plt.subplots(1, 3, figsize=(9.6, 3.2), dpi=110)
+for a, d in zip(axs, (3.4, 2.83, 2.2)):
+    F = R * R / ((xs + d / 2) ** 2 + ys ** 2 + 1e-9) + R * R / ((xs - d / 2) ** 2 + ys ** 2 + 1e-9)
+    a.contourf(xs, ys, F &gt;= 1, levels=[0.5, 1.5], colors=[&quot;#7be0c4&quot;])
+    a.contour(xs, ys, F, levels=[1], colors=[&quot;#1f6f6a&quot;])
+    a.set_title(f&quot;distance {d}&quot;); a.set_aspect(&quot;equal&quot;); a.set_xticks([]); a.set_yticks([])
+plt.suptitle(&quot;Field &gt;= 1 is inside the slime&quot;); plt.tight_layout(); plt.savefig(&quot;ch06_metaball.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">distance 3.0: midpoint field = 8 ÷ 3.0² = 0.889 → apart
+distance 2.83: midpoint field = 8 ÷ 2.83² = 0.999 → apart
+distance 2.5: midpoint field = 8 ÷ 2.5² = 1.280 → joined
+joining distance = 2√2 × R = 2.828</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch06_metaball.ipynb">Run it right away in Colab (no install) →</a></p>
+  <figure class="result"><img src="img/py/ch06_metaball.webp" width="990" height="418" alt="Joins when close — graph output from the metaball Python run" loading="lazy"><figcaption class="kicker">output of python/ch06_metaball.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ If you want AI to write this code</h2>
+  <div class="prompt"><h3>Prompt to generate the code</h3><button class="btn copy">Copy prompt</button><pre>Write Python code that draws two slimes merging as metaballs.
+- Slime radius R = 1. Field f = Σ R²/(distance²). f ≥ 1 means inside the body.
+- For two slimes at distance d, print the midpoint field 2R²/(d/2)² for d = 3.0, 2.83, 2.5, and say whether they join.
+- Also print the joining boundary distance 2√2 R.
+- For d = 3.4, 2.83, 2.2, compute f on a 2D grid, shade the region f ≥ 1, and draw the f = 1 line.
+- Add a tiny value so you never divide by zero at a slime center.</pre></div>
+  <div class="aicheck"><h3>AI judgment corner — check these first in code AI produces</h3><ol><li>Check whether it uses distance without squaring (R/distance). Then the joining distance becomes 4R and they stick from far away (the correct value is 2.83R).</li><li>Check whether it picks the larger field only (max) instead of summing. Then no bridge forms and the two circles just overlap.</li><li>Check whether it hits division-by-zero errors (inf, nan) at slime centers. Look for whether a small number (1e-9) was added.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows common mistakes when writing this kind of code. To verify, save the AI's code as <code>ai.py</code> and compare it with the reference using <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check-up questions</h2>
+  <div class="quiz" data-right="맞아요. 8 ÷ 3² = 0.889로 1보다 작아 아직 떨어져 있습니다." data-wrong="한가운데까지 거리는 1.5예요. 한 슬라임의 기운 1 ÷ 1.5²를 두 번 더해 보세요."><b>Question 1. Two slimes of radius 1 sit 3 apart. What is the midpoint field? Are they joined?</b><div class="opts"><button class="opt" data-ok="1">0.889, apart</button><button class="opt" data-ok="0">1.28, joined</button><button class="opt" data-ok="0">0.444, apart</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 8 ÷ d² = 1에서 d = √8 = 2.83. 공 두 개가 닿는 거리(2)보다 멀리서 이어집니다." data-wrong="한가운데 기운 8 ÷ d²이 1이 되는 d를 구해 보세요."><b>Question 2. At what distance do two radius-1 slimes start to join?</b><div class="opts"><button class="opt" data-ok="0">2</button><button class="opt" data-ok="1">2.83</button><button class="opt" data-ok="0">4</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 사이의 기운이 더해지지 않으니 가운데가 1을 넘지 못해 다리가 생기지 않습니다." data-wrong="한가운데에서 0.889와 0.444 중 큰 값만 쓰면 1을 넘을까요?"><b>Question 3. If you use only the larger of the two slimes' fields instead of adding them (max), what happens?</b><div class="opts"><button class="opt" data-ok="1">No jelly bridge forms and the two balls just overlap</button><button class="opt" data-ok="0">They join from farther away</button><button class="opt" data-ok="0">The slime disappears</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">Printable worksheet (3 questions · experiment log · AI check table · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>We only added the fields, and a jelly bridge formed. But to plot a point we need to find exactly where f = 1. In the last chapter we find that position by halving the bracket step by step.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← Previous</small>Ch 5 Traveling Waves</a><a class="next" href="ch07.html"><small>Next →</small>Ch 7 Bisection</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Metaball</dt><dd>place a field around each object and draw the body where the sum is above the threshold</dd><dt>implicit surface</dt><dd>a surface defined by the points that satisfy an equation such as f(point) = 1</dd><dt>inverse square</dt><dd>a relation where the value falls with the square of distance, rising sharply when close</dd></dl>
+  <p class="kicker">Concepts and relationships from every chapter can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:metric/r2", "type": "Metric", "label": {"ko": "R² (결정계수)", "en": "Coefficient of determination"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설명된 변동의 비율."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/base-value", "type": "Concept", "label": {"ko": "기준값", "en": "base value (expected prediction)"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "crime"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "아무 정보가 없을 때의 예측 = 배경 배치의 평균 예측."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch06", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:metric/r2", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/base-value", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 가까워지면 하나로 — 메타볼 · 슬라임 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"슬라임 수학 연구실 · creature_math_02_slime","schema:about":[{"@id":"lab:metric/r2"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/base-value"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/r2","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"R² (결정계수)","@language":"ko"},{"@value":"Coefficient of determination","@language":"en"}],"skos:definition":[{"@value":"설명된 변동의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/base-value","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준값","@language":"ko"},{"@value":"base value (expected prediction)","@language":"en"}],"skos:definition":[{"@value":"아무 정보가 없을 때의 예측 = 배경 배치의 평균 예측.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Ch 6 Merging when close — Metaballs · Slime Math Lab", "number": "06", "series": "Slime Math Lab · creature_math_02_slime", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/r2", "lab:concept/prompt", "lab:concept/base-value", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_02_slime/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 가까워지면 하나로 — 메타볼 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "title_ko": "6장 가까워지면 하나로 — 메타볼 · 슬라임 수학 연구실", "series_ko": "슬라임 수학 연구실 · creature_math_02_slime", "suggestedCitation_ko": "안상선 (2026). 6장 가까워지면 하나로 — 메타볼 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "language": ["en"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Inc. · Illustrations: GPT image · Engine <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

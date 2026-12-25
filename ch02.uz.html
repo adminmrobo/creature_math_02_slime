@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_02_slime_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-bob. Bosdik, qo‘yib yubordik — tebranadi · Shilliq matematika laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Bosilgan shilliq asl bo‘yiga qaytadi va bir necha marta tebranib to‘xtaydi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2-bob Bosib qo'yib yuborsa tebranadi — so'nuvchi prujina">
+<meta property="og:description" content="Bosilgan shilliq asl bo‘yiga qaytadi va bir necha marta tebranib to‘xtaydi.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "눌렀다 놓으면 출렁 — 감쇠 용수철", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["후크의 법칙", "감쇠", "반암시적 오일러"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="2-bob. Bosdik, qo‘yib yubordik — tebranadi · Shilliq matematika laboratoriyasi">
+<meta name="dc.title" content="2-bob. Bosdik, qo‘yib yubordik — tebranadi · Shilliq matematika laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Shilimshiq matematika laboratoriyasi · creature_math_02_slime">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html">1 Nuqta joyi</a><a href="ch02.html" class=on>2 Elastiklik</a><a href="ch03.html">3 Hajm</a><a href="ch04.html">4 Sakrash</a><a href="ch05.html">5 To‘lqin</a><a href="ch06.html">6 Qo‘shilish</a><a href="ch07.html">7 Ikkiga bo‘lish</a><a href="practice/">Yakuniy mashq daftari</a><a href="playground.html">Maydon</a></nav>
+<div class="kicker">Shilliq matematika laboratoriyasi · 2-bob</div>
+<h1>Bosdik, qo‘yib yubordik — tebranadi</h1>
+<figure class="hero"><img src="img/scene_02_haru_poke.webp" alt="Haru barmog‘i bilan Shilliq botning yon tomoniga tegdi: bosilgan joy botiq bo‘lib, butun tana prujinadek tebrandi." width="1200" height="675"><figcaption>Haru barmog‘i bilan Shilliq botning yon tomoniga tegdi: bosilgan joy botiq bo‘lib, butun tana prujinadek tebrandi.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlarga — bu bobni 3 qatorda</h3>
+  <ol><li><b>Nima qilamiz:</b> bosilgan shilliq asl balandligiga qaytadi va bir necha marta tebranib to‘xtaydi.</li><li><b>Nega muhim:</b> qaytaruvchi kuch bo‘lmasa, u egilgan holda qoladi; so‘ndiruvchi kuch bo‘lmasa, abadiy tebranadi.</li><li><b>Amaliyotda:</b> avtomobil amortizatori, bino seysmik qurilmasi, o‘yindagi yumshoq jism — hammasi shu formulani ishlatadi.</li></ol>
+  <p class="note">Kod yoki formulani bilish shart emas. Python kodi pastdagi yig‘iladigan qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="">1 Nuqta joyi</span><i>→</i><span class="on">2 Elastiklik</span><i>→</i><span class="">3 Hajm</span><i>→</i><span class="">4 Sakrash</span><i>→</i><span class="">5 To‘lqin</span><i>→</i><span class="">6 Qo‘shilish</span><i>→</i><span class="">7 Ikkiga bo‘lish</span></div>
+</div>
+<nav class="jump" aria-label="Bu bob ichida tezkor o‘tish"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma’no</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Haru, shilliqni bosib, so‘ng qo‘yib yuborsak nima bo‘ladi?</div></div><div class="say "><img src="img/cast/haru.webp" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Tez-tez “tup” etib ko‘tariladi, keyin bir necha marta tebranib to‘xtaydi.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>O‘sha “tup” va “to‘xtash”ni ikki son bilan ifodalaymiz. Biri itaruvchi kuch, biri so‘ndiruvchi kuch.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega aynan shu usul</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega aynan shu usul</h3>
+      <p><b>Muammo</b> — balandlik koeffitsienti sy 1 bo‘lsa — odatdagi, 0.7 bo‘lsa — 30% bosilgan. Qo‘yib yuborganda u yana 1 ga qaytishi kerak.</p>
+      <p><b>Oldingi usulning chegarasi</b> — “darhol 1 ga qaytarish” tebranishsiz bo‘lib, plastik kabi qattiq ko‘rinadi.</p>
+      <p><b>Yechim</b> — bosilgan miqdor bilan itaruvchi kuch (−k × bosilgan miqdor) va harakat bilan so‘ndiruvchi kuch (−c × tezlik) qo‘shilib tezlanish sifatida olinadi.</p>
+      <div class="easy"><b>Oddiy qilib aytsak</b> — belanchakni itarsangiz, bir necha marta borib-kelib to‘xtaydi. Qaytaruvchi kuch va havo qarshiligi birga ishlaydi.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalarni yoqtirmaydigan yordamchi o‘zi so‘raydi</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="Haru"><div><b>Haru</b> Tezlanishda ikki marta minus bor-ku. Nega ayiramiz?</div></div>
+      <p class="school">Maktab matematikasi bo‘yicha: Guk qonuni F = −kx va Nyutonning F = ma</p>
+      <div class="formula">Tezlanish a = −k × (balandlik − 1) − c × tezlik<br>tezlik ← tezlik + a × 1/30,  balandlik ← balandlik + tezlik × 1/30</div>
+      <table class="parts"><tr><th>Bo‘lak</th><th>O‘qilishi va ma’nosi</th></tr><tr><td><b>balandlik − 1</b></td><td>Bosilgan miqdor. 0.7 bo‘lsa −0.3</td></tr><tr><td><b>−k × (balandlik − 1)</b></td><td>Itaruvchi kuch. Bosilgan tomonga qarshi. k = 120 — “elastiklik”</td></tr><tr><td><b>−c × tezlik</b></td><td>So‘ndiruvchi kuch. Harakatga qarshi. c = 4 — “to‘xtash tezligi”</td></tr><tr><td><b>1/30</b></td><td>Bir kadr vaqti (soniya)</td></tr></table>
+      <h3 style="margin-top:12px">Sonlar bilan bir marta sinab ko‘ring</h3>
+      <ul class="calc"><li>Balandlik 0.7 da qo‘yib yuborildi: a = −120 × (0.7 − 1) − 4 × 0 = −120 × (−0.3) = <b>36</b></li><li>Bir kadrdan keyin tezlik = 36 ÷ 30 = 1.2, balandlik = 0.7 + 1.2 ÷ 30 = <b>0.74</b></li><li>Bir marta tebranish vaqti = 2π ÷ √120 = <b>0.574 soniya</b></li><li>1 soniyadan keyin qolgan tebranish amplitudasi = e^(−4 ÷ 2) = <b>0.135</b> (boshlang‘ichning 13.5%)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="Haru"><div><b>Haru</b> Minus “teskari tomonga” degani ekan-da. Bosilsa yuqoriga, ko‘tarilayotgan bo‘lsa pastga!</div></div>
+    </div>
+  </div>
+  <p class="relax">Bu yerda to‘xtab turishingiz mumkin. Yuqoridagi hisob pastdagi tajriba panelida va Python kodida xuddi shu qiymat bilan chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko‘rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Bosilgan shilliq va itaruvchi o‘qlar; o‘ngda kamayib boruvchi tebranish grafigi"><rect width="860" height="300" fill="#fff"/>
+<line x1="40" y1="240" x2="380" y2="240" stroke="#c9d3dd"/>
+<path d="M80 240 C80 180 130 160 210 160 C290 160 340 180 340 240" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<path d="M80 240 C80 120 130 90 210 90 C290 90 340 120 340 240" fill="none" stroke="#9aa8b6" stroke-dasharray="5 5"/>
+<line x1="210" y1="150" x2="210" y2="100" stroke="#e2577f" stroke-width="3" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e2577f"/></marker></defs>
+<text x="222" y="128" font-size="14" fill="#e2577f">Itaruvchi kuch −k × (balandlik − 1)</text>
+<text x="60" y="275" font-size="14" fill="#5b6878">Nuqtali chiziq = odatdagi balandlik (1), yashil = bosilgan balandlik (0.7)</text>
+<line x1="470" y1="150" x2="830" y2="150" stroke="#c9d3dd"/>
+<path d="M470 210 C490 210 500 95 520 95 C540 95 550 185 570 185 C590 185 600 125 620 125 C640 125 650 165 670 165 C690 165 700 140 720 140 C740 140 750 155 770 155 C790 155 800 148 830 150" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<text x="470" y="60" font-size="14" fill="#1b2430">Balandlik koeffitsienti: 0.7 dan qo‘yib yuborilsa</text>
+<text x="470" y="275" font-size="14" fill="#5b6878">Bir marta tebranish 0.574 soniya, har 1 soniyada amplituda 0.135 marta kamayadi</text></svg><figcaption>Itaruvchi kuch tanani asl holatiga qaytaradi, so‘ndiruvchi kuch tebranishni asta-sekin kamaytiradi.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O‘zingiz harakatlantirib ko‘ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>So‘ndiruvchi kuch c ni 0 qilsak nima bo‘ladi?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Meva pashshasi</span>To‘xtash zerikarli! c ni 0 qilib, bir bosib ko‘ramiz!</div></div><div class="say "><img src="img/cast/moa.webp" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Voy… tebranaveradi. 10 soniya o‘tsa ham to‘xtamayapti.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>c = 0 bo‘lsa, 1 soniyadan keyin qolgan amplituda e^0 = 1. Hech narsa kamaymaydi!</div></div></div>
+  <div id="anim" data-hint="&#x27;꾹 누르기&#x27;를 누른 뒤 k와 c를 바꿔 보세요. 그래프에 키 배율이 그려집니다." data-alt="눌렀다 놓으면 출렁 — 감쇠 용수철 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?damp=0">3D maydonda shu qiymatni o‘zgartirib ko‘ring →</a>
+  <details class="fold"><summary>15 soniyali shortsni qayta ko‘rish <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="2-bob 15 soniyali shorts: savol, tajriba ekrani, raqamli subtitrlar uchta"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu raqamlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Avtomobil tezlik to‘sig‘ini bosib o‘tganda, kuzovi bir-ikki marta tebranib to‘xtaydi. Buni prujina itaradi, amortizator esa so‘ndiradi.</p></div><div><h3>Amaliyotda</h3><p>Avtomobil to‘xtatgichi k (prujina) va c (amortizator) ni tanlab, yurish qulayligini belgilaydi. Baland binalarning tebranishni so‘ndiruvchi qurilmasi, o‘yin dvigatellaridagi yumshoq jismlar (soft body) ham shu formulani ishlatadi.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>Bu yerda faqat bitta balandlik koeffitsienti prujina sifatida harakatlandi. Haqiqiy jelda har bir nuqta qo‘shnilari bilan prujina orqali bog‘langan, shuning uchun faqat bosilgan joy botadigan shakl ham paydo bo‘ladi. Shuningdek, “avval tezlik, keyin joy” tartibi (yarim-implitsit Eyler) ishlatildi — shunda uzoq vaqt hisoblaganda ham portlamaydi. Tartibni almashtirsak, c = 0 da tebranish asta-sekin kuchayib boradi.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatni tekshirish</h2>
+  <p>Quyidagi kod shu bobdagi hisobni aynan ko‘chirgan. Haqiqatan ishga tushirilgan chiqish va rasm ham qo‘shilgan.</p>
+  <details class="fold"><summary>Dars kodida Python bilan ko‘rish (bilmasangiz ham bo‘ladi) <span class="sub">python/ch02_spring.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma’nosi</th></tr><tr><td><code>a = -k * (sy - 1) - c * sv</code></td><td>Itaruvchi va so‘ndiruvchi kuchlar qo‘shilgan tezlanish</td></tr><tr><td><code>sv += a * DT</code></td><td>Avval tezlik o‘zgaradi</td></tr><tr><td><code>sy += sv * DT</code></td><td>Keyin yangi tezlik bilan balandlik o‘zgaradi (tartib muhim)</td></tr></table>
+    <pre class="code"><code># 2-bob Tarang — So‘nuvchi prujina: tezlanish = −k × (bo‘y − 1) − c × tezlik
+# Ishga tushirish: python ch02_spring.py  →  ch02_spring.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+K, C, DT = 120, 4, 1 / 30                    # prujina kuchi, tebranish so‘nishi, bir kadr = 1/30 soniya
+
+def simulate(sy=0.7, k=K, c=C, seconds=3):
+    sv, T, S = 0.0, [0.0], [sy]
+    for n in range(int(seconds / DT)):
+        a = -k * (sy - 1) - c * sv
+        sv += a * DT                          # avval tezlik
+        sy += sv * DT                         # keyin bo‘y
+        T.append((n + 1) * DT); S.append(sy)
+    return np.array(T), np.array(S)
+
+a0 = -K * (0.7 - 1) - C * 0
+print(&quot;Bo‘y 0.7 ga bosilgan lahzada tezlanish =&quot;, round(a0, 1))
+print(&quot;Bir kadrdan keyin tezlik =&quot;, round(a0 * DT, 3), &quot; bo‘y =&quot;, round(0.7 + a0 * DT * DT, 3))
+print(&quot;Bir marta tebranish vaqti = 2π ÷ √k =&quot;, round(2 * np.pi / np.sqrt(K), 3), &quot;soniya&quot;)
+print(&quot;1 soniyadan keyin qolgan tebranish kengligi = e^(−c/2 × 1) =&quot;, round(np.exp(-C / 2), 3))
+T, S = simulate()
+print(&quot;1 soniyadan keyin bo‘y =&quot;, round(S[30], 3), &quot; 3 soniyadan keyin bo‘y =&quot;, round(S[-1], 3))
+
+fig, ax = plt.subplots(figsize=(9, 3.8), dpi=110)
+for (k, c, col, lab) in ((K, C, &quot;#2f7fb8&quot;, &quot;k=120, c=4 (default)&quot;), (K, 0, &quot;#e2577f&quot;, &quot;c=0: never settles&quot;), (30, C, &quot;#e0952f&quot;, &quot;k=30: soft and slow&quot;)):
+    t, s = simulate(k=k, c=c); ax.plot(t, s, color=col, label=lab)
+ax.axhline(1, color=&quot;#999&quot;, lw=.8); ax.set_xlabel(&quot;Time (s)&quot;); ax.set_ylabel(&quot;Height scale&quot;); ax.set_title(&quot;Pressed to 0.7, then let go&quot;)
+ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.savefig(&quot;ch02_spring.png&quot;)
+</code></pre>
+    <h3>Ishga tushirganda chiqadigan natija</h3>
+    <div class="out">Bo‘y 0.7 ga bosilgan lahzada tezlanish = 36.0
+Bir kadrdan keyin tezlik = 1.2  bo‘y = 0.74
+Bir marta tebranish vaqti = 2π ÷ √k = 0.574 soniya
+1 soniyadan keyin qolgan tebranish kengligi = e^(−c/2 × 1) = 0.135
+1 soniyadan keyin bo‘y = 0.992  3 soniyadan keyin bo‘y = 1.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch02_spring.ipynb">Colab’da darhol ishga tushirish (o‘rnatmasdan) →</a></p>
+  <figure class="result"><img src="img/py/ch02_spring.webp" width="990" height="418" alt="Bosib qo‘yib yuborsangiz tebranadi — so‘nuvchi prujina Python natijasi grafigi" loading="lazy"><figcaption class="kicker">python/ch02_spring.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI tuzib bersin desangiz</h2>
+  <div class="prompt"><h3>Kod yasash uchun prompt</h3><button class="btn copy">Promptni nusxalash</button><pre>Python’da sliz “bo‘y koeffitsiyenti”ning so‘nuvchi prujinaday harakat qiladigan kodini yozing.
+- Bo‘y koeffitsiyenti sy boshida 0.7, tezlik sv 0. Bir kadr = 1/30 soniya.
+- Har kadrda: a = -k*(sy-1) - c*sv,  sv += a*dt,  sy += sv*dt  (avval tezlikni, keyin bo‘yni o‘zgartiring).
+- Standart qiymatlar k = 120, c = 4. 3 soniya hisoblang.
+- Boshlang‘ich tezlanish, bir kadrdan keyingi tezlik va bo‘y, bir marta tebranish vaqti 2π/√k, 1 soniyadan keyin qolgan kenglik e^(-c/2), 1 va 3 soniyadan keyingi bo‘yni chiqaring.
+- Uchta holatni (k=120, c=4), (k=120, c=0), (k=30, c=4) bitta grafikda chizing.</pre></div>
+  <div class="aicheck"><h3>AI hukm burchagi — AI bergan kodda avval shularni tekshiring</h3><ol><li>Bo‘yni avval, tezlikni keyin o‘zgartiryapsizmi (Eyler tartibi) — c = 0 bo‘lganda tebranish tobora kuchayib borsa, aynan shu xato.</li><li>Ezuvchi kuchda minusni unutdingizmi — tebranish so‘nmay kuchaysa, belgiga qarang.</li><li>dt ga ko‘paytirmay a ni tezlikka to‘g‘ridan-to‘g‘ri qo‘shyapsizmi — bir kadrdan keyin tezlik 36 bo‘lsa, 1/30 ni unutgansiz (to‘g‘ri qiymat 1.2).</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi ro‘yxat shunday kod yozishda ko‘p uchraydigan xato turlari. Haqiqatan tekshirish uchun AI yozgan kodni <code>ai.py</code> sifatida saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlar bilan solishtiring: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. −120 × (−0.3) = 36. 위쪽(키가 커지는 쪽)으로 되밉니다." data-wrong="눌린 양은 0.7 − 1 = −0.3이에요. −120을 곱하면 부호가 어떻게 될까요?"><b>Savol 1. Bo‘y 0.7, tezlik 0 bo‘lganda qo‘yib yuborilgan lahzadagi tezlanish? (k = 120, c = 4)</b><div class="opts"><button class="opt" data-ok="0">−36</button><button class="opt" data-ok="1">36</button><button class="opt" data-ok="0">84</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. e^(−0 ÷ 2) = e^0 = 1. 하나도 줄지 않고 계속 출렁입니다." data-wrong="1초 뒤 남는 폭은 e^(−c ÷ 2)예요. c = 0을 넣어 보세요."><b>Savol 2. Ezuvchi kuch c ni 0 qilsak, 1 soniyadan keyingi tebranish kengligi boshlang‘ich qiymatning necha barobari bo‘ladi?</b><div class="opts"><button class="opt" data-ok="0">0.135 barobar</button><button class="opt" data-ok="1">1 barobar (kamaymaydi)</button><button class="opt" data-ok="0">0 barobar (darhol to‘xtaydi)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2π ÷ √30은 2π ÷ √120의 두 배입니다(√4 = 2). 흐물흐물 느리게 떨립니다." data-wrong="떨리는 시간은 √k에 반비례해요. k가 4분의 1이면 √k는?"><b>Savol 3. Prujina kuchi k ni 120 dan 30 ga tushirsak, bir marta tebranish vaqti qanday bo‘ladi?</b><div class="opts"><button class="opt" data-ok="0">Yarmiga tushadi</button><button class="opt" data-ok="1">Ikki baravar boʻladi</button><button class="opt" data-ok="0">To‘rt barobar ortadi</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">Chop etish uchun ish varag‘i (3 savol · tajriba jadvali · AI natijasini tekshirish jadvali · o‘qituvchi javoblari) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Qaytaruvchi va so‘nuvchi kuchlar bo‘lsa, yumshoqlik paydo bo‘ladi. Lekin bosilganda faqat bo‘y pasaysa, sliz siqilib qolgandek ko‘rinadi. Keyingi bobda pasaygan bo‘yga mos ravishda yon tomonga kengayishni qo‘shamiz.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← Oldingi bob</small>1-bob nuqta joyi</a><a class="next" href="ch03.html"><small>Keyingi bob →</small>3-bob hajm</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Guk qonuni</dt><dd>Cho‘zilgan yoki siqilgan miqdorga teskari itaruvchi kuch F = −kx</dd><dt>So‘nish</dt><dd>Harakat miqdoriga teskari ravishda tebranishni so‘duruvchi kuch</dd><dt>Yarim oshkormas Eyler</dt><dd>Avval tezlik, keyin o‘rin o‘zgartiriladi — uzoq hisoblaganda ham barqaror hisoblash tartibi</dd></dl>
+  <p class="kicker">Barcha boblardagi tushuncha va bog‘liqliklar <a href="index.html#export">bosh sahifadagi to‘plam</a>dan olinadi.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/scale-factor", "type": "Concept", "label": {"ko": "배율(스케일 인자)", "en": "Scale factor"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ)."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch02", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/scale-factor", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"슬라임 수학 연구실 · creature_math_02_slime","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/scale-factor"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:concept/model-as-engine"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/scale-factor","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배율(스케일 인자)","@language":"ko"},{"@value":"Scale factor","@language":"en"}],"skos:definition":[{"@value":"좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "2-bob. Bosdik, qo‘yib yubordik — tebranadi · Shilliq matematika laboratoriyasi", "number": "02", "series": "Shilimshiq matematika laboratoriyasi · creature_math_02_slime", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/scale-factor", "lab:term/judgment", "lab:concept/token", "lab:concept/model-as-engine"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_02_slime/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "title_ko": "2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실", "series_ko": "슬라임 수학 연구실 · creature_math_02_slime", "suggestedCitation_ko": "안상선 (2026). 2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "language": ["uz"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtirish</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT image · Dvigatel <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

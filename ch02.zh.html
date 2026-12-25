@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_02_slime_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第2章 按下去又弹起来——阻尼弹簧 · 史莱姆数学研究室</title>
+<meta name="author" content="安相善（M-Robo 公司 CEO）">
+<meta name="description" content="让被按下的史莱姆回到原来的高度，并弹跳几次后停下。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第2页 按下松开会晃 — 阻尼弹簧">
+<meta property="og:description" content="让被按下的史莱姆回到原来的高度，并弹跳几次后停下。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "눌렀다 놓으면 출렁 — 감쇠 용수철", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["후크의 법칙", "감쇠", "반암시적 오일러"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第2章 按下去又弹起来——阻尼弹簧 · 史莱姆数学研究室">
+<meta name="dc.title" content="第2章 按下去又弹起来——阻尼弹簧 · 史莱姆数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="史莱姆数学研究室 · creature_math_02_slime">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 点的位置</a><a href="ch02.html" class=on>2 弹性</a><a href="ch03.html">3 体积</a><a href="ch04.html">4 弹跳</a><a href="ch05.html">5 行进波</a><a href="ch06.html">6 融合</a><a href="ch07.html">7 二分法</a><a href="practice/">最后一章练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">史莱姆数学研究室 · 第2章</div>
+<h1>按下去又弹起来——阻尼弹簧</h1>
+<figure class="hero"><img src="img/scene_02_haru_poke.webp" alt="河路用手指戳了一下史莱姆机器人的侧面，被按下的地方凹了进去，整个身体像弹簧一样晃动起来。" width="1200" height="675"><figcaption>河路用手指戳了一下史莱姆机器人的侧面，被按下的地方凹了进去，整个身体像弹簧一样晃动起来。</figcaption></figure>
+
+<div class="three">
+  <h3>初次来访的朋友——用三句话看这一章</h3>
+  <ol><li><b>做什么：</b>让被按下的史莱姆回到原来的高度，并弹跳几次后停下。</li><li><b>为什么重要：</b>没有回弹力，它会一直保持变形；没有阻尼，它会永远晃下去。</li><li><b>在现场：</b>汽车减震器、建筑抗震装置、游戏中柔软的物体，都用同样的公式。</li></ol>
+  <p class="note">不需要懂代码和公式。Python 代码在最下方的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 点的位置</span><i>→</i><span class="on">2 弹性</span><i>→</i><span class="">3 体积</span><i>→</i><span class="">4 弹跳</span><i>→</i><span class="">5 行进波</span><i>→</i><span class="">6 融合</span><i>→</i><span class="">7 二分法</span></div>
+</div>
+<nav class="jump" aria-label="本章快捷导航"><a href="#situation">① 情境</a><a href="#why">② 原因</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 问题</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境——今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>河路同学，把史莱姆用力按下再松手，会怎样？</div></div><div class="say "><img src="img/cast/haru.webp" alt="Haru" width="52" height="52"><div class="b"><span class="who">河路</span>嗖地弹起来，然后晃几下就停了。</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>我们把这个“嗖”和“停”变成两个数字。一个是回推，一个是刹车。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这个方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这个方法</h3>
+      <p><b>问题情境</b>——身高倍率 sy 为 1 时是正常状态，为 0.7 时是被按下 30%。松手后需要回到 1。</p>
+      <p><b>之前方法的局限</b>——如果用“直接回到 1”，就没有晃动，看起来像硬塑料。</p>
+      <p><b>解法</b>——把按下的量产生的回推力（−k × 按下量）和运动速度产生的刹车力（−c × 速度）加在一起，作为加速度。</p>
+      <div class="easy"><b>简单说</b>就像推秋千，它会来回几次然后停下。这是因为回拉的力和空气阻力同时存在。</div>
+    </div>
+    <div class="box math">
+      <h3>不擅长数学公式的助手替大家问</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="Haru"><div><b>河路</b>加速度前面有两个负号，为什么要减？</div></div>
+      <p class="school">用学校数学来看：胡克定律 F = −kx，以及牛顿定律 F = ma</p>
+      <div class="formula">加速度 a = −k × (身高 − 1) − c × 速度<br>速度 ← 速度 + a × 1/30，身高 ← 身高 + 速度 × 1/30</div>
+      <table class="parts"><tr><th>片段</th><th>读法与含义</th></tr><tr><td><b>身高 − 1</b></td><td>被按下的量。为 0.7 时是 −0.3</td></tr><tr><td><b>−k × (身高 − 1)</b></td><td>回推力，朝被按下的反方向。k = 120 就是“弹性”</td></tr><tr><td><b>−c × 速度</b></td><td>刹车力，朝运动的反方向。c = 4 就是“停下的快慢”</td></tr><tr><td><b>1/30</b></td><td>一个画面的时间（秒）</td></tr></table>
+      <h3 style="margin-top:12px">用数字算一遍</h3>
+      <ul class="calc"><li>身高 0.7 时松手：a = −120 × (0.7 − 1) − 4 × 0 = −120 × (−0.3) = <b>36</b></li><li>一个画面后的速度 = 36 ÷ 30 = 1.2，身高 = 0.7 + 1.2 ÷ 30 = <b>0.74</b></li><li>一次晃动的时间 = 2π ÷ √120 = <b>0.574 秒</b></li><li>1 秒后剩余的晃动幅度 = e^(−4 ÷ 2) = <b>0.135</b>（只剩最初的 13.5%）</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="Haru"><div><b>河路</b>原来负号的意思是“朝反方向”啊。被按下时往上，正在上升时就往下！</div></div>
+    </div>
+  </div>
+  <p class="relax">在这里停一下也没关系。上面的计算与下方实验面板和 Python 代码中的值完全相同。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图来看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="被按下的史莱姆与回推箭头，右边是逐渐减小的晃动曲线"><rect width="860" height="300" fill="#fff"/>
+<line x1="40" y1="240" x2="380" y2="240" stroke="#c9d3dd"/>
+<path d="M80 240 C80 180 130 160 210 160 C290 160 340 180 340 240" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<path d="M80 240 C80 120 130 90 210 90 C290 90 340 120 340 240" fill="none" stroke="#9aa8b6" stroke-dasharray="5 5"/>
+<line x1="210" y1="150" x2="210" y2="100" stroke="#e2577f" stroke-width="3" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e2577f"/></marker></defs>
+<text x="222" y="128" font-size="14" fill="#e2577f">回推 −k × (身高 − 1)</text>
+<text x="60" y="275" font-size="14" fill="#5b6878">虚线 = 正常身高（1），绿色 = 被按下的身高（0.7）</text>
+<line x1="470" y1="150" x2="830" y2="150" stroke="#c9d3dd"/>
+<path d="M470 210 C490 210 500 95 520 95 C540 95 550 185 570 185 C590 185 600 125 620 125 C640 125 650 165 670 165 C690 165 700 140 720 140 C740 140 750 155 770 155 C790 155 800 148 830 150" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<text x="470" y="60" font-size="14" fill="#1b2430">身高倍率：从 0.7 松手后</text>
+<text x="470" y="275" font-size="14" fill="#5b6878">一次晃动 0.574 秒，每过 1 秒幅度变为 0.135 倍</text></svg><figcaption>回推力把身高拉回原位，刹车力则让晃动一点点减弱。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲自动手看看</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>如果把刹车力 c 设为 0，会怎样？</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇研究员</span>停下来好无聊！把 c 设为 0 然后按住不放试试看！</div></div><div class="say "><img src="img/cast/moa.webp" alt="茉雅" width="52" height="52"><div class="b"><span class="who">茉雅</span>呃……一直在晃。过了 10 秒还没停。</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">算盘宝</span>c = 0 时，1 秒后剩余幅度是 e^0 = 1。一点都没有减少！</div></div></div>
+  <div id="anim" data-hint="&#x27;꾹 누르기&#x27;를 누른 뒤 k와 c를 바꿔 보세요. 그래프에 키 배율이 그려집니다." data-alt="눌렀다 놓으면 출렁 — 감쇠 용수철 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?damp=0">在 3D 游戏场里改这个值 →</a>
+  <details class="fold"><summary>用 15 秒短视频再看一遍 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第2章 15 秒短视频：问题、实验画面、数字字幕三段"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字代表什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>汽车越过减速带时，车身会上下晃动一两次后停下。弹簧负责回推，减震器负责刹车。</p></div><div><h3>在现场</h3><p>汽车悬挂通过选择 k（弹簧）和 c（减震器）来决定乘坐舒适度。高层建筑的减振装置、游戏引擎中的柔软物体（软体）也用同样的公式。</p></div></div>
+  <div class="limit"><h3>这个方法的局限——这里只做了简化说明</h3><p>这里只用了身高倍率一个量来模拟弹簧。真正的果冻是每个点都通过弹簧与邻居相连，所以只有被戳的地方会凹进去。另外，这里采用“先更新速度，再更新位置”的顺序（半隐式欧拉法），即使长时间运行也不会爆炸。如果顺序颠倒，c = 0 时晃动会越来越大。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的值</h2>
+  <p>下面的代码是把本章的计算原样搬过来。实际运行的输出和图也一并附上。</p>
+  <details class="fold"><summary>用课件里的 Python 代码看（不懂也没关系） <span class="sub">python/ch02_spring.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>a = -k * (sy - 1) - c * sv</code></td><td>回推力与刹车力相加得到的加速度</td></tr><tr><td><code>sv += a * DT</code></td><td>先更新速度</td></tr><tr><td><code>sy += sv * DT</code></td><td>再用新速度更新身高（顺序很重要）</td></tr></table>
+    <pre class="code"><code># 第2章 弹性——阻尼弹簧：加速度 = −k × (高度 − 1) − c × 速度
+# 运行：python ch02_spring.py  →  ch02_spring.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+K, C, DT = 120, 4, 1 / 30                    # 弹簧强度，衰减（削去晃动），一帧 = 1/30秒
+
+def simulate(sy=0.7, k=K, c=C, seconds=3):
+    sv, T, S = 0.0, [0.0], [sy]
+    for n in range(int(seconds / DT)):
+        a = -k * (sy - 1) - c * sv
+        sv += a * DT                          # 先更新速度
+        sy += sv * DT                         # 再更新高度
+        T.append((n + 1) * DT); S.append(sy)
+    return np.array(T), np.array(S)
+
+a0 = -K * (0.7 - 1) - C * 0
+print(&quot;被压到高度0.7的瞬间加速度 =&quot;, round(a0, 1))
+print(&quot;一帧后速度 =&quot;, round(a0 * DT, 3), &quot; 高度 =&quot;, round(0.7 + a0 * DT * DT, 3))
+print(&quot;一次振动的时间 = 2π ÷ √k =&quot;, round(2 * np.pi / np.sqrt(K), 3), &quot;秒&quot;)
+print(&quot;1秒后剩余的晃动幅度 = e^(−c/2 × 1) =&quot;, round(np.exp(-C / 2), 3))
+T, S = simulate()
+print(&quot;1秒后高度 =&quot;, round(S[30], 3), &quot; 3秒后高度 =&quot;, round(S[-1], 3))
+
+fig, ax = plt.subplots(figsize=(9, 3.8), dpi=110)
+for (k, c, col, lab) in ((K, C, &quot;#2f7fb8&quot;, &quot;k=120, c=4 (default)&quot;), (K, 0, &quot;#e2577f&quot;, &quot;c=0: never settles&quot;), (30, C, &quot;#e0952f&quot;, &quot;k=30: soft and slow&quot;)):
+    t, s = simulate(k=k, c=c); ax.plot(t, s, color=col, label=lab)
+ax.axhline(1, color=&quot;#999&quot;, lw=.8); ax.set_xlabel(&quot;Time (s)&quot;); ax.set_ylabel(&quot;Height scale&quot;); ax.set_title(&quot;Pressed to 0.7, then let go&quot;)
+ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.savefig(&quot;ch02_spring.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">被压到高度0.7的瞬间加速度 = 36.0
+一帧后速度 = 1.2  高度 = 0.74
+一次振动的时间 = 2π ÷ √k = 0.574 秒
+1秒后剩余的晃动幅度 = e^(−c/2 × 1) = 0.135
+1秒后高度 = 0.992  3秒后高度 = 1.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch02_spring.ipynb">在 Colab 中直接运行（无需安装）→</a></p>
+  <figure class="result"><img src="img/py/ch02_spring.webp" width="990" height="418" alt="按下后弹起晃动——阻尼弹簧 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch02_spring.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 想让 AI 写出这段代码的话</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请写一段 Python 代码，让史莱姆的“高度比例”像阻尼弹簧一样运动。
+- 高度比例 sy 初始为 0.7，速度 sv 为 0。一帧为 1/30 秒。
+- 每一帧：a = -k*(sy-1) - c*sv,  sv += a*dt,  sy += sv*dt（先更新速度，再更新高度）。
+- 默认 k = 120，c = 4。计算 3 秒。
+- 输出初始加速度、一帧后的速度和高度、一次振动的时间 2π/√k、1秒后剩余幅度 e^(-c/2)、1秒后和3秒后的高度。
+- 在同一张图中画出三种情况：(k=120, c=4)、(k=120, c=0)、(k=30, c=4)。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——先确认 AI 给出的代码这几点</h3><ol><li>是否先更新高度、后更新速度（欧拉顺序）——当 c = 0 时晃动越来越大，就是这个错误。</li><li>衰减力前面是否漏了负号——如果晃动不但没减弱反而变大，请检查符号。</li><li>是否没有乘 dt 就把 a 直接加到速度上——若一帧后速度是 36，说明漏了 1/30（正确值为 1.2）。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见的错误类型。要实际检查，请把 AI 生成的代码保存为 <code>ai.py</code>，然后用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对：<code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 确认问题</h2>
+  <div class="quiz" data-right="맞아요. −120 × (−0.3) = 36. 위쪽(키가 커지는 쪽)으로 되밉니다." data-wrong="눌린 양은 0.7 − 1 = −0.3이에요. −120을 곱하면 부호가 어떻게 될까요?"><b>问题 1. 高度 0.7、速度 0 时松手的瞬间，加速度是多少？(k = 120, c = 4)</b><div class="opts"><button class="opt" data-ok="0">−36</button><button class="opt" data-ok="1">36</button><button class="opt" data-ok="0">84</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. e^(−0 ÷ 2) = e^0 = 1. 하나도 줄지 않고 계속 출렁입니다." data-wrong="1초 뒤 남는 폭은 e^(−c ÷ 2)예요. c = 0을 넣어 보세요."><b>问题 2. 若把衰减力 c 设为 0，1秒后的晃动幅度是初始的几倍？</b><div class="opts"><button class="opt" data-ok="0">0.135 倍</button><button class="opt" data-ok="1">1 倍（不会减弱）</button><button class="opt" data-ok="0">0 倍（立即停止）</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2π ÷ √30은 2π ÷ √120의 두 배입니다(√4 = 2). 흐물흐물 느리게 떨립니다." data-wrong="떨리는 시간은 √k에 반비례해요. k가 4분의 1이면 √k는?"><b>问题 3. 把弹簧强度 k 从 120 降到 30，一次振动的时间会怎样？</b><div class="opts"><button class="opt" data-ok="0">变为一半</button><button class="opt" data-ok="1">变成两倍</button><button class="opt" data-ok="0">变为四倍</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">可打印活动单（3 道题 · 实验记录表 · AI 结果核对表 · 教师答案）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>回弹力与衰减两种力合在一起，史莱姆就有了弹性。但被压时如果只有高度下降，史莱姆就像缩小了一样。下一章我们让它随着高度下降而向两侧鼓出。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← 上一章</small>第1章 点的位置</a><a class="next" href="ch03.html"><small>下一章 →</small>第3章 体积</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>胡克定律</dt><dd>伸长或缩短时，按相同量反向推回的力 F = −kx</dd><dt>衰减</dt><dd>随运动反向削弱、使晃动减弱的力</dd><dt>半隐式欧拉法</dt><dd>先更新速度、后更新位置，长时间运行也稳定的计算顺序</dd></dl>
+  <p class="kicker">所有章节的概念与关系可以在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/scale-factor", "type": "Concept", "label": {"ko": "배율(스케일 인자)", "en": "Scale factor"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ)."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch02", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/scale-factor", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"슬라임 수학 연구실 · creature_math_02_slime","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/scale-factor"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:concept/model-as-engine"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/scale-factor","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배율(스케일 인자)","@language":"ko"},{"@value":"Scale factor","@language":"en"}],"skos:definition":[{"@value":"좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第2章 按下去又弹起来——阻尼弹簧 · 史莱姆数学研究室", "number": "02", "series": "史莱姆数学研究室 · creature_math_02_slime", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/scale-factor", "lab:term/judgment", "lab:concept/token", "lab:concept/model-as-engine"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_02_slime/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "title_ko": "2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실", "series_ko": "슬라임 수학 연구실 · creature_math_02_slime", "suggestedCitation_ko": "안상선 (2026). 2장 눌렀다 놓으면 출렁 — 감쇠 용수철 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "language": ["zh"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文·安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司 CEO · 插图：GPT Image · 引擎 <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

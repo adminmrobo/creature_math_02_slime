@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_02_slime_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最後の章 · 実戦練習場 · スライム数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="ゼリークッション工場、スライムトランポリンショー、水滴ロボット合体室 — スライム数学を仮想の事業所で実際に運営してみる練習場">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="実戦練習場 · スライム数学研究室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧">
+  <a href="../index.html">トップ</a><a href="../ch01.html">1 点の位置</a><a href="../ch02.html">2 ぷよぷよ感</a><a href="../ch03.html">3 体積</a><a href="../ch04.html">4 跳ね</a><a href="../ch05.html">5 進行波</a><a href="../ch06.html">6 合体</a><a href="../ch07.html">7 二分法</a><a class="on" href="./">最後の章の練習場</a><a href="../playground.html">遊び場</a>
+</nav>
+<div class="kicker">スライム数学研究室 · 最後の章</div>
+<h1>実戦練習場 — スライム数学で事業所を運営してみる</h1>
+<p class="lead">学んだ計算を、仮想の事業所3つで実際に使ってみます。緑の箱は変えられない<b>環境条件</b>、青の箱は自分で決める<b>決定</b>です。ミッションは実際に値を動かした後にだけ判定します。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#cushion" data-tab="cushion">① ゼリークッション工場</a>
+  <a href="#trampoline" data-tab="trampoline">② スライムトランポリンショー</a>
+  <a href="#merge" data-tab="merge">③ 水滴ロボット合体室</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>3つの場面が一緒に問いかけること</h2>
+  <p>3つの場面はどれも、「一方を良くすると別の一方が悪くなる」というトレードオフの中で範囲を合わせる作業でした。クッション工場では早く止めることと広がりを抑えること、トランポリンショーでは高さとショーの時間、合体ラボでは正解率と計算量がぶつかり合いました。条件を変えても再び合わせられるかを確かめる習慣は、AIが出した数字を判断するときにもそのまま使えます。</p>
+  <p class="relax">この練習帳の数字は教育用の例です。実際の家具・遊具・ロボット設計や、経営・投資の判断に対する推奨ではありません。モデルは各章で述べたとおりシンプルにしてあります(キー倍率だけが動くバネ、常に同じ反発係数、表面張力のないメタボール)。</p>
+</div>
+
+<footer class="foot">文・アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）・(株)M-Robo 代表・記録はこのタブにだけ残り、保存されません。</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['博士', '../img/cast/doctor.webp', 'doctor'], bot: ['アバボット', '../img/cast/jupanbot.webp', 'bot'], fly: ['ショウジョウバエ', '../img/cast/fruitfly.webp', 'fly'],
+  haru: ['ハル', '../img/cast/haru.webp', ''], sia: ['シア', '../img/cast/sia.webp', ''], moa: ['モア', '../img/cast/moa.webp', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} グラフ"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 젤리 쿠션 공장 (2·3장) ──────────────────────────
+function simCushion(k, c, V, secs = 6) {
+  const dt = 1 / 300; let sy = 1, sv = -V, mn = 1, mx = 1, settle = 0; const ys = [];   // 공장 검사기는 1/300초로 잘게 계산 (c가 커도 안 터지게)
+  for (let i = 0; i < secs * 30; i++) {
+    for (let q = 0; q < 10; q++) { const a = -k * (sy - 1) - c * sv; sv += a * dt; sy += sv * dt; mn = Math.min(mn, sy); mx = Math.max(mx, sy); }
+    ys.push(sy);
+    if (Math.abs(sy - 1) > 0.02) settle = (i + 1) / 30;
+  }
+  return { mn, over: mx - 1, settle, ys, bulge: 1 / Math.sqrt(Math.max(0.05, mn)) };
+}
+const CUSHION = {
+  id: 'cushion', title: '① ゼリークッション工場', learn: [['../ch02.html', '2章 弾力'], ['../ch03.html', '3章 体積']],
+  situation: 'スライムゼリーで椅子のクッションを作ります。人がどっかり座るとクッションが沈んでから揺れます。遊び場の値(k 120, c 4)をそのまま使うと1.3秒も揺れ続け、横にも広がりすぎて座った人が酔ってしまうという苦情が来ました。クッションは沈んだ分だけ横へ広がるので(3章)、椅子の枠より広がってはいけません。',
+  env: [{ k: 'V', label: '座る速さ(どっかりの強さ)', min: 2, max: 12, step: 0.1, v: 6 },
+        { k: 'lim', label: '椅子の枠の幅の上限（横倍率）', min: 1.05, max: 1.4, step: 0.01, v: 1.15 }],
+  dec: [{ k: 'k', label: 'バネの強さ k', min: 20, max: 600, step: 5, v: 120, d: 0 },
+        { k: 'c', label: '揺れを削る c', min: 0, max: 80, step: 0.5, v: 4, d: 1 }],
+  compute(v) {
+    const r = simCushion(v.k, v.c, v.V), crit = 2 * Math.sqrt(v.k);
+    const xs = [], ys1 = []; for (let i = 0; i < 90; i++) { xs.push(i / 30); ys1.push(r.ys[i]); }
+    const cx = [], cs = []; for (let i = 0; i <= 40; i++) { const cc = 80 * i / 40; cx.push(cc); cs.push(simCushion(v.k, cc, v.V).settle); }
+    return {
+      res: { mn: r.mn, over: r.over, settle: r.settle, bulge: r.bulge, crit },
+      cards: [
+        { l: '止まるまでの時間（目標 0.5秒以下）', v: f(r.settle, 2) + '蝿', good: r.settle <= 0.5 },
+        { l: `最も沈んだときのキー → 横倍率（上限 ${f(v.lim, 2)}）`, v: f(r.bulge, 3), good: r.bulge <= v.lim },
+        { l: '跳ね返りの大きさ（1を超えた分）', v: f(r.over, 3), good: r.over < 0.05 },
+        { l: '削る c ÷ 境界値 2√k', v: f(v.c / crit, 2), good: v.c / crit > 0.5 && v.c / crit <= 1.1 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys1 }], xmin: 0, xmax: 3, ymin: Math.min(0.3, r.mn - 0.05), ymax: 1.4, bands: [[0, Math.min(3, r.settle), '#e2577f']], xlabel: '時間（秒）', ylabel: 'キー倍率（1 = 普通）' }),
+      g1c: '構造: 座った後3秒間のキー倍率。ピンクの区間はまだ揺れている時間です。',
+      g2: chart({ xs: cx, series: [{ c: '#e0952f', y: cs }], xmin: 0, xmax: 80, ymin: 0, ymax: 3, vlines: [{ x: crit, c: '#2e9d6a', t: '2√k = ' + f(crit, 1) }], marks: [{ x: v.c, y: r.settle, c: '#e2577f', t: '私の選択' }], xlabel: '揺れを削る c', ylabel: '止まる時間（秒）' }),
+      g2c: '成果: c に対する止まる時間。緑の点線（2√k）付近が最も速く、それ以上増やすとかえって遅くなります。',
+      talk: [
+        ['doctor', r.settle <= 0.5 ? `${f(r.settle, 2)}秒で止まりました。c が境界値 2√k = ${f(crit, 1)} の ${f(v.c / crit * 100, 0)}% なので揺れが速く削られました。` : `まだ ${f(r.settle, 2)}秒も揺れています。1秒後に残る幅 e^(−c/2) = ${f(Math.exp(-v.c / 2), 3)} を見れば、c をどこまで上げるべきか分かるはずです。`],
+        ['haru', `報告します。最も沈んだキー ${f(r.mn, 3)}、横倍率 1 ÷ √${f(r.mn, 3)} = ${f(r.bulge, 3)}、上限は ${f(v.lim, 2)} です。`],
+        ['fly', v.c > crit * 1.3 ? '削る力を強く入れれば揺れがまったくないじゃないか。これが最高じゃない？ グラフの右側を見てよ。' : '削りを最大まで上げれば完璧じゃない？ 80まで動かしてみて。'],
+        ['bot', r.bulge > v.lim ? '硬く（k を大きく）作れば沈まないので広がりません！ k を上げてください！' : 'k を下げてふわふわにすれば上級のクッションです！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '0.5秒以内に止まるクッション', s: '止まる時間 0.5秒以下、横倍率は枠の幅の上限以下', check: (v, r, st) => { const ok = r.settle <= 0.5 && r.bulge <= v.lim; if (ok && !st.m1) st.m1 = { ...v, settle: r.settle }; return ok; } },
+    { t: '罠の観察: 強く削りすぎると、かえって遅くなる', s: '1番を合わせた後、c を 2√k の1.5倍を超えて上げ、揺れはないのに止まる時間が長くなるのを見る',
+      check: (v, r, st) => !!st.m1 && v.c > 1.5 * r.crit && r.over < 0.01 && r.settle > st.m1.settle },
+    { t: '条件が変わっても: もっとどっかり座るお客さん', s: '座る速さを最初に合わせた値の1.5倍以上に変えて、1番の条件を合わせ直す',
+      check: (v, r, st) => !!st.m1 && v.V >= st.m1.V * 1.5 - 1e-9 && r.settle <= 0.5 && r.bulge <= v.lim },
+  ],
+};
+
+// ── 장면 ② 슬라임 트램펄린 쇼 (4장) ────────────────────────
+function simBounce(hop, e, g, secs = 8) {
+  const dt = 1 / 30; let y = 0, v = hop, n = 0, pk = 0; const ys = [], peaks = [];
+  for (let i = 0; i < secs * 30; i++) {
+    v -= g * dt; y += v * dt; pk = Math.max(pk, y);
+    if (y < 0) { y = 0; if (v < -0.6) { peaks.push(pk); pk = 0; v = -e * v; } else { if (pk > 0) peaks.push(pk); pk = 0; v = 0; } }
+    ys.push(y);
+  }
+  return { ys, peaks };
+}
+const TRAMP = {
+  id: 'trampoline', title: '② スライムトランポリンショー', learn: [['../ch04.html', '4章 跳ね']],
+  situation: '遊園地がスライムボットのトランポリンショーを開きます。天井が低いので最初のジャンプは1.5〜1.9の間でなければならず、跳ねてからぽんぽん止まるまでのショー時間は4〜6秒でなければ次の演目に合いません。遊び場の値（跳ねる速さ 4.4、反発係数 0.6）では1秒もせずに止まり、低すぎます。',
+  env: [{ k: 'g', label: '重力（9.8 地球 · 1.6 月の舞台）', min: 1.6, max: 15, step: 0.1, v: 9.8, d: 1 },
+        { k: 'ceil', label: '天井の高さ', min: 1.6, max: 3, step: 0.05, v: 2 }],
+  dec: [{ k: 'hop', label: '跳ねる速さ', min: 1, max: 9, step: 0.05, v: 4.4 },
+        { k: 'e', label: '反発係数 e', min: 0, max: 0.95, step: 0.01, v: 0.6 }],
+  compute(v) {
+    const h = v.hop ** 2 / (2 * v.g), show = 2 * v.hop / v.g / (1 - v.e), r = simBounce(v.hop, v.e, v.g);
+    const xs = [], ys1 = []; for (let i = 0; i < 240; i += 2) { xs.push(i / 30); ys1.push(r.ys[i]); }
+    const ex = [], es = []; for (let i = 0; i <= 38; i++) { const ee = 0.95 * i / 38; ex.push(ee); es.push(2 * v.hop / v.g / (1 - ee)); }
+    const big = r.peaks.filter(p => p >= 0.1).length;
+    return {
+      res: { h, show, big },
+      cards: [
+        { l: '最初のジャンプの高さ（目標 1.5〜1.9）', v: f(h, 3), good: h >= 1.5 && h <= 1.9 && h < v.ceil },
+        { l: 'ショー時間（目標 4〜6秒）', v: f(show, 2) + '蝿', good: show >= 4 && show <= 6 },
+        { l: '0.1を超えて跳ねる回数', v: big + '回', good: big >= 4 },
+        { l: '跳ねるたびに残る高さ e²', v: f(v.e ** 2, 3), good: true },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys1 }], xmin: 0, xmax: 8, ymin: 0, ymax: Math.max(v.ceil + 0.2, h + 0.2), vlines: [], bands: [], xlabel: '時間（秒）', ylabel: '高さ', marks: [{ x: 0.2, y: v.ceil, c: '#e2577f', r: 4, t: '天井 ' + f(v.ceil, 2) }] }),
+      g1c: '構造: 8秒間の高さ。跳ねるたびに e² 倍ずつ低くなります。',
+      g2: chart({ xs: ex, series: [{ c: '#e0952f', y: es }], xmin: 0, xmax: 0.95, ymin: 0, ymax: 12, bands: [[0, 0.95, '#ffffff']], marks: [{ x: v.e, y: Math.min(12, show), c: '#e2577f', t: '私の選択' }], xlabel: '反発係数 e', ylabel: 'ショー時間（秒）' }),
+      g2c: `成果: 反発係数に対するショー時間 = (2 × 跳ねる速さ ÷ g) ÷ (1 − e)。最初の飛行 ${f(2 * v.hop / v.g, 3)}秒を 1 − e で割った値です。`,
+      talk: [
+        ['doctor', `最初の高さは ${f(v.hop, 2)}² ÷ (2 × ${f(v.g, 1)}) = ${f(h, 3)}、ショー時間は ${f(2 * v.hop / v.g, 3)} ÷ (1 − ${f(v.e, 2)}) = ${f(show, 2)}秒です。高さは跳ねる速さで、時間は反発係数で合わせればいいのです。`],
+        ['moa', `報告します。跳ねるたびに高さは ${f(v.e ** 2, 3)} 倍ずつ、0.1を超えて跳ねるのは ${big} 回です。`],
+        ['fly', v.g < 5 ? '月の舞台だって！ 地球の値をそのまま使ったら天井を突き抜けるよ？' : '反発係数を0.95にすればショーがすごく長くなるじゃない。長いほど良いんでしょ？'],
+        ['bot', h > v.ceil ? '高く跳ぶほど拍手が大きいです！ 天井は直せばいいんです！' : '反発係数1なら永遠に跳びます！ 入場料を節約できます！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '天井の下で4〜6秒のショーを作る', s: '最初のジャンプ 1.5〜1.9（天井より低く）、ショー時間 4〜6秒', check: (v, r, st) => { const ok = r.h >= 1.5 && r.h <= 1.9 && r.h < v.ceil && r.show >= 4 && r.show <= 6; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: '罠の観察: 反発係数は最初の高さを変えられない', s: '1番を合わせた後、跳ねる速さはそのままで反発係数だけを 0.1 以上変え、最初の高さは同じままショー時間だけが変わるのを見る',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.hop - st.m1.hop) < 0.01 && Math.abs(v.g - st.m1.g) < 0.01 && Math.abs(v.e - st.m1.e) >= 0.099 },
+    { t: '条件が変わっても: 月の舞台公演', s: '重力を3以下に変えて、1番の条件を合わせ直す', check: (v, r) => v.g <= 3 && r.h >= 1.5 && r.h <= 1.9 && r.h < v.ceil && r.show >= 4 && r.show <= 6 },
+  ],
+};
+
+// ── 장면 ③ 물방울 로봇 합체실 (6·7장) ──────────────────────
+const MERGE = {
+  id: 'merge', title: '③ 水滴ロボット合体ラボ', learn: [['../ch06.html', '6章 合わさる'], ['../ch07.html', '7章 二分法']],
+  situation: '2体のスライムロボットが舞台で「合体」の演出をします。監督は、完全に一つの塊にはならず、細いゼリーの脚（太さ 0.8R〜1.2R）だけでつながっていることを望みます。画面のエンジンは、長さ 1.7R の区間から始める二分法で表面を探すのですが、誤差は 0.005R 以下に小さくなければならず、計算は1場面に決められた上限内でなければなりません（ロボット2体 × 点 2,304 個 × 反復回数）。',
+  env: [{ k: 'R', label: 'ロボットの半径 R', min: 0.5, max: 1.5, step: 0.05, v: 1 },
+        { k: 'budget', label: '1場面の計算上限', min: 30000, max: 80000, step: 1000, v: 50000, d: 0 }],
+  dec: [{ k: 'd', label: '2体のロボットの距離', min: 1, max: 5, step: 0.005, v: 3, d: 3 },
+        { k: 'n', label: '二分法の反復回数', min: 1, max: 16, step: 1, v: 4, d: 0 }],
+  compute(v) {
+    const R = v.R, mid = 8 * R * R / (v.d * v.d), w2 = 2 * R * R - v.d * v.d / 4, neck = w2 > 0 ? 2 * Math.sqrt(w2) : 0;
+    const err = 1.7 * R / 2 ** v.n, cost = 2 * 2304 * v.n;
+    const xs = [], fs = []; for (let i = 0; i <= 80; i++) { const x = -v.d / 2 - R * 0.6 + (v.d + 1.2 * R) * i / 80; xs.push(x); fs.push(Math.min(4, R * R / ((x + v.d / 2) ** 2 + 1e-4) + R * R / ((x - v.d / 2) ** 2 + 1e-4))); }
+    const nx = [], ne = [], nc = []; for (let i = 1; i <= 16; i++) { nx.push(i); ne.push(Math.log2(1.7 * R / 2 ** i / R)); nc.push(2 * 2304 * i); }
+    return {
+      res: { mid, neck: neck / R, err: err / R, cost, ok: cost <= v.budget },
+      cards: [
+        { l: '中央のくぼみ 8R² ÷ d²（1以上ならつながる）', v: f(mid, 3), good: mid >= 1 },
+        { l: '脚の太さ ÷ R（目標 0.8〜1.2）', v: f(neck / R, 3), good: neck / R >= 0.8 && neck / R <= 1.2 },
+        { l: '表面の誤差 ÷ R（目標 0.005以下）', v: f(err / R, 4), good: err / R <= 0.005 },
+        { l: `1場面の計算（上限 ${v.budget.toLocaleString()}）`, v: cost.toLocaleString(), good: cost <= v.budget },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: fs }], xmin: xs[0], xmax: xs[80], ymin: 0, ymax: 4, marks: [{ x: 0, y: mid, c: '#e2577f', t: '中央 ' + f(mid, 2) }], vlines: [], zero: false, xlabel: '二つの中心を結ぶ線上の位置', ylabel: 'くぼみ（1以上 = 体の中）', bands: [] }) ,
+      g1c: '構造: 二つのロボットの中心を結ぶ線上のくぼみ。谷間が1より上にあれば脚がつながります。脚の太さ = 2 × √(2R² − d²/4)。',
+      g2: chart({ xs: nx, series: [{ c: '#e0952f', y: ne }], xmin: 1, xmax: 16, ymin: -16, ymax: 1, vlines: [{ x: Math.floor(v.budget / 4608), c: '#2e9d6a', t: '上限内の最大 ' + Math.floor(v.budget / 4608) + '回' }, { x: 8.4, c: '#e2577f', t: '誤差 0.005' }], marks: [{ x: v.n, y: Math.log2(err / R), c: '#e2577f', t: '私の選択' }], xlabel: '反復回数', ylabel: 'log₂(誤差 ÷ R)' }),
+      g2c: '成果: 反復するたびに誤差が半分（目盛りが一つずつ下がる）。ピンクの点線の右側が誤差の目標、緑の点線の左側が計算上限内です。',
+      talk: [
+        ['doctor', mid < 1 ? `中央のくぼみが ${f(mid, 3)} で1より小さく、まだ離れています。つながる距離は 2√2 × R = ${f(2.828 * R, 3)} です。` : `脚の太さは 2 × √(2 × ${f(R, 2)}² − ${f(v.d, 3)}²/4) = ${f(neck, 3)}、R の ${f(neck / R, 2)} 倍です。`],
+        ['sia', `報告します。反復 ${v.n} 回なら誤差は 1.7R ÷ 2^${v.n} = ${f(err / R, 4)}R、計算は 2 × 2,304 × ${v.n} = ${cost.toLocaleString()} 回です。`],
+        ['fly', v.n >= 12 ? '16回にすれば誤差はほぼゼロじゃない！ でも計算上限のカードが赤いよ？' : '反復を最大まで上げれば完璧な表面じゃない？ 16まで動かして！'],
+        ['bot', mid >= 1 && neck / R > 1.2 ? 'ぴったりくっつければ確実に合体です！ 距離をもっと縮めてください！' : '反復回数が多いほど真面目なエンジンです！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '細いゼリーの脚で合体させる', s: '脚の太さ 0.8R〜1.2R、表面の誤差 0.005R 以下、計算上限内', check: (v, r, st) => { const ok = r.neck >= 0.8 && r.neck <= 1.2 && r.err <= 0.005 && r.ok; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: '罠の観察: より正確にするのはタダではない', s: '1番を合わせた後、反復回数を12回以上に上げて、誤差はさらに減るが計算上限を超えるのを見る', check: (v, r, st) => !!st.m1 && v.n >= 12 && !r.ok },
+    { t: '条件が変わっても: 大きなロボットの合体', s: 'ロボットの半径を最初に合わせた値の1.4倍以上に変えて、1番の条件を合わせ直す',
+      check: (v, r, st) => !!st.m1 && v.R >= st.m1.R * 1.4 - 1e-9 && r.neck >= 0.8 && r.neck <= 1.2 && r.err <= 0.005 && r.ok },
+  ],
+};
+
+const SCENES = { cushion: CUSHION, trampoline: TRAMP, merge: MERGE };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || CUSHION;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>環境条件（緑）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>私の決定（青）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">ミッション</h2><ul class="missions" id="ms"></ul>
+  <p class="back">学んだ場所をもう一度見る: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>値を直接動かすと判定が始まります。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'cushion'); const S = SCENES[id] || CUSHION, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

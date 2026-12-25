@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_02_slime_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-bob point joylashuvi — sferik koordinatalar · Shilliq matematika laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Shilliq tana ustidagi 2 304 nuqtaning joyini belgilaymiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1-bob Qayerga nuqta qo'yish — sferik koordinatalar">
+<meta property="og:description" content="Shilliq tana ustidagi 2 304 nuqtaning joyini belgilaymiz.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_02_slime/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "점을 어디에 찍을까 — 구면좌표", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "슬라임 수학 연구실"}, "teaches": ["구면좌표", "삼각함수", "축별 늘이기"], "url": "https://adminmrobo.github.io/creature_math_02_slime/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="1-bob point joylashuvi — sferik koordinatalar · Shilliq matematika laboratoriyasi">
+<meta name="dc.title" content="1-bob point joylashuvi — sferik koordinatalar · Shilliq matematika laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Shilimshiq matematika laboratoriyasi · creature_math_02_slime">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html" class=on>1 Nuqta joyi</a><a href="ch02.html">2 Elastiklik</a><a href="ch03.html">3 Hajm</a><a href="ch04.html">4 Sakrash</a><a href="ch05.html">5 To‘lqin</a><a href="ch06.html">6 Qo‘shilish</a><a href="ch07.html">7 Ikkiga bo‘lish</a><a href="practice/">Yakuniy mashq daftari</a><a href="playground.html">Maydon</a></nav>
+<div class="kicker">Shilliq matematika laboratoriyasi · 1-bob</div>
+<h1>Nuqtani qayerga qo‘yamiz — sferik koordinatalar</h1>
+<figure class="hero"><img src="img/scene_01_sia_rings.webp" alt="Sia katta oynada Shilliq botni ko‘radi: yorqin nuqtalar aylana bo‘ylab va yuqoridan pastga tekis qatorlarda joylashgan." width="1200" height="675"><figcaption>Sia katta oynada Shilliq botni ko‘radi: yorqin nuqtalar aylana bo‘ylab va yuqoridan pastga tekis qatorlarda joylashgan.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlarga — bu bobni 3 qatorda</h3>
+  <ol><li><b>Nima qilamiz:</b> Shilliq tana ustidagi 2 304 nuqtaning joyini belgilaymiz.</li><li><b>Nega muhim:</b> joylashuv qoidasi bo‘lmasa, nuqtalar bir tomonga yig‘ilib yoki bo‘sh qolib, tana yumaloq chiqmaydi.</li><li><b>Amaliyotda:</b> xaritadagi kenglik-uzunlik, 3D o‘yindagi shar shakli, dron kamerasining yo‘nalishi — hammasi shu usulni ishlatadi.</li></ol>
+  <p class="note">Kod yoki formulani bilish shart emas. Python kodi pastdagi yig‘iladigan qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="on">1 Nuqta joyi</span><i>→</i><span class="">2 Elastiklik</span><i>→</i><span class="">3 Hajm</span><i>→</i><span class="">4 Sakrash</span><i>→</i><span class="">5 To‘lqin</span><i>→</i><span class="">6 Qo‘shilish</span><i>→</i><span class="">7 Ikkiga bo‘lish</span></div>
+</div>
+<nav class="jump" aria-label="Bu bob ichida tezkor o‘tish"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma’no</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Sia, yumaloq Shilliq ustiga 2 304 ta nuqtani teng qilib qo‘yish uchun har bir nuqta haqida nimani bilish kerak?</div></div><div class="say "><img src="img/cast/sia.webp" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>x, y, z — uchta son. Lekin ularni 2 304 marta tanlashga ishonchim yo‘q.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Ko‘pchilik shu yerda qotib qoladi. Bugun ikkita son bilan tugatish usulini ko‘ramiz.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega aynan shu usul</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega aynan shu usul</h3>
+      <p><b>Muammo</b> — ekran nuqtani x, y, z uchta son bilan qo‘yadi. Yumaloq yuzada uchta sonni to‘g‘ridan-to‘g‘ri tanlasak, nuqtalar bir tomonga yig‘ilib qoladi.</p>
+      <p><b>Oldingi usulning chegarasi</b> — tekis katakli to‘r yumaloq tanani o‘rasa, tepa buziladi va bo‘shliq paydo bo‘ladi.</p>
+      <p><b>Yechim</b> — “tepadan qanchaga pastga tushdik (θ)” va “aylana bo‘ylab qancha aylandik (φ)” — ikki burchak bilan yo‘nalishni belgilaymiz. So‘ng shilliq shaklga moslab, yon tomonni 1.15 marta cho‘zamiz, tepani 0.9 marta, pastni 0.35 marta.</p>
+      <div class="easy"><b>Oddiy qilib aytsak</b> — globusda Seulni “37° shimoliy kenglik, 127° sharqiy uzunlik” deb atagandek.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalarni yoqtirmaydigan yordamchi o‘zi so‘raydi</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="Sia"><div><b>Sia</b> θ, φ — men bunday harflarni ko‘rmaganman. Ularni qanday o‘qiymiz va nima degani?</div></div>
+      <p class="school">Maktab matematikasi bo‘yicha: trigonometrik funksiyalar (sin, cos) va aylanadagi nuqta (cos φ, sin φ)</p>
+      <div class="formula">θ = π × i ÷ 25,  φ = 2π × j ÷ 96<br>x = sin θ × cos φ,  y = cos θ,  z = sin θ × sin φ</div>
+      <table class="parts"><tr><th>Bo‘lak</th><th>O‘qilishi va ma’nosi</th></tr><tr><td><b>θ (teta)</b></td><td>Tepadan pastga tushgan burchak. i-qator bo‘lsa 180° × i ÷ 25</td></tr><tr><td><b>φ (fi)</b></td><td>Aylana bo‘ylab aylangan burchak. j-joy bo‘lsa 360° × j ÷ 96</td></tr><tr><td><b>sin θ</b></td><td>Markaziy o‘qdan uzoqlik (radius)</td></tr><tr><td><b>1.15, 0.9, 0.35</b></td><td>Shilliq shakli: yonga keng, tepasi biroz past, pasti poldan yassi</td></tr></table>
+      <h3 style="margin-top:12px">Sonlar bilan bir marta sinab ko‘ring</h3>
+      <ul class="calc"><li>6-qator bo‘lsa θ = 180° × 6 ÷ 25 = 43.2° (0.754 radian)</li><li>sin 43.2° = 0.685,  cos 43.2° = 0.729</li><li>Aylananing 24-joyi bo‘lsa φ = 360° × 24 ÷ 96 = 90° → x = 0.685 × cos 90° = 0, y = <b>0.729</b>, z = 0.685 × sin 90° = <b>0.685</b></li><li>Shilliq shaklini qo‘ysak (0 × 1.15, 0.729 × 0.9, 0.685 × 1.15) = <b>(0, 0.656, 0.787)</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="Sia"><div><b>Sia</b> Ah, faqat qator raqami va joy raqami bilan x, y, z o‘zi chiqadi ekan-da.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bu yerda to‘xtab turishingiz mumkin. Yuqoridagi hisob pastdagi tajriba panelida va Python kodida xuddi shu qiymat bilan chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko‘rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Chapda yondan ko‘rinish va tepadan pastga burchak θ, o‘ngda yuqoridan doira va aylanish burchagi φ"><rect width="860" height="300" fill="#fff"/>
+<line x1="40" y1="230" x2="360" y2="230" stroke="#c9d3dd"/>
+<path d="M60 230 C60 120 120 70 200 70 C280 70 340 120 340 230" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<line x1="200" y1="60" x2="200" y2="230" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="200" y1="190" x2="300" y2="104" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M200 150 A40 40 0 0 1 228 160" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="214" y="146" font-size="16" fill="#e0952f">θ</text>
+<circle cx="300" cy="104" r="7" fill="#e2577f"/><text x="312" y="98" font-size="14" fill="#1b2430">Bitta nuqta</text>
+<text x="50" y="270" font-size="14" fill="#5b6878">Yondan ko‘rinish: θ = tepadan qanchaga pastga tushdi</text>
+<circle cx="640" cy="150" r="100" fill="#e6fbf3" stroke="#1f8f86" stroke-width="3"/>
+<line x1="640" y1="150" x2="755" y2="150" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="640" y1="150" x2="711" y2="79" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M680 150 A40 40 0 0 0 668 122" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="688" y="132" font-size="16" fill="#e0952f">φ</text>
+<circle cx="711" cy="79" r="7" fill="#e2577f"/>
+<text x="520" y="280" font-size="14" fill="#5b6878">Yuqoridan ko‘rinish: φ = aylana bo‘ylab qancha aylandi</text></svg><figcaption>Ikki burchak (θ, φ) belgilansa, bitta nuqtaning yo‘nalishi aniq bo‘ladi. 24 qator × 96 joy = 2 304 nuqta.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O‘zingiz harakatlantirib ko‘ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Qator sonini 3 ga tushirsak nima bo‘ladi?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Qatorlar kam bo‘lsa hisob tez bo‘ladi, shuning uchun hamma vaqt yaxshi!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Meva pashshasi</span>Tez, to‘g‘ri-ku… Lekin bu hali shilliqqa o‘xshaydimi? Birinchi slayderni oxirigacha tushir-chi.</div></div><div class="say "><img src="img/cast/sia.webp" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>3 qator bo‘lsa, faqat uchta halqa osib turibdi. Yumshoq tana ko‘rinishi uchun 20 qatordan oshish kerak.</div></div></div>
+  <div id="anim" data-hint="아래 두 슬라이더로 점 하나를 골라 θ와 φ, 그리고 (x, y, z)를 확인해 보세요." data-alt="점을 어디에 찍을까 — 구면좌표 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?rings=6">3D maydonda shu qiymatni o‘zgartirib ko‘ring →</a>
+  <details class="fold"><summary>15 soniyali shortsni qayta ko‘rish <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1-bob 15 soniyali shorts: savol, tajriba ekrani, raqamli subtitrlar uchta"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu raqamlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Studiyadagi o‘quv joyini “3-qavat, 12-raqam” deb atasak, darrov topamiz. Qavat va raqam — ikkitasi yetarli.</p></div><div><h3>Amaliyotda</h3><p>3D o‘yinlarda shar yoki sayyora shaklini yasashda shu ikki burchak bilan nuqtalar qo‘yiladi, so‘ng shaklga qarab har bir o‘qda cho‘zilади yoki qisqartiriladi. Dron kamerasi ham “pastga necha daraja, yonga necha daraja” deb yo‘nalishni saqlaydi.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>Tepa va pastning o‘rtasi (θ = 0°, 180°) ataylab olib tashlangan. Qo‘shsak 96 ta nuqta bitta joyga tushib qoladi. Bundan tashqari, bu usulda tepaga yaqin qatorlarda nuqtalar zichroq bo‘ladi. Bu farqni shu holicha qoldirdik.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatni tekshirish</h2>
+  <p>Quyidagi kod shu bobdagi hisobni aynan ko‘chirgan. Haqiqatan ishga tushirilgan chiqish va rasm ham qo‘shilgan.</p>
+  <details class="fold"><summary>Dars kodida Python bilan ko‘rish (bilmasangiz ham bo‘ladi) <span class="sub">python/ch01_sphere.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma’nosi</th></tr><tr><td><code>np.arange(1, RINGS + 1)</code></td><td>1, 2, … 24 — tepa (0) va past (25) olib tashlangan 24 qator</td></tr><tr><td><code>np.meshgrid(...)</code></td><td>24 qator × 96 joyning barcha kombinatsiyasini yaratish</td></tr><tr><td><code>d * np.array([WIDE, TOP, BASE…])</code></td><td>Yo‘nalishga shilliq shakli (yon 1.15, tepa 0.9) ni ko‘paytirish</td></tr></table>
+    <pre class="code"><code># 1-bob nuqta joyi — ikki burchak (θ, φ) bilan Shilliq tanasidagi 2 304 nuqtaning joyini belgilash
+# Ishga tushirish: python ch01_sphere.py  →  ch01_sphere.png
+import numpy as np
+import matplotlib.pyplot as plt
+# Grafik yozuvlari inglizcha (Colab kabi koreyscha shrifti yo‘q joylarda ham buzilmasligi uchun)
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+RINGS, AROUND = 24, 96                       # tepadan pastgacha 24 qator × aylana bo‘ylab 96 ta
+WIDE, TOP, BASE = 1.15, 0.9, 0.35            # tana shakli: yonga 1.15 marta, tepa 0.9, past 0.35 (poldan yoyiladi)
+
+i = np.arange(1, RINGS + 1)                  # 1–24-qatorlar (tepa va past markaz olib tashlangan)
+j = np.arange(AROUND)
+TH, PH = np.meshgrid(np.pi * i / (RINGS + 1), 2 * np.pi * j / AROUND)
+x, y, z = np.sin(TH) * np.cos(PH), np.cos(TH), np.sin(TH) * np.sin(PH)
+print(&quot;nuqtalar soni:&quot;, x.size)
+
+th6, ph = np.pi * 6 / (RINGS + 1), np.pi / 2          # 6-qator, aylananing 24-joyi (90°)
+d = np.array([np.sin(th6) * np.cos(ph), np.cos(th6), np.sin(th6) * np.sin(ph)])
+print(&quot;6-qator θ =&quot;, round(th6, 3), &quot;radian =&quot;, round(np.degrees(th6), 1), &quot;daraja&quot;)
+print(&quot;yo‘nalish (x, y, z) =&quot;, np.round(d, 3))
+shape = d * np.array([WIDE, TOP, WIDE])
+print(&quot;shakl berilgan joy =&quot;, np.round(shape, 3))
+
+sy = np.where(y &gt; 0, TOP, BASE)
+fig = plt.figure(figsize=(9, 4), dpi=110)
+a = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
+a.scatter(x * WIDE, z * WIDE, y * sy, s=1, c=y, cmap=&quot;winter&quot;)
+a.set_title(&quot;2,304 dots: 24 rings x 96 around&quot;); a.set_box_aspect((1, 1, 0.55)); a.set_axis_off()
+b = fig.add_subplot(1, 2, 2)
+t = np.linspace(0, np.pi, 200)
+b.plot(np.sin(t) * WIDE, np.cos(t) * np.where(np.cos(t) &gt; 0, TOP, BASE), color=&quot;#2f7fb8&quot;)
+b.plot(np.sin(np.pi * i / (RINGS + 1)) * WIDE, np.cos(np.pi * i / (RINGS + 1)) * np.where(np.cos(np.pi * i / (RINGS + 1)) &gt; 0, TOP, BASE), &quot;o&quot;, ms=3, color=&quot;#e0952f&quot;)
+b.set_title(&quot;Side view: one dot per ring&quot;); b.set_aspect(&quot;equal&quot;); b.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch01_sphere.png&quot;)
+</code></pre>
+    <h3>Ishga tushirganda chiqadigan natija</h3>
+    <div class="out">nuqtalar soni: 2304
+6-qator θ = 0.754 radian = 43.2 daraja
+yo‘nalish (x, y, z) = [0.    0.729 0.685]
+shakl berilgan joy = [0.    0.656 0.787]</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_02_slime/blob/main/python/notebooks/ch01_sphere.ipynb">Colab’da darhol ishga tushirish (o‘rnatmasdan) →</a></p>
+  <figure class="result"><img src="img/py/ch01_sphere.webp" width="990" height="418" alt="Nuqta joyi — sferik koordinatalar: Python ishga tushirish natijasi grafigi" loading="lazy"><figcaption class="kicker">python/ch01_sphere.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI tuzib bersin desangiz</h2>
+  <div class="prompt"><h3>Kod yasash uchun prompt</h3><button class="btn copy">Promptni nusxalash</button><pre>Python (numpy, matplotlib) yordamida shilliq shakldagi nuqta bulutini chizadigan kod yozib bering.
+- Tepadan pastgacha 24 qator, aylana bo‘ylab 96 ta, jami 2 304 nuqta.
+- Qator raqami i 1 dan 24 gacha, θ = π × i / 25 (tepa 0 va past 25 kiritilmasin).
+- Aylana burchagi φ = 2π × j / 96 (j = 0~95).
+- Yo‘nalish: x = sin θ cos φ, y = cos θ, z = sin θ sin φ.
+- Shilliq shakl: x va z ga 1.15 ko‘paytiriladi; y musbat bo‘lsa 0.9, manfiy bo‘lsa 0.35 ko‘paytiriladi.
+- Chapda 3D sochilma grafik, o‘ngda yondan kontur va 24 qatorning joylari chizilsin.
+- Nuqtalar sonini va i=6, φ=90° nuqtaning yo‘nalishi (x, y, z) hamda shaklli joyini o‘nlik kasrning uchinchi xonasigacha chiqaring.</pre></div>
+  <div class="aicheck"><h3>AI hukm burchagi — AI bergan kodda avval shularni tekshiring</h3><ol><li>θ ni 0 dan kiritganmisiz (linspace(0, π, …)) — tepada 96 ta nuqta ustma-ust tushmayaptimi? Nuqtalar soni 2 304 ga tengmi?</li><li>y manfiy bo‘lganda 0.35 ko‘paytirilmagan bo‘lsa, shar kabi yumaloq past chiqadi — shilliq esa poldan yoyilgan bo‘lishi kerak.</li><li>Burchakni gradusda (°) berib np.sin ga to‘g‘ridan-to‘g‘ri bergan bo‘lsangiz — numpy radian ishlatadi. Chiqishdagi y ni 0.729 ekanligini tekshiring.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi ro‘yxat bunday kod yozishda tez-tez uchraydigan xatolar turi. Haqiqatan tekshirish uchun AI kodini <code>ai.py</code> nomi bilan saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatga solishtiring: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. y = cos 43.2° = 0.729입니다. 0.656은 모양(0.9배)을 입힌 뒤의 값이에요." data-wrong="방향의 높이는 cos θ예요. cos 43.2°를 계산해 보세요."><b>Savol 1. 24 qator × 96 joyli shilliqda 6-qator, aylananing 24-joyi (90°) nuqtasining y yo‘nalishi nechaga teng? (θ = 43.2°)</b><div class="opts"><button class="opt" data-ok="0">0.685</button><button class="opt" data-ok="1">0.729</button><button class="opt" data-ok="0">0.656</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 12 × 96 = 1,152개입니다." data-wrong="줄 수 × 둘레 개수를 계산해 보세요."><b>Savol 2. Qatorlar sonini 24 dan 12 ga tushirsak, nuqtalar necha ta bo‘ladi? (aylana bo‘ylab 96 ta o‘sha-o‘sha)</b><div class="opts"><button class="opt" data-ok="1">1 152 ta</button><button class="opt" data-ok="0">2 304 ta</button><button class="opt" data-ok="0">576 ta</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. sin 0 = 0이라 둘레 96개가 모두 꼭대기 한 점에 모입니다." data-wrong="θ = 0일 때 반지름 sin θ가 얼마인지 생각해 보세요."><b>Savol 3. θ = 0 (tepa) qatori qo‘shilsa nima bo‘ladi?</b><div class="opts"><button class="opt" data-ok="1">96 ta nuqta bitta joyga tushib qoladi</button><button class="opt" data-ok="0">Shilliq yassi bo‘lib qoladi</button><button class="opt" data-ok="0">Nuqtalar butunlay yo‘qoladi</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">Chop etish uchun ish varaqasi (3 savol · tajriba jadvali · AI natija tekshiruvi · o‘qituvchi javoblari) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Ikki son bilan joy belgilash usuli xarita, kamera va o‘yinlarda bir xil ishlatiladi. Keyingi bobda shu tanani bosganimizda qanday qaytishini ko‘ramiz.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← Bosh sahifaga</small>Shilliq matematika laboratoriyasi</a><a class="next" href="ch02.html"><small>Keyingi bob →</small>2-bob. Elastiklik</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Sferik koordinatalar</dt><dd>Ikki burchak (θ, φ) bilan yumaloq yuzadagi joyni belgilash usuli</dd><dt>Trigonometrik funksiyalar</dt><dd>Burchakni uzunlikka aylantiruvchi sin, cos</dd><dt>O‘qlar bo‘yicha cho‘zish</dt><dd>x, y, z ga turli sonlar ko‘paytirib shar shaklini o‘zgartirish</dd></dl>
+  <p class="kicker">Barcha boblardagi tushuncha va bog‘liqliklar <a href="index.html#export">bosh sahifadagi to‘plam</a>dan olinadi.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 점을 어디에 찍을까 — 구면좌표 · 슬라임 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"슬라임 수학 연구실 · creature_math_02_slime","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/spherical"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/radian"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "1-bob point joylashuvi — sferik koordinatalar · Shilliq matematika laboratoriyasi", "number": "01", "series": "Shilimshiq matematika laboratoriyasi · creature_math_02_slime", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/spherical", "lab:term/judgment", "lab:concept/radian", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_02_slime/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 점을 어디에 찍을까 — 구면좌표 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "title_ko": "1장 점을 어디에 찍을까 — 구면좌표 · 슬라임 수학 연구실", "series_ko": "슬라임 수학 연구실 · creature_math_02_slime", "suggestedCitation_ko": "안상선 (2026). 1장 점을 어디에 찍을까 — 구면좌표 · 슬라임 수학 연구실. 슬라임 수학 연구실 · creature_math_02_slime, v1.1.", "language": ["uz"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtirish</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT image · Dvigatel <a href="js/slime-core.js">slime-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
